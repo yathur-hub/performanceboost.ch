@@ -1,7 +1,7 @@
 # Lead-Management: Formulare, n8n-Workflow, Taxonomie
 
 Stand: 06.12.2026 · Branch `feat/dachmarke-geschaeftsbereiche`
-Status: Website umgesetzt, nicht deployt. n8n-Testversion angelegt und getestet, **nicht aktiv**. Der produktive Workflow ist unverändert.
+Status: **live seit 06.12.2026** (Website PR #24, n8n v4 `Jq3lZWYkUofCYcoV` aktiv auf dem Pfad `contact-v3`, v3 `0TjAQdx4l3mD9dKT` deaktiviert, Version `9db70460`). Aktivierung nach Abschnitt 11, Abnahmetest siehe Abschnitt 10.
 
 Ersetzt den Payload-Vertrag in `docs/lead-payload-v3.md` nicht. Schema 4.0 ergänzt ihn nur um zusätzliche Felder.
 
@@ -20,9 +20,9 @@ Ersetzt den Payload-Vertrag in `docs/lead-payload-v3.md` nicht. Schema 4.0 ergä
 
 Alle Formulare senden `text/plain` mit JSON an `https://n8n.performanceboost.ch/webhook/performanceboost/contact-v3`. Die Endpoint-URL ist öffentlich, im Frontend stehen weder Secrets noch Schlüssel.
 
-### Produktiver Workflow (unverändert)
+### Bisheriger Workflow v3 (seit 06.12.2026 deaktiviert, Rückfallebene)
 
-- **«Kontaktformular | performanceboost.ch | v3 (contact-v3)»**: ID `0TjAQdx4l3mD9dKT`, aktiv
+- **«Kontaktformular | performanceboost.ch | v3 (contact-v3)»**: ID `0TjAQdx4l3mD9dKT`, inaktiv, unverändert
 - Ablauf: Webhook → Parse & Validate → Route (invalid/spam/ok) → Qualifizierung → Backup in der Data Table `website_leads` → Antwort 200 → Cockpit-Formulareingang (`erp.performanceboost.ch`, Idempotency-Key = Lead-ID) → interne Mail an hallo@ → Status
 - Was v3 fehlt:
   - Zuordnung zu Geschäftsbereich und Leistung
@@ -300,11 +300,13 @@ Manuelle Ausführung, Webhook gepinnt. Cockpit und Mails laufen bei ENV=test als
 
 Die Tabelle `website_leads_v4_test` enthält danach genau 4 Zeilen (Tests 1, 3, 6, 8), alle `is_test = true`, mit synthetischen Adressen unter `example.com`.
 
-**Noch nicht getestet:** Die Pfade für den produktiven Betrieb, also echter Cockpit-Aufruf, Mailversand und Fehlerausgänge bei echtem Fehler. Sie laufen erst beim Abnahmetest in Abschnitt 11 (Schritt 4) mit einer Testadresse.
+**Abnahmetest live (06.12.2026, Ausführung 111086):** POST an `contact-v4` mit `@example.com`. Antwort 200 nach 0,2 s; Cockpit-Eingang PROCESSED; interne Mail an hallo@ zugestellt; Bestätigung bei der Testadresse übersprungen; Status processed. Die Wiederholung mit derselben Submission-ID ergab `duplicate:true`. Nach der Umschaltung beantwortet `contact-v3` eine ungültige Schema-Version mit 400 `schemaVersion`, also läuft der Pfad über v4.
+
+**Nicht live getestet:** Versand der Eingangsbestätigung an eine echte Adresse und die Fehlerausgänge bei echtem Cockpit- oder SMTP-Ausfall. Beim ersten echten Lead `confirmation_status` in `website_leads` prüfen.
 
 ---
 
-## 11. Aktivierung (nur nach Freigabe)
+## 11. Aktivierung (erledigt am 06.12.2026, freigegeben durch den Inhaber)
 
 Variante A, empfohlen: v4 übernimmt den Pfad `contact-v3`. Die Website muss dafür nicht geändert werden.
 
@@ -341,7 +343,7 @@ Die Website (Envelope 4.0) kann vor oder nach dem Workflow deployt werden, die R
 
 ## 12. Rollback
 
-- **Workflow:** v4 deaktivieren und v3 (`0TjAQdx4l3mD9dKT`) wieder aktivieren. Ist v3 verändert worden, über die n8n-Versionshistorie auf Version `9db70460` zurücksetzen. Das ist der unveränderte Stand vom 06.12.
+- **Workflow:** zuerst v4 (`Jq3lZWYkUofCYcoV`) deaktivieren (beide nutzen den Pfad `contact-v3`), dann v3 (`0TjAQdx4l3mD9dKT`) aktivieren. Ist v3 verändert worden, über die n8n-Versionshistorie auf Version `9db70460` zurücksetzen. Das ist der unveränderte Stand vom 06.12.
 - **Website:** Die Envelope-Felder sind additiv. Ein Rollback ist nicht nötig, weil v3 sie ignoriert. Notfalls den Commit zurücknehmen.
 - **Tabelle:** Die neuen Spalten stören v3 nicht. Sie können bleiben.
 
@@ -357,7 +359,7 @@ Die Website (Envelope 4.0) kann vor oder nach dem Workflow deployt werden, die R
 4. Aufbewahrungsfristen für Ausführungsdaten und `website_leads` (siehe Abschnitt 8).
 5. GTM-Erweiterung nach Abschnitt 7.
 6. Felder für Bereich und Leistung im Cockpit-Formulareingang. Heute stehen sie als Kopfblock in der Nachricht. Neue CRM-Felder nur mit Freigabe.
-7. Testzeilen in `website_leads_v4_test` löschen oder die Tabelle nach der Aktivierung archivieren.
+7. Testdaten löschen: 4 Zeilen in `website_leads_v4_test` (oder die Tabelle archivieren), Abnahmezeile `L20261206-fcl7a1nd4io` in `website_leads` und den zugehörigen Test-Lead im Cockpit (QA Abnahme AG, example.com).
 
 ## 14. Geänderte Dateien und Nodes
 
@@ -375,7 +377,7 @@ Die Website (Envelope 4.0) kann vor oder nach dem Workflow deployt werden, die R
   - `package.json`: Script `taxonomy`, im Build enthalten
 
 **n8n:**
-- neu: Workflow «Lead-Intake | performanceboost.ch | v4 (TEST)», ID `Jq3lZWYkUofCYcoV`, inaktiv, 27 Nodes
+- neu: Workflow «Lead-Intake | performanceboost.ch | v4», ID `Jq3lZWYkUofCYcoV`, aktiv auf `contact-v3`, ENV `production`, Tabelle `website_leads`, 27 Nodes
 - neu: Data Table `website_leads_v4_test`, ID `xOpjrkBJTnJLjnmT`
 - **Nodes gegenüber v3 neu:**
   - Find Submission
@@ -398,4 +400,5 @@ Die Website (Envelope 4.0) kann vor oder nach dem Workflow deployt werden, die R
   - Notify hallo@: Betreff und HTML aus «Build Mails»
   - Finalize Status: Bestätigungsstatus
   - Update Lead Status: neue Spalten
-- **Unverändert:** produktiver Workflow `0TjAQdx4l3mD9dKT`, Tabelle `website_leads`, Cockpit, GTM, Credentials
+- **Geändert bei der Aktivierung:** Tabelle `website_leads` um 13 Textspalten erweitert (§ 11, Schritt 1), v3 deaktiviert.
+- **Unverändert:** Workflow v3 selbst, Cockpit-Konfiguration, GTM, Credentials
