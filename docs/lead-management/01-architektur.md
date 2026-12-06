@@ -228,7 +228,8 @@ Die Bestätigung enthält weder Werbung noch Links ausser zur Website, nennt kei
 - **Events:** `form_start`, `form_step_complete`, `form_submit`, `generate_lead`, `form_error`. Es gibt genau ein `generate_lead`, und zwar erst, wenn n8n bestätigt (`success === true`).
 - **Neue Parameter** an allen Formular-Events: `division_id`, `service_id`, `inquiry_type`. Es sind nur IDs, keine Namen, E-Mails, Telefonnummern oder Nachrichten (geprüft in `leadTaxonomy.test.ts`).
 - **Dublette:** Antwortet n8n auf eine wiederholte Submission-ID mit `duplicate:true`, löst das ebenfalls `generate_lead` aus. Das ist gewollt: Ging die erste Antwort im Netz verloren, wurde der Lead sonst nie gezählt. Ein Doppelklick ist im Formular gesperrt, weil der Button während des Versands deaktiviert ist.
-- **GTM, Änderung mit Freigabe:** Im Container müssen drei Data-Layer-Variablen angelegt und dem GA4-Event `generate_lead` (und optional den Formular-Events) als Parameter mitgegeben werden. In GA4 kommen drei benutzerdefinierte Dimensionen auf Ereignisebene dazu. Conversion-Aktionen und Werbekonten bleiben unverändert. **Nichts davon ist umgesetzt.**
+- **GTM (umgesetzt 06.12.2026, Containerversion 9):** Variablen `DLV - division_id`, `DLV - service_id` und `DLV - inquiry_type`. Die Parameter gehen mit an generate_lead, form_start, form_step_complete, form_submit und form_error. Rollback: Version 8 wieder veröffentlichen.
+- **GA4 (umgesetzt 06.12.2026):** benutzerdefinierte Dimensionen auf Ereignisebene «Geschäftsbereich» (`division_id`), «Leistung» (`service_id`) und «Anfragetyp» (`inquiry_type`). Conversion-Aktionen und Werbekonten sind unverändert.
 
 ---
 
@@ -357,7 +358,7 @@ Die Website (Envelope 4.0) kann vor oder nach dem Workflow deployt werden, die R
 2. Eigene Empfänger pro Bereich, z. B. für Media oder Studios. Heute geht alles an hallo@.
 3. Worker-Proxy: Der Browser postet an `/api/lead` auf performanceboost.ch. Der Cloudflare Worker prüft dort Origin und Rate-Limit und leitet mit einem geheimen Header an n8n weiter. Den Header prüft n8n mit Header-Auth. Der Webhook ist dann nicht mehr öffentlich nutzbar. Dafür braucht es ein Secret im Worker und ein Website-Deployment.
 4. Aufbewahrungsfristen für Ausführungsdaten und `website_leads` (siehe Abschnitt 8).
-5. GTM-Erweiterung nach Abschnitt 7.
+5. ~~GTM-Erweiterung nach Abschnitt 7~~: erledigt am 06.12.2026.
 6. Felder für Bereich und Leistung im Cockpit-Formulareingang. Heute stehen sie als Kopfblock in der Nachricht. Neue CRM-Felder nur mit Freigabe.
 7. Testdaten löschen: 4 Zeilen in `website_leads_v4_test` (oder die Tabelle archivieren), Abnahmezeile `L20261206-fcl7a1nd4io` in `website_leads` und den zugehörigen Test-Lead im Cockpit (QA Abnahme AG, example.com).
 
