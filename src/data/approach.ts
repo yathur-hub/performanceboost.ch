@@ -1,5 +1,6 @@
 /**
- * Vorgehensmodell (Delivery Framework). Gilt für alle drei Bereiche, ist aber keine Leistung und kein Menüpunkt.
+ * Vorgehensmodell (Delivery Framework) für Marketing- und Technology-Projekte. Keine Leistung und kein eigener Menüpunkt.
+ * Studios und Media haben eigene Abläufe (src/data/divisions.ts `method`), die vier Phasen gelten dort nicht.
  * Modular: Kunden steigen in der Phase ein, die zu ihrer Ausgangslage passt; 03 und 04 wiederholen sich laufend.
  * Seiten: /ansatz (ausführlich), Startseite (kompakt), Hubs (bereichsspezifisch über `phaseExamples`).
  */

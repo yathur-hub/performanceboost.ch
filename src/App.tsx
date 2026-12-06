@@ -22,6 +22,10 @@ const MartechView = lazyView(() => import('./views/MartechView'));
 const ToolsView = lazyView(() => import('./views/ToolsView'));
 const LabView = lazyView(() => import('./views/LabView'));
 const ApproachView = lazyView(() => import('./views/ApproachView'));
+const DivisionView = lazyView(() => import('./views/DivisionView'));
+const ServicePageView = lazyView(() => import('./views/ServicePageView'));
+const QualityStandardsView = lazyView(() => import('./views/QualityStandardsView'));
+const PersonalBrandingView = lazyView(() => import('./views/PersonalBrandingView'));
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import HomeView from './views/HomeView';
@@ -29,6 +33,7 @@ import NotFoundView from './views/NotFoundView';
 import { parseRoute } from './lib/routes';
 import type { FinanceSlug } from './data/financeLanding';
 import type { AreaId } from './data/serviceAreas';
+import type { DivisionId } from './data/divisions';
 import type { ChallengeSlug } from './data/challenges';
 import { type RealEstateSlug } from './data/realEstateLanding';
 import { captureAttribution } from './lib/attribution';
@@ -39,6 +44,11 @@ import { ContactModalProvider, useContactModal } from './context/ContactModalCon
 
 /** Code der Zielseite vorladen (verhindert den Suspense-Platzhalter und damit Layoutsprünge). */
 const VIEW_PRELOAD: Partial<Record<string, () => Promise<void>>> = {
+  geschaeftsbereich: DivisionView.preload,
+  studios_leistung: ServicePageView.preload,
+  media_leistung: ServicePageView.preload,
+  media_qualitaet: QualityStandardsView.preload,
+  media_personal_branding: PersonalBrandingView.preload,
   skills: SkillsDirectory.preload,
   loesungen: SolutionsView.preload,
   loesungen_detail: SolutionDetailView.preload,
@@ -235,6 +245,17 @@ function AppContent() {
             {parsed.view === 'home' && (
               <HomeView onNavigate={handleNavigate} />
             )}
+            {parsed.view === 'geschaeftsbereich' && parsed.slug && (
+              <DivisionView id={parsed.slug as DivisionId} />
+            )}
+            {parsed.view === 'studios_leistung' && parsed.slug && (
+              <ServicePageView division="studios" slug={parsed.slug} />
+            )}
+            {parsed.view === 'media_leistung' && parsed.slug && (
+              <ServicePageView division="media" slug={parsed.slug} />
+            )}
+            {parsed.view === 'media_qualitaet' && <QualityStandardsView />}
+            {parsed.view === 'media_personal_branding' && <PersonalBrandingView />}
             {parsed.view === 'skills' && (
               <SkillsDirectory onNavigate={handleNavigate} />
             )}

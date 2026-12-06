@@ -8,8 +8,26 @@
 /referenz   /referenzen 301
 /solutions  /loesungen  301
 
-# Positionierung «agentic marketing, sales & processes» (2026-11): Bereiche statt Leistungsfelder.
-/leistungen/wachstum-marketing        /leistungen/marketing   301
-/leistungen/sales-revenue-operations  /leistungen/sales       301
-/leistungen/technologie-automation    /leistungen/prozesse    301
+# Positionierung «agentic marketing, sales & processes» (2026-11), Ziele seit 12/2026 direkt auf die Geschäftsbereiche (keine Ketten).
+/leistungen/wachstum-marketing        /marketing              301
+/leistungen/sales-revenue-operations  /technology             301
+/leistungen/technologie-automation    /technology             301
 /leistungen/strategie                 /ansatz                 301
+
+# Dachmarke mit vier Geschäftsbereichen (12/2026): frühere Bereichsseiten auf die Geschäftsbereiche.
+/leistungen/marketing                 /marketing              301
+/leistungen/sales                     /technology             301
+/leistungen/prozesse                  /technology             301
+
+# Häufig erratene Adressen der Geschäftsbereiche
+/film                                 /studios                301
+/filmproduktion                       /studios                301
+/videoproduktion                      /studios                301
+/redaktion                            /media                  301
+/tech                                 /technology             301
+
+# Media (12/2026): Interview-Seite aufgelöst. Recherchebasierte Interviews stehen in Recherche & Redaktion,
+# Interviews und Porträts im Auftrag in Personal Branding. Ziel = Suchintention Interview/Recherche.
+/media/interviews                     /media/recherche-redaktion  301
+/personal-branding                    /media/personal-branding    301
+/media/redaktionelle-grundsaetze      /media/qualitaetsstandards  301

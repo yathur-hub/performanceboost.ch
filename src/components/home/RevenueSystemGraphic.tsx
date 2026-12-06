@@ -1,6 +1,6 @@
 /**
- * Systemdiagramm der Startseite: Marketing, Sales und Ergebnis bilden einen Kreislauf,
- * Prozesse (Systeme, Daten, Automatisierung) ist der Kern, der alle drei verbindet.
+ * Systemdiagramm (seit 12/2026 auf /technology): Marketing, Vertrieb und Ergebnis bilden einen Kreislauf,
+ * Systeme, Daten und Automatisierung sind der Kern, der alle drei verbindet.
  * Agenten arbeiten auf den Verbindungen zwischen Kern und Bereichen, ein Mensch gibt frei.
  *
  * Konzept: docs/agentic-positioning/01, Kapitel 6. Desktop als skalierendes SVG, mobil als gestapelte Karten
@@ -27,23 +27,23 @@ interface NodeInfo {
 const NODES: Record<NodeId, NodeInfo> = {
   marketing: {
     id: 'marketing',
-    title: 'Agentic Marketing',
+    title: 'Marketing',
     sub: 'Nachfrage gewinnen',
     what: 'Ihr Unternehmen wird gefunden, überzeugt und gewinnt Anfragen. Jede Anfrage geht mit Quelle und Kontext an den Vertrieb.',
     agent: 'Ursachen von Abweichungen finden, Inhalte aus freigegebenen Unterlagen entwerfen, Anfragen einordnen.',
     human: 'Budget und Veröffentlichungen gibt Ihr Team frei.',
-    href: '/leistungen/marketing',
-    linkText: 'Zu Agentic Marketing',
+    href: '/marketing',
+    linkText: 'Zu performanceboost Marketing',
   },
   sales: {
     id: 'sales',
-    title: 'Agentic Sales',
+    title: 'Vertrieb',
     sub: 'Qualifizieren und abschliessen',
     what: 'Anfragen werden eingeordnet, beantwortet und in Offerten und Aufträge verwandelt. Der Vertrieb meldet zurück, welche Anfragen zu Aufträgen werden.',
     agent: 'Anfragen vorqualifizieren, Gespräche mit Recherche vorbereiten, Nachfassen entwerfen.',
     human: 'Gespräch, Offerte und Entscheid bleiben beim Vertrieb.',
-    href: '/leistungen/sales',
-    linkText: 'Zu Agentic Sales',
+    href: '/leistungen/revenue-operations',
+    linkText: 'Zu CRM und Revenue Operations',
   },
   ergebnis: {
     id: 'ergebnis',
@@ -57,13 +57,13 @@ const NODES: Record<NodeId, NodeInfo> = {
   },
   prozesse: {
     id: 'prozesse',
-    title: 'Agentic Processes',
+    title: 'Systeme und Abläufe',
     sub: 'Systeme · Daten · Automatisierung',
     what: 'Website, CRM, E-Mail, Offerte und Reporting sind verbunden. Daten werden nur einmal erfasst, Übergaben laufen automatisch, und alle arbeiten mit denselben Zahlen.',
     agent: 'Daten nach festen Regeln übertragen, Dokumente lesen und einordnen, unklare Fälle vorbereiten und an eine Person geben.',
     human: 'Was nach aussen geht, Geld kostet oder Daten löscht, gibt ein Mensch frei.',
-    href: '/leistungen/prozesse',
-    linkText: 'Zu Agentic Processes',
+    href: '/leistungen/ai-automation',
+    linkText: 'Zu Prozessautomatisierung',
   },
 };
 
@@ -129,7 +129,7 @@ export function RevenueSystemGraphic() {
     <figure className="w-full min-w-0 space-y-5">
       {/* DESKTOP UND TABLET: SVG skaliert mit der Breite */}
       <div ref={svgWrap} className={`hidden sm:block ${drawn ? 'sys-drawn' : ''}`}>
-        <svg viewBox="0 0 600 500" className="w-full h-auto select-none" role="group" aria-label="Agentic Marketing, Sales und Processes als ein System">
+        <svg viewBox="0 0 600 500" className="w-full h-auto select-none" role="group" aria-label="Marketing, Vertrieb und Abläufe als ein verbundenes System">
           <defs>
             <marker id="sys-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
               <path d="M 0 1 L 9 5 L 0 9 z" fill={ACCENT} />
@@ -190,7 +190,7 @@ export function RevenueSystemGraphic() {
           {/* Kern: Prozesse */}
           <g {...nodeProps('prozesse')} style={delay(80)}>
             <circle cx="300" cy="255" r="78" fill="url(#sys-core)" stroke={ACCENT} strokeWidth={selected === 'prozesse' ? 2.5 : 1.25} className="transition-all duration-300" />
-            <text x="300" y="232" textAnchor="middle" fontFamily="Plus Jakarta Sans, sans-serif" fontSize="16" fontWeight="700" fill={INK}><tspan x="300">Agentic</tspan><tspan x="300" dy="19">Processes</tspan></text>
+            <text x="300" y="232" textAnchor="middle" fontFamily="Plus Jakarta Sans, sans-serif" fontSize="16" fontWeight="700" fill={INK}><tspan x="300">Systeme</tspan><tspan x="300" dy="19">und Abläufe</tspan></text>
             <text x="300" y="270" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="11" fill={TEXT}>Systeme · Daten</text>
             <text x="300" y="285" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="11" fill={TEXT}>Automatisierung</text>
           </g>
@@ -234,7 +234,7 @@ export function RevenueSystemGraphic() {
         <div className="relative pl-12">
           <div className="absolute left-0 top-0 bottom-0 w-9 rounded-2xl bg-[#CBCBFC]/45 border border-[#686CFA]/30 flex items-center justify-center" aria-hidden="true">
             <span className="[writing-mode:vertical-rl] rotate-180 text-[10px] font-mono font-bold tracking-[0.2em] uppercase text-accent-strong">
-              Agentic Processes · Daten
+              Systeme · Daten
             </span>
           </div>
           <ol className="space-y-2">
@@ -284,7 +284,7 @@ export function RevenueSystemGraphic() {
             aria-pressed={selected === 'prozesse'}
             className={`mt-3 w-full text-left rounded-2xl border px-4 py-3 transition-all ${selected === 'prozesse' ? 'bg-surface border-[#686CFA]' : 'bg-[#CBCBFC]/25 border-[#CBCBFC]'}`}
           >
-            <span className="block font-display font-semibold text-slate-900">Agentic Processes</span>
+            <span className="block font-display font-semibold text-slate-900">Systeme und Abläufe</span>
             <span className="block text-xs text-slate-500">Verbindet alle Stufen: Systeme, Daten, Automatisierung</span>
           </button>
         </div>

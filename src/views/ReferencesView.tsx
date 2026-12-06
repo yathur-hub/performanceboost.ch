@@ -2,9 +2,14 @@
 import { Visual3D } from '../components/Visual3D';
 import React from 'react';
 import { TESTIMONIALS_DATA } from '../components/home/ClientTestimonials';
-import { Breadcrumb, Container, SectionHeading, TeaserCard } from '../components/bp/Blocks';
-import { SERVICE_AREAS } from '../data/serviceAreas';
+import { Breadcrumb, Container, SectionHeading } from '../components/bp/Blocks';
+import { DIVISIONS, type DivisionId } from '../data/divisions';
+import { DivisionTeaser } from '../components/divisions/DivisionTeaser';
 import { LeadCtaSection } from '../components/bp/Conversion';
+import Link from '../components/Link';
+
+/** Geschäftsbereiche, die der Wortlaut der jeweiligen Kundenstimme belegt (aus src/data/divisions.ts `testimonials`). */
+const divisionsOf = (id: string): DivisionId[] => DIVISIONS.filter((d) => d.testimonials.includes(id)).map((d) => d.id);
 
 /** Schwerpunkte der Zusammenarbeit, abgeleitet aus dem Wortlaut der jeweiligen Kundenstimme. */
 const FOCUS: Record<string, string[]> = {
@@ -29,8 +34,8 @@ export default function ReferencesView() {
               Was unsere Kundinnen und Kunden sagen.
             </h1>
             <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
-              Hier lesen Sie, was Unternehmen über die Zusammenarbeit mit performanceboost sagen, ob wir mit ihnen Kampagnen, einen
-              Onlineshop oder ein eigenes ERP-System aufgebaut haben. Alle Aussagen sind unverändert und namentlich gezeichnet.
+              Hier lesen Sie, was Unternehmen über die Zusammenarbeit mit performanceboost sagen, ob wir mit ihnen Kampagnen, Videos und
+              Fotos, einen Onlineshop oder ein eigenes ERP-System umgesetzt haben. Alle Aussagen sind unverändert und namentlich gezeichnet.
             </p>
           </div>
           <div className="hidden lg:flex lg:col-span-4 justify-center rocket-in">
@@ -70,6 +75,20 @@ export default function ReferencesView() {
                   </div>
                 </div>
                 <blockquote className="text-body-sm text-slate-700 leading-relaxed">«{t.quote}»</blockquote>
+                {divisionsOf(t.id).length > 0 && (
+                  <p className="text-xs text-slate-500">
+                    Geschäftsbereiche:{' '}
+                    {divisionsOf(t.id).map((id, i) => {
+                      const d = DIVISIONS.find((x) => x.id === id)!;
+                      return (
+                        <React.Fragment key={id}>
+                          {i > 0 && ', '}
+                          <Link href={d.path} className="font-semibold hover:text-accent-strong" style={{ color: d.accent }}>{d.label}</Link>
+                        </React.Fragment>
+                      );
+                    })}
+                  </p>
+                )}
                 <ul className="mt-auto flex flex-wrap gap-2" aria-label="Schwerpunkte der Zusammenarbeit">
                   {(FOCUS[t.id] ?? []).map((f) => (
                     <li key={f} className="text-[11px] font-semibold text-slate-600 bg-slate-50 border border-slate-200 rounded-full px-3 py-1">
@@ -85,16 +104,18 @@ export default function ReferencesView() {
 
       <section>
         <Container className="space-y-8">
-          <SectionHeading title="Was wir mit unseren Kunden aufbauen" />
+          <SectionHeading title="Die vier Geschäftsbereiche" intro="Für Media liegen noch keine Referenzen vor, die ersten Formate sind in Vorbereitung." />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {SERVICE_AREAS.map((a) => (
-              <TeaserCard key={a.id} href={`/leistungen/${a.id}`} title={a.label} desc={a.teaser} />
+            {DIVISIONS.map((d) => (
+              <React.Fragment key={d.id}>
+                <DivisionTeaser division={d} text={d.cardDesc} />
+              </React.Fragment>
             ))}
           </div>
         </Container>
       </section>
 
-      <LeadCtaSection formLocation="referenzen" title="Möchten Sie wissen, wo Ihr Unternehmen zulegen kann?" />
+      <LeadCtaSection formLocation="referenzen" title="Was möchten Sie als Nächstes angehen?" ctaLabel="Projekt besprechen" />
     </div>
   );
 }

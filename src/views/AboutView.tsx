@@ -5,6 +5,8 @@
 
 import React from 'react';
 import { LeadCtaSection } from '../components/bp/Conversion';
+import { BRAND, DIVISIONS } from '../data/divisions';
+import { DivisionTeaser } from '../components/divisions/DivisionTeaser';
 import { ArrowRight, Sparkles, CheckCircle2, Heart, Award, Cpu, Eye, Zap, RefreshCw } from 'lucide-react';
 import { motion } from 'motion/react';
 import { 
@@ -30,22 +32,22 @@ export default function AboutView({ onNavigate }: AboutViewProps) {
     {
       icon: Eye,
       title: 'Transparenz',
-      desc: 'Sie sehen, was das System tut und was es bringt. Protokolle, Kennzahlen, Werbekonten und Auswertungen sind für Sie jederzeit einsehbar.'
+      desc: 'Sie sehen, was wir tun und was es bringt. Werbekonten, Auswertungen, Protokolle und Rohmaterial sind für Sie einsehbar.'
     },
     {
       icon: RefreshCw,
       title: 'Umsetzen, dann verbessern',
-      desc: 'Wir bringen Abläufe früh in Betrieb, zuerst so, dass Agenten nur vorschlagen, und verbessern sie anhand der Zahlen, die tatsächlich hereinkommen.'
+      desc: 'Wir bringen Kampagnen und Abläufe früh in Betrieb und verbessern sie anhand der Zahlen, die tatsächlich hereinkommen.'
     },
     {
       icon: Award,
-      title: 'Passende Anfragen statt viele',
-      desc: 'Zehn Anfragen von Unternehmen, die zu Ihrem Angebot passen, sind mehr wert als hundert, die Ihr Team nur Zeit kosten.'
+      title: 'Redaktionelle Sorgfalt',
+      desc: 'Inhalte von Media beruhen auf Recherche und geprüften Fakten. Eigene Formate sind nicht käuflich, Auftragsarbeiten gekennzeichnet.'
     },
     {
       icon: Cpu,
       title: 'Technik, die mitarbeitet',
-      desc: 'Wir planen Abläufe so, dass Automatisierung und KI von Anfang an Teil davon sind. Eingesetzt wird, was Ihnen verlässlich Arbeit abnimmt, oft eine einfache Regel und wo es sich lohnt ein Agent.'
+      desc: 'Wir setzen Automatisierung und KI dort ein, wo sie Ihnen verlässlich Arbeit abnimmt. Oft genügt eine einfache Regel, und wo es sich lohnt, ein Agent mit klaren Freigaben.'
     }
   ];
 
@@ -63,7 +65,7 @@ export default function AboutView({ onNavigate }: AboutViewProps) {
             transition={{ duration: DURATIONS.slow, ease: PREMIUM_EASE, delay: 0.1 }}
             className="text-4xl sm:text-6xl font-display font-semibold text-slate-950 tracking-tight leading-[1.1]"
           >
-            Ein AI-First-Scaling-Partner, der selbst baut und betreibt.
+            Wir entwickeln Strategien und setzen sie selbst um.
           </motion.h1>
           
           <motion.p 
@@ -72,7 +74,7 @@ export default function AboutView({ onNavigate }: AboutViewProps) {
             transition={{ duration: DURATIONS.slow, ease: PREMIUM_EASE, delay: 0.2 }}
             className="text-slate-500 text-sm sm:text-base max-w-xl mx-auto leading-relaxed font-semibold"
           >
-            performanceboost baut mit Schweizer KMU Systeme für Marketing, Vertrieb und Abläufe, die auf KI aufbauen. Dahinter steht Yathur Nathan, Marketingfachmann mit eidgenössischem Fachausweis und Experte für MarTech und KI. Daten, Integrationen und KI-Agenten baut er selbst, und das eigene Unternehmen läuft auf denselben Systemen. performanceboost ist inhabergeführt und hat seinen Sitz in Fläsch.
+            {BRAND.descriptions.standard} Gegründet und geführt wird es von Yathur Nathan, Marketingfachmann mit eidgenössischem Fachausweis.
           </motion.p>
         </div>
       </section>
@@ -82,12 +84,12 @@ export default function AboutView({ onNavigate }: AboutViewProps) {
         <div 
           className="space-y-6"
         >
-          <h2 className="text-2.5xl sm:text-3xl font-display font-semibold text-slate-950 tracking-tight leading-snug">Zwischen Strategie, Systemen und Auftrag geht zu viel verloren.</h2>
+          <h2 className="text-2.5xl sm:text-3xl font-display font-semibold text-slate-950 tracking-tight leading-snug">Warum Beratung und Umsetzung zusammengehören.</h2>
           <p className="text-xs text-slate-550 leading-relaxed font-semibold">
-            Viele KMU investieren in Werbung, eine neue Website, ein CRM oder KI-Tools, aber die Teile arbeiten nicht zusammen. Die Agentur optimiert Klicks, das CRM bildet den Verkauf nicht ab, Daten werden von Hand übertragen und Anfragen zu spät beantwortet. Am Ende weiss niemand, was die Investitionen tatsächlich gebracht haben.
+            {BRAND.descriptions.long[0]}
           </p>
           <p className="text-xs text-slate-550 leading-relaxed font-semibold">
-            Deshalb baut performanceboost die ganze Kette als ein System, das auf KI aufbaut, von den Daten über Marketing und Vertrieb bis zur Messung. Erst dann kann ein Unternehmen wachsen, ohne dass die Handarbeit im gleichen Mass mitwächst.
+            {BRAND.descriptions.long[1]}
           </p>
         </div>
 
@@ -109,12 +111,12 @@ export default function AboutView({ onNavigate }: AboutViewProps) {
 
             <div className="pb-4 border-b border-slate-100 flex justify-between items-center">
               <span className="text-xs text-slate-500 font-semibold">Schwerpunkt</span>
-              <span className="text-xs font-mono font-bold text-[#686CFA] text-right">MarTech · KI in Marketing & Growth</span>
+              <span className="text-xs font-mono font-bold text-[#686CFA] text-right">Marketing · Studios · Media · Technology</span>
             </div>
 
             <div className="flex justify-between items-center">
               <span className="text-xs text-slate-500 font-semibold">Arbeitsweise</span>
-              <span className="text-xs font-mono font-bold text-emerald-600">Analyse, Umsetzung, laufende Auswertung</span>
+              <span className="text-xs font-mono font-bold text-emerald-600 text-right">Einzeln oder bereichsübergreifend</span>
             </div>
           </div>
         </div>
@@ -163,6 +165,23 @@ export default function AboutView({ onNavigate }: AboutViewProps) {
         </div>
       </section>
 
+      {/* GESCHÄFTSBEREICHE */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="space-y-3 max-w-3xl">
+          <h2 className="text-2xl sm:text-3.5xl font-display font-semibold text-slate-900 tracking-tight">Die vier Geschäftsbereiche</h2>
+          <p className="text-body text-slate-600 leading-relaxed">
+            Die Bereiche sind Teile desselben Unternehmens, keine eigenen Gesellschaften. Sie arbeiten eigenständig und bei Bedarf im selben Projekt.
+          </p>
+        </div>
+        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          {DIVISIONS.map((d) => (
+            <li key={d.id}>
+              <DivisionTeaser division={d} text={d.role} />
+            </li>
+          ))}
+        </ul>
+      </section>
+
       {/* WAS UNS UNTERSCHEIDET */}
       <section className="bg-canvas/50 border-y border-line/30 py-16 md:py-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
@@ -198,7 +217,7 @@ export default function AboutView({ onNavigate }: AboutViewProps) {
               </div>
               <h3 className="text-sm font-bold text-slate-900">Wer plant, setzt auch um</h3>
               <p className="text-xs text-slate-500 leading-relaxed font-semibold">
-                Strategie, Systeme, Automatisierungen, Tracking und Kampagnen liegen bei derselben Person. So gehen bei Übergaben keine Informationen verloren, und Sie haben einen Ansprechpartner für alles.
+                Strategie, Kampagnen, Inhalte und Systeme werden von denselben Personen geplant und umgesetzt. So gehen bei Übergaben keine Informationen verloren, und Sie haben eine Ansprechperson für das ganze Projekt.
               </p>
             </motion.div>
 
@@ -211,7 +230,7 @@ export default function AboutView({ onNavigate }: AboutViewProps) {
               </div>
               <h3 className="text-sm font-bold text-slate-900">Gemessen an Ihren Geschäftszahlen</h3>
               <p className="text-xs text-slate-500 leading-relaxed font-semibold">
-                Reichweite, Klicks oder ein neues Tool sind kein Ziel an sich. Wir messen unsere Arbeit an dem, was für Ihr Unternehmen zählt: Anfragen, Aufträge, Reaktionszeiten oder eingesparte Stunden.
+                Reichweite, Klicks oder ein neues Tool sind kein Ziel an sich. Wir legen zu Beginn fest, woran ein Projekt gemessen wird, etwa an Anfragen, Aufträgen, Reaktionszeiten oder eingesparten Stunden. Bei einem Markenfilm kann das Ziel auch ein anderes sein.
               </p>
             </motion.div>
           </div>

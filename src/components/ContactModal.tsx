@@ -1,5 +1,5 @@
 /**
- * Overlay «Potenzial besprechen» mit qualifizierender Formularstrecke.
+ * Overlay «Gespräch anfragen» mit qualifizierender Formularstrecke (Titel = Strecke der Seite).
  * Die Strecke wird beim Öffnen aus dem aktuellen Pfad bestimmt (src/data/leadFlows.ts).
  * Mobil als Vollbild-Sheet, ab sm als zentriertes Fenster. Escape und Klick auf den Hintergrund schliessen.
  */

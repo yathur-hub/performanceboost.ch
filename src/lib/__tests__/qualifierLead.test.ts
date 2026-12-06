@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LEAD_FLOWS, resolveFlow } from '../../data/leadFlows';
+import { EDITORIAL_ROUTE, LEAD_FLOWS, resolveFlow } from '../../data/leadFlows';
 import { EMPTY_CONTACT, buildQualifierPayload, validateContact } from '../qualifierLead';
 import { overlayLocation } from '../../components/ContactModal';
 
@@ -12,18 +12,42 @@ describe('Formularstrecken', () => {
   it('ordnet Seiten der passenden Strecke zu', () => {
     expect(resolveFlow('/').id).toBe('general');
     expect(resolveFlow('/leistungen/marketing-automation').id).toBe('automation');
-    expect(resolveFlow('/leistungen/marketing').id).toBe('marketing');
+    expect(resolveFlow('/marketing').id).toBe('marketing');
+    expect(resolveFlow('/studios').id).toBe('studios');
+    expect(resolveFlow('/media/').id).toBe('media');
+    expect(resolveFlow('/technology').id).toBe('technology');
+    expect(resolveFlow('/leistungen/ki-im-unternehmen').id).toBe('ai');
     expect(resolveFlow('/leistungen/paid-social-ecommerce').id).toBe('ecommerce');
     expect(resolveFlow('/loesungen/vertrieb-optimieren').id).toBe('sales');
     expect(resolveFlow('/loesungen/handwerk').id).toBe('branch');
     expect(resolveFlow('/referenzen/').id).toBe('general');
   });
 
-  it('jede Strecke endet mit Grösse und Zeitpunkt, alle Fragen haben Optionen', () => {
+  it('jede Strecke ohne Weiche endet mit Grösse und Zeitpunkt, alle Fragen haben Optionen', () => {
     for (const f of Object.values(LEAD_FLOWS)) {
-      expect(f.questions.slice(-2).map((q) => q.id)).toEqual(['size', 'timing']);
-      for (const q of f.questions) expect(q.options.length).toBeGreaterThanOrEqual(3);
+      for (const q of f.questions) expect(q.options.length, `${f.id}/${q.id}`).toBeGreaterThanOrEqual(3);
+      if (f.questions.some((q) => q.routes)) continue;
+      expect(f.questions.slice(-2).map((q) => q.id), f.id).toEqual(['size', 'timing']);
     }
+  });
+
+  it('Weichen: jede Antwort führt auf eine bestehende Strecke oder auf den redaktionellen Hinweis', () => {
+    for (const f of Object.values(LEAD_FLOWS)) {
+      for (const q of f.questions.filter((x) => x.routes)) {
+        expect(Object.keys(q.routes!).sort(), `${f.id}/${q.id}`).toEqual([...q.options].sort());
+        for (const target of Object.values(q.routes!)) {
+          if (target === EDITORIAL_ROUTE) continue;
+          expect(LEAD_FLOWS[target], `${f.id} → ${target}`).toBeDefined();
+          expect(LEAD_FLOWS[target].questions.some((x) => x.routes), `${target} darf keine weitere Weiche haben`).toBe(false);
+        }
+      }
+    }
+  });
+
+  it('redaktionelle Anliegen sind von der Startseite und von Media aus erreichbar', () => {
+    const editorialFrom = (id: string) => LEAD_FLOWS[id].questions.some((q) => Object.values(q.routes ?? {}).includes(EDITORIAL_ROUTE));
+    expect(editorialFrom('general')).toBe(true);
+    expect(editorialFrom('media')).toBe(true);
   });
 
   it('overlayLocation ist pro Seite eindeutig', () => {

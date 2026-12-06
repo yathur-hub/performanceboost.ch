@@ -1,5 +1,7 @@
 # Kontaktformular → n8n: Payload-Vertrag v3
 
+> Seit 06.12.2026 ergänzt durch Schema 4.0 (submissionId, classification, source), siehe `docs/lead-management/01-architektur.md`. Alle Felder hier bleiben gültig.
+
 Endpoint: `POST https://n8n.performanceboost.ch/webhook/performanceboost/contact-v3`
 Header: `Content-Type: text/plain` (bewusst, vermeidet CORS-Preflight). Body = JSON-String.
 

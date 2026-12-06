@@ -10,7 +10,9 @@ import {
 import { motion } from 'motion/react';
 import { EXTENDED_SERVICES_DATA } from '../data/servicesExtendedData';
 import { readRememberedResult } from '../data/problemFinder';
-import { SERVICE_AREAS, primaryAreaOf, relatedServices } from '../data/serviceAreas';
+import { relatedServices } from '../data/serviceAreas';
+import { DIVISIONS, SERVICE_DIVISION, divisionOfService } from '../data/divisions';
+import { DivisionMark } from '../components/divisions/DivisionMark';
 import { PHASES } from '../data/approach';
 import Link from '../components/Link';
 import { Breadcrumb, TeaserCard } from '../components/bp/Blocks';
@@ -32,7 +34,7 @@ const RESULT_PACKAGES = [
     desc: 'Standortbestimmung, Einrichtung der wichtigsten Anwendungen mit Rechten und Freigaben, Schulung des Teams und schriftliche Regeln für Daten und Tools.',
     result: 'Drei bis fünf KI-Anwendungen sind im Alltag im Einsatz, das Team ist geschult, die Regeln sind verabschiedet.',
     href: '/leistungen/ki-im-unternehmen',
-    linkText: 'Governance',
+    linkText: 'AI Governance',
   },
   {
     title: 'Stack aufräumen',
@@ -45,7 +47,7 @@ const RESULT_PACKAGES = [
     title: 'Lead-System',
     desc: 'Angebot und Botschaft schärfen, Landingpage, Formular mit automatischer Vorqualifizierung, Messung bis ins CRM und die passenden Kampagnen.',
     result: 'Neue Anfragen kommen eingeordnet und mit Quelle im CRM an, und Sie kennen die Kosten pro qualifizierter Anfrage.',
-    href: '/leistungen/marketing',
+    href: '/marketing',
     linkText: 'Marketing',
   },
 ];
@@ -160,15 +162,14 @@ export default function ServicesView({ currentSlug, onNavigate }: ServicesViewPr
       return (
         <div className="pt-32 md:pt-36 pb-20 text-slate-800 space-y-16 md:space-y-28 animate-fadeIn" id={`service-detail-${service.slug}`}>
           
-          {/* Breadcrumb: Startseite / Leistungen / Leistungsfeld / Leistung */}
+          {/* Breadcrumb: Startseite / Geschäftsbereich / Leistung */}
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
             <Breadcrumb
               items={[
                 { label: 'Startseite', href: '/' },
-                { label: 'Leistungen', href: '/leistungen' },
-                ...(primaryAreaOf(service.slug)
-                  ? [{ label: primaryAreaOf(service.slug)!.shortLabel, href: `/leistungen/${primaryAreaOf(service.slug)!.id}` }]
-                  : []),
+                ...(divisionOfService(service.slug)
+                  ? [{ label: divisionOfService(service.slug)!.label, href: divisionOfService(service.slug)!.path }]
+                  : [{ label: 'Leistungen', href: '/leistungen' }]),
                 { label: service.title },
               ]}
             />
@@ -218,7 +219,7 @@ export default function ServicesView({ currentSlug, onNavigate }: ServicesViewPr
                   onClick={handleConsultation}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-12 bg-[#686CFA] hover:bg-[#5a5fe0] text-white font-display font-semibold px-7 py-3.5 rounded-full transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#686CFA]/40"
                 >
-                  {primaryAreaOf(service.slug)?.ctaLabel ?? 'Erstgespräch vereinbaren'} <ArrowRight className="w-4 h-4 text-white" />
+                  {divisionOfService(service.slug)?.cta.label ?? 'Erstgespräch vereinbaren'} <ArrowRight className="w-4 h-4 text-white" />
                 </button>
               </div>
               <HeroTrust className="pt-1" />
@@ -465,12 +466,12 @@ export default function ServicesView({ currentSlug, onNavigate }: ServicesViewPr
               <div className="space-y-2">
                 <h2 className="text-2xl sm:text-3xl font-display font-semibold text-slate-900 tracking-tight">Passende Leistungen</h2>
               </div>
-              {primaryAreaOf(service.slug) && (
+              {divisionOfService(service.slug) && (
                 <Link
-                  href={`/leistungen/${primaryAreaOf(service.slug)!.id}`}
+                  href={divisionOfService(service.slug)!.path}
                   className="text-xs font-bold text-[#686CFA] inline-flex items-center gap-1.5"
                 >
-                  Alles zu {primaryAreaOf(service.slug)!.shortLabel} <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  Alles zu {divisionOfService(service.slug)!.name} <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
               )}
             </div>
@@ -506,10 +507,10 @@ export default function ServicesView({ currentSlug, onNavigate }: ServicesViewPr
         <div className="absolute top-0 left-10 w-80 h-80 bg-[#686CFA]/5 rounded-full blur-3xl pointer-events-none" />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 relative z-10">
           <h1 className="text-4xl sm:text-6xl font-display font-semibold text-slate-950 tracking-tight leading-[1.1]">
-            Agentic Marketing, Sales und Processes als ein System.
+            Leistungen der vier Geschäftsbereiche
           </h1>
           <p className="text-slate-500 text-body-lg max-w-2xl mx-auto leading-relaxed font-medium">
-            Jede Leistung ist ein Baustein desselben Systems, das auf KI aufbaut. Wir entwerfen es mit Ihnen, bauen es und verbessern es im Betrieb, damit Ihr Unternehmen wachsen kann, ohne dass die Handarbeit mitwächst. Jeder Baustein gehört zu einem Bereich, das Vorgehen ist in allen gleich. Inhaber Yathur Nathan setzt sie persönlich um.
+            Marketing, Studios, Media und Technology lassen sich einzeln beauftragen und bei Bedarf in einem Projekt verbinden. Hier finden Sie alle Leistungen auf einen Blick, sortiert nach Geschäftsbereich.
           </p>
         </div>
       </section>
@@ -519,11 +520,11 @@ export default function ServicesView({ currentSlug, onNavigate }: ServicesViewPr
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-3xl">
-              <h2 className="text-2xl sm:text-3xl font-display font-semibold text-slate-900 tracking-tight">Ein Vorgehen für alle Bereiche</h2>
-              <p className="text-body-sm text-slate-600 leading-relaxed">Vier Phasen, je nach Ausgangslage unterschiedlich gewichtet. Sie steigen dort ein, wo Ihr Unternehmen heute steht.</p>
+              <h2 className="text-2xl sm:text-3xl font-display font-semibold text-slate-900 tracking-tight">Vier Phasen für Marketing und Technology</h2>
+              <p className="text-body-sm text-slate-600 leading-relaxed">Je nach Ausgangslage unterschiedlich gewichtet. Sie steigen dort ein, wo Ihr Unternehmen heute steht. Filmproduktionen und redaktionelle Arbeit folgen eigenen Abläufen.</p>
             </div>
             <Link href="/ansatz" className="text-xs font-bold text-[#686CFA] inline-flex items-center gap-1.5 shrink-0">
-              Zum Ansatz <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              Zur Arbeitsweise <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Link>
           </div>
           <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -539,27 +540,31 @@ export default function ServicesView({ currentSlug, onNavigate }: ServicesViewPr
         </div>
       </section>
 
-      {/* Leistungen nach Leistungsfeld */}
+      {/* Leistungen nach Geschäftsbereich */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20 animate-fadeIn">
-        {SERVICE_AREAS.filter((a) => a.kind === 'area').map((area) => {
-          const areaServices = SERVICES.filter((s) => primaryAreaOf(s.slug)?.id === area.id);
+        {DIVISIONS.map((division) => {
+          const divisionServices = SERVICES.filter((s) => SERVICE_DIVISION[s.slug] === division.id);
+          const withoutPage = division.offerings.flatMap((g) => g.items).filter((o) => !o.href);
+          // Eigene Leistungsseiten ausserhalb von /leistungen (z. B. /studios/<slug>)
+          const ownPages = division.offerings.flatMap((g) => g.items).filter((o) => o.href && !o.href.startsWith('/leistungen/'));
           return (
-            <div key={area.id} className="space-y-8" id={`leistungsfeld-${area.id}`}>
+            <div key={division.id} className="space-y-8" id={`bereich-${division.id}`}>
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-line/80 pb-5">
-                <div className="space-y-2 max-w-3xl">
-                  <p className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#686CFA]">{area.label} · {area.subtitle}</p>
-                  <h2 className="text-2xl sm:text-3xl font-display font-semibold text-slate-900 tracking-tight">{area.cardTitle}</h2>
-                  <p className="text-body-sm text-slate-600 leading-relaxed">{area.teaser}</p>
+                <div className="flex items-start gap-4 max-w-3xl">
+                  <DivisionMark id={division.id} className="w-12 h-12 shrink-0" />
+                  <div className="space-y-2">
+                    <p className="text-[11px] font-mono font-bold uppercase tracking-widest" style={{ color: division.accent }}>{division.name} · {division.tagline}</p>
+                    <h2 lang="en" className="text-2xl sm:text-3xl font-display font-semibold text-slate-900 tracking-tight">{division.label}</h2>
+                    <p className="text-body-sm text-slate-600 leading-relaxed">{division.cardDesc}</p>
+                  </div>
                 </div>
-                <Link href={`/leistungen/${area.id}`} className="text-xs font-bold text-[#686CFA] inline-flex items-center gap-1.5 shrink-0">
-                  Alles zu {area.labelZu} <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                <Link href={division.path} className="text-xs font-bold text-[#686CFA] inline-flex items-center gap-1.5 shrink-0">
+                  Alles zu {division.label} <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
               </div>
-              {(area.serviceGroups ?? [{ label: '', services: areaServices.map((x) => x.slug) }]).map((g) => (
-              <div key={g.label || 'all'} className="space-y-4">
-              {g.label && <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 font-display">{g.label}</h3>}
+              {divisionServices.length > 0 && (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {g.services.map((slug) => areaServices.find((x) => x.slug === slug)).filter((x): x is (typeof SERVICES)[number] => Boolean(x)).map((s) => {
+                {divisionServices.map((s) => {
                   const IconComp = servicesIcons[s.slug] || TrendingUp;
                   const localized = servicesCopyOverride[s.slug] || { benefit: s.shortDesc, desc: s.description };
                   return (
@@ -581,8 +586,32 @@ export default function ServicesView({ currentSlug, onNavigate }: ServicesViewPr
                   );
                 })}
               </div>
-              </div>
-              ))}
+              )}
+              {division.id === 'media' && (
+                <p className="text-body-sm text-slate-500 leading-relaxed max-w-3xl">
+                  Eigene redaktionelle Formate sind nicht käuflich. Inhalte im Auftrag sind als solche gekennzeichnet, etwa als Corporate Publishing.
+                </p>
+              )}
+              {ownPages.length > 0 && (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                  {ownPages.map((o) => (
+                    <TeaserCard key={o.href} href={o.href!} title={o.title} desc={o.desc} linkText="Mehr erfahren" />
+                  ))}
+                </div>
+              )}
+              {withoutPage.length > 0 && (
+                <div className="space-y-3">
+                  {(divisionServices.length > 0 || ownPages.length > 0) && <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 font-display">Weitere Leistungen</h3>}
+                  <dl className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5 bg-surface border border-line/80 rounded-3xl p-7 sm:p-9">
+                    {withoutPage.map((o) => (
+                      <div key={o.title}>
+                        <dt className="font-display font-semibold text-slate-900">{o.title}</dt>
+                        <dd className="mt-1 text-body-sm text-slate-600 leading-relaxed">{o.desc}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              )}
             </div>
           );
         })}

@@ -1,14 +1,14 @@
 /**
  * Lösungen nach Herausforderung (problemorientierte Einstiege).
  *
- * `CHALLENGE_CARDS`: alle Herausforderungen für /loesungen und die Startseite. Nur zwei haben eine eigene Seite
+ * `CHALLENGE_CARDS`: alle Herausforderungen für /loesungen. Nur zwei haben eine eigene Seite
  * (CHALLENGE_PAGES); die übrigen führen auf bestehende Seiten mit gleicher Suchintention
  * (Begründung: docs/business-performance-repositioning/03-sitemap-content-mapping.md).
  */
 
 export interface ChallengeCard {
-  /** Bereich, in dem die Herausforderung entsteht (Startseite: Label auf der Karte). */
-  area: 'Agentic Marketing' | 'Agentic Sales' | 'Agentic Processes';
+  /** Geschäftsbereich, der die Herausforderung löst (Label auf der Karte). */
+  area: 'Marketing' | 'Technology';
   title: string;
   desc: string;
   href: string;
@@ -17,42 +17,42 @@ export interface ChallengeCard {
 
 export const CHALLENGE_CARDS: ChallengeCard[] = [
   {
-    area: 'Agentic Marketing',
+    area: 'Marketing',
     title: 'Neue Kunden planbar gewinnen',
     desc: 'Neue Kunden kommen fast nur über Empfehlungen, oder das Wachstum stockt trotz Marketingbudget. Kampagnen, Website und CRM arbeiten noch nicht als ein System.',
-    href: '/leistungen/marketing',
-    linkText: 'Zu Agentic Marketing',
+    href: '/marketing',
+    linkText: 'Zu Marketing',
   },
   {
-    area: 'Agentic Sales',
+    area: 'Technology',
     title: 'Vertriebsprozesse verbessern',
     desc: 'Mehr Anfragen bedeuten mehr Vorarbeit, und das Nachfassen hängt an Einzelnen. Wo Verkaufschancen stehen, zeigt das CRM nicht.',
     href: '/loesungen/vertrieb-optimieren',
     linkText: 'Vertrieb optimieren',
   },
   {
-    area: 'Agentic Processes',
+    area: 'Technology',
     title: 'Geschäftsprozesse automatisieren',
     desc: 'Jeder Auftrag bringt Handarbeit in Excel-Listen und Datenübertragung, obwohl viele Schritte klaren Regeln folgen.',
     href: '/loesungen/prozessautomatisierung',
     linkText: 'Prozesse automatisieren',
   },
   {
-    area: 'Agentic Processes',
+    area: 'Technology',
     title: 'KI sinnvoll einsetzen',
     desc: 'Einzelne nutzen ChatGPT, aber ohne Regeln, und in den eigentlichen Abläufen hat KI noch nichts verändert.',
     href: '/leistungen/ki-im-unternehmen',
-    linkText: 'Zu Governance',
+    linkText: 'Zu AI Governance',
   },
   {
-    area: 'Agentic Processes',
+    area: 'Technology',
     title: 'Tools aufräumen und verbinden',
     desc: 'Viele Programme und Lizenzen, und trotzdem werden Daten von Hand übertragen und Zahlen widersprechen sich.',
     href: '/leistungen/martech-stack',
     linkText: 'Zum MarTech-Stack',
   },
   {
-    area: 'Agentic Sales',
+    area: 'Technology',
     title: 'Marketing und Vertrieb verbinden',
     desc: 'Marketing liefert Anfragen, der Vertrieb ist unzufrieden, und keiner weiss, was daraus geworden ist.',
     href: '/leistungen/revenue-operations',

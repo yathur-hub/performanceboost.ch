@@ -3,6 +3,8 @@ import { ArrowLeft, ArrowRight, AlertCircle, CheckCircle2, ChevronDown, Info } f
 import { motion } from 'motion/react';
 import { PREMIUM_EASE, DURATIONS } from '../lib/motion';
 import { trackEvent } from '../lib/analytics';
+import { buildLeadEnvelope, classificationTracking, newSubmissionId } from '../lib/leadEnvelope';
+import { classifyLead } from '../data/leadTaxonomy';
 import { getAttribution } from '../lib/attribution';
 import { parseRoute } from '../lib/routes';
 import { isConfirmedLead } from '../lib/leadPayload';
@@ -90,6 +92,7 @@ export default function FinanceLeadForm({ pageSlug, defaultSegment, toolContext 
   const [submittedName, setSubmittedName] = useState('');
   const [submittedLarge, setSubmittedLarge] = useState(false);
   const startedAtRef = useRef<string | null>(null);
+  const submissionIdRef = useRef<string>(newSubmissionId());
   const formRef = useRef<HTMLFormElement>(null);
   const formLocation = `finanz_${pageSlug}`;
 
@@ -100,6 +103,7 @@ export default function FinanceLeadForm({ pageSlug, defaultSegment, toolContext 
     page_type: parseRoute(window.location.pathname).pageType,
     segment: values.segment || undefined,
     team_size: values.teamSize || undefined,
+    ...classificationTracking(classifyLead(window.location.pathname, 'finance')),
   });
 
   const handleFirstInteraction = () => {
@@ -157,7 +161,8 @@ export default function FinanceLeadForm({ pageSlug, defaultSegment, toolContext 
     trackEvent('form_submit', trackingBase());
 
     const route = parseRoute(window.location.pathname);
-    const payload = buildFinanceLeadPayload(
+    const envelope = buildLeadEnvelope({ submissionId: submissionIdRef.current, formId: FORM_ID, formType: 'finance', flowId: 'finance' });
+    const payload = { ...buildFinanceLeadPayload(
       values,
       {
         formId: FORM_ID,
@@ -171,7 +176,7 @@ export default function FinanceLeadForm({ pageSlug, defaultSegment, toolContext 
         attribution: getAttribution(),
       },
       toolContext,
-    );
+    ), ...envelope };
 
     try {
       const response = await fetch(CONTACT_WEBHOOK_URL, {
@@ -190,6 +195,7 @@ export default function FinanceLeadForm({ pageSlug, defaultSegment, toolContext 
       setStatus('success');
       setValues({ ...EMPTY_FINANCE_LEAD, segment: defaultSegment || '' });
       startedAtRef.current = null;
+      submissionIdRef.current = newSubmissionId();
     } catch {
       trackEvent('form_error', { ...trackingBase(), error_type: navigator.onLine ? 'submit' : 'offline', form_step: 2 });
       setStatus('error');
