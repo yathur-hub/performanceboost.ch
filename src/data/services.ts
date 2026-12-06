@@ -138,7 +138,7 @@ export const SERVICES: ServiceDetail[] = [
   },
   {
     id: 'revenue-operations',
-    title: 'Agentic Revenue Operations (RevOps)',
+    title: 'Revenue Operations (RevOps)',
     slug: 'revenue-operations',
     shortDesc: 'Gemeinsame Zahlen, Definitionen und Abläufe für Marketing und Vertrieb, mit festen Prüfungen für Datenqualität und Pipeline und einem Agenten für unklare Fälle.',
     description: 'Wenn Marketing, Vertrieb und Kundenbetreuung mit unterschiedlichen Zahlen und Tools arbeiten, gehen Anfragen und Umsatz verloren. Wir legen gemeinsame Definitionen und Kennzahlen fest und verbinden Ihre Systeme so, dass Übergaben automatisch funktionieren. Darauf prüfen feste Regeln laufend Datenqualität und Pipeline, unklare Fälle bereitet ein Agent auf, Korrekturen gibt Ihr Team frei.',
@@ -192,7 +192,7 @@ export const SERVICES: ServiceDetail[] = [
   },
   {
     id: 'ki-agenten',
-    title: 'KI-Agenten & Agentic Automation',
+    title: 'KI-Agenten & agentische Workflows',
     slug: 'ki-agenten',
     shortDesc: 'KI-Agenten, die Anfragen prüfen, Firmen recherchieren und das Nachfassen vorbereiten, mit begrenzten Rechten und Freigabe durch Ihr Team.',
     description: 'Ein KI-Agent erledigt eine Aufgabe über mehrere Schritte und Systeme, etwa eine Anfrage prüfen und einordnen, das Unternehmen recherchieren, alles ins CRM eintragen und eine Antwort vorbereiten. Er arbeitet nur mit den Rechten, die er dafür braucht, jeder Schritt wird protokolliert, und bevor etwas nach aussen geht, gibt Ihr Team frei. Wo ein fester Workflow reicht, empfehlen wir den Workflow.',

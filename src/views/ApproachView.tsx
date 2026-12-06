@@ -1,14 +1,16 @@
 /**
- * /ansatz: Vorgehensmodell (Delivery Framework) für alle drei Bereiche.
+ * /ansatz (Arbeitsweise): vier Phasen für Marketing- und Technology-Projekte, dazu die eigenen Abläufe von Studios
+ * (Produktion) und Media (Redaktion), siehe src/data/divisions.ts `method`.
  * Die Phasen sind keine Leistungen. Sie sind modular: Einstieg je nach Ausgangslage, 03 und 04 wiederholen sich.
  * Daten: src/data/approach.ts. Ersetzt /leistungen/strategie (301).
  */
 import React from 'react';
 import { ArrowRight, RotateCcw } from 'lucide-react';
-import { Breadcrumb, Container, CtaButton, FaqList, SectionHeading, TeaserCard } from '../components/bp/Blocks';
+import { Breadcrumb, Container, CtaButton, FaqList, SectionHeading } from '../components/bp/Blocks';
 import { HeroTrust, LeadCtaSection } from '../components/bp/Conversion';
 import { PHASES, PRINCIPLES, WORK_MODES } from '../data/approach';
-import { AREAS } from '../data/serviceAreas';
+import { getDivision, type DivisionId } from '../data/divisions';
+import { DivisionMark } from '../components/divisions/DivisionMark';
 import Link from '../components/Link';
 import { BrandVisual } from '../components/BrandVisual';
 import { PhaseAgentRail } from '../components/system/SystemBlocks';
@@ -42,19 +44,19 @@ export default function ApproachView() {
       {/* HERO */}
       <section className="pt-36 md:pt-40 pb-4 bg-surface/60">
         <Container className="space-y-7">
-          <Breadcrumb items={[{ label: 'Startseite', href: '/' }, { label: 'Ansatz' }]} />
+          <Breadcrumb items={[{ label: 'Startseite', href: '/' }, { label: 'Arbeitsweise' }]} />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="hero-enter lg:col-span-8 max-w-4xl space-y-6">
               <h1 className="text-[2rem] sm:text-5xl font-display font-semibold tracking-tight text-slate-900 leading-[1.1] text-balance">
-                Vier Phasen, die sich nach Ihrer Ausgangslage richten.
+                Wie Projekte bei performanceboost ablaufen.
               </h1>
               <p className="text-base sm:text-lg text-slate-700 leading-relaxed max-w-3xl">
-                Wir planen Marketing, Vertrieb und Abläufe so, als wären Automatisierung und KI-Agenten von Anfang an Teil der Architektur.
-                Wir legen Zielbild und Architektur fest, setzen um und prüfen mit echten Fällen, befähigen Ihr Team und verbessern
-                laufend. Nicht jedes Vorhaben braucht alle vier Phasen. Wir steigen dort ein, wo Ihr Unternehmen heute steht.
+                Jeder Geschäftsbereich arbeitet so, wie es sein Handwerk verlangt. Marketing- und Technology-Projekte folgen vier Phasen,
+                von Zielbild und Architektur bis zur laufenden Verbesserung. Filme entstehen in einem Produktionsablauf, redaktionelle
+                Beiträge in einem redaktionellen. Gemeinsam ist allen, dass Umfang, Ergebnis und Preis vor dem Start feststehen.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 pt-2">
-                <CtaButton label="Mit einer Performance-Analyse starten" location="ansatz_hero" pageSlug="ansatz" />
+                <CtaButton label="Projekt besprechen" location="ansatz_hero" pageSlug="ansatz" />
               </div>
               <HeroTrust />
             </div>
@@ -69,8 +71,8 @@ export default function ApproachView() {
       <section>
         <Container className="space-y-8">
           <SectionHeading
-            title="Die vier Phasen"
-            intro="Architecture & Setup und Roll-out & Hypercare bilden meist ein Projekt mit klarem Ende. Enablement und Iteration & Optimization wiederholen sich, solange wir zusammenarbeiten."
+            title="Vier Phasen für Marketing und Technology"
+            intro="Architecture & Setup und Roll-out & Hypercare bilden meist ein Projekt mit klarem Ende. Enablement und Iteration & Optimization wiederholen sich, solange wir zusammenarbeiten. Nicht jedes Vorhaben braucht alle vier Phasen."
           />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {[
@@ -143,7 +145,7 @@ export default function ApproachView() {
             ))}
           </ul>
           <Link href="/leistungen/ki-im-unternehmen" className="inline-flex items-center gap-1.5 text-xs font-bold text-[#686CFA] hover:text-accent-strong">
-            Governance für KI-Agenten <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            AI Governance für KI-Agenten <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </Link>
         </Container>
       </section>
@@ -151,7 +153,7 @@ export default function ApproachView() {
       {/* ARBEITSFORMEN */}
       <section id="zusammenarbeit" className="scroll-mt-28">
         <Container className="space-y-8">
-          <SectionHeading title="So beginnt eine Zusammenarbeit" intro="Drei Arten, mit uns zu arbeiten. Die meisten Kunden starten mit der Analyse." />
+          <SectionHeading title="So beginnt eine Zusammenarbeit in Marketing und Technology" intro="Drei Arten, mit uns zu arbeiten. Viele Kunden starten mit der Analyse." />
           <ol className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {WORK_MODES.map((m, idx) => (
               <li key={m.title} className="bg-surface border border-line/80 p-7 sm:p-8 rounded-3xl flex flex-col gap-3">
@@ -169,17 +171,43 @@ export default function ApproachView() {
         </Container>
       </section>
 
-      {/* PHASEN IN DEN BEREICHEN */}
+      {/* EIGENE ABLÄUFE VON STUDIOS UND MEDIA */}
       <section>
         <Container className="space-y-8">
           <SectionHeading
-            title="Dasselbe Vorgehen in jedem Bereich"
-            intro="Die Phasen bleiben gleich, ob es um Kampagnen, ein CRM oder einen Ablauf mit KI-Agenten geht. Welche Daten, Regeln und Freigaben es braucht, unterscheidet sich."
+            title="Studios und Media arbeiten anders"
+            intro="Eine Filmproduktion und eine Recherche brauchen keinen Roll-out und keine Hypercare. Sie folgen den Abläufen ihres Handwerks."
           />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {AREAS.map((a) => (
-              <TeaserCard key={a.id} href={`/leistungen/${a.id}`} title={a.label} desc={`Zum Beispiel: ${a.phaseExamples?.[0] ?? a.teaser}`} linkText={`So gehen wir im Bereich ${a.label} vor`} />
-            ))}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            {(['studios', 'media'] as DivisionId[]).map((id) => {
+              const d = getDivision(id);
+              return (
+                <div key={id} className="bg-surface border border-line/80 rounded-3xl p-7 sm:p-8 space-y-5">
+                  <div className="flex items-center gap-3">
+                    <DivisionMark id={id} className="w-10 h-10" />
+                    <div>
+                      <h3 className="font-display font-semibold text-slate-900">{d.method.title}</h3>
+                      <p className="text-xs text-slate-500">{d.name}</p>
+                    </div>
+                  </div>
+                  <ol className="space-y-4">
+                    {d.method.steps.map((st, i) => (
+                      <li key={st.label} className="flex gap-4">
+                        <span className="text-[11px] font-mono font-bold pt-0.5" style={{ color: d.accent }}>0{i + 1}</span>
+                        <span>
+                          <span lang="en" className="block text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400">{st.label}</span>
+                          <span className="block font-semibold text-slate-900">{st.title}</span>
+                          <span className="block mt-1 text-body-sm text-slate-600 leading-relaxed">{st.desc}</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                  <Link href={d.path} className="inline-flex items-center gap-1.5 text-xs font-bold text-[#686CFA] hover:text-accent-strong">
+                    Zu {d.name} <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
+              );
+            })}
           </div>
         </Container>
       </section>
@@ -187,7 +215,7 @@ export default function ApproachView() {
       {/* FAQ */}
       <section>
         <Container className="max-w-4xl space-y-8">
-          <SectionHeading title="Fragen zum Vorgehen" />
+          <SectionHeading title="Fragen zur Arbeitsweise" />
           <FaqList items={FAQ} />
         </Container>
       </section>
@@ -195,8 +223,8 @@ export default function ApproachView() {
       <LeadCtaSection
         formLocation="ansatz"
         title="Wo steigen wir bei Ihnen ein?"
-        intro="Schildern Sie kurz Ihre Ausgangslage. Wir sagen Ihnen im kostenlosen Erstgespräch, welche Phase zu Ihnen passt und was der erste sinnvolle Schritt ist."
-        ctaLabel="Ausgangslage besprechen"
+        intro="Schildern Sie kurz Ihr Vorhaben. Wir sagen Ihnen im kostenlosen Erstgespräch, wie wir vorgehen würden und was der erste sinnvolle Schritt ist."
+        ctaLabel="Projekt besprechen"
       />
     </div>
   );

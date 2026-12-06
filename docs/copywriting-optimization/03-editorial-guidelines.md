@@ -1,6 +1,6 @@
 # 03 – Redaktionsleitfaden performanceboost
 
-Stand: 06.11.2026, nachgeführt 13.11.2026 (Positionierung agentic marketing, sales & processes). Gilt für alle Texte auf performanceboost.ch: Website, Metadaten, Formulare und Ratgeber.
+Stand: 06.11.2026, nachgeführt 13.11.2026 und 06.12.2026 (Dachmarke mit vier Geschäftsbereichen, docs/dachmarke/01-konzept.md). Gilt für alle Texte auf performanceboost.ch: Website, Metadaten, Formulare und Ratgeber.
 
 ## 1. Haltung und Tonalität
 
@@ -15,10 +15,12 @@ Wir schreiben wie ein erfahrener Schweizer Unternehmer, der sein Handwerk verste
 - **Sie-Form**, durchgehend und konsequent. Das ist eine Entscheidung des Inhabers, auch wenn ältere Briefings «Du» nennen.
 - Wir sprechen von «wir» (performanceboost) und «Sie» bzw. «Ihr Unternehmen».
 - Markenname immer klein und zusammen: **performanceboost**. Nie «Performance Boost», «PerformanceBoost» oder «Performance-Boost», auch nicht am Satzanfang, in Alt-Texten oder Metadaten.
-- Feste Markenbegriffe bleiben unverändert: «AI-First-Scaling-Partner» (Kategorie, seit 14.11.2026, ersetzt «Business Performance Partner») und der Claim «Boost your performance through agentic marketing, sales & processes.» (seit 13.11.2026, ersetzt «We boost business performance.»). Der Claim bleibt englisch und wird mit `lang="en"` ausgezeichnet.
-- Die drei Kompetenzbereiche heissen in Navigation, Überschriften und Karten «Marketing», «Sales» und «Processes». Im Fliesstext dürfen «Vertrieb» und «Abläufe» bzw. «Prozesse» stehen.
-- Die vier Phasen tragen englische Framework-Namen (Architecture & Setup, Roll-out & Hypercare, Enablement, Iteration & Optimization) und immer einen deutschen Titel daneben. Sie sind ein Vorgehen, keine Leistung: nie als Angebot oder Menüpunkt formulieren.
-- Agentic AI ist Mittel, nicht Zweck. Immer sagen, was ein Agent konkret erledigt und wo ein Mensch freigibt. Keine Autonomie versprechen, die sich nicht verlässlich umsetzen lässt. «AI-powered», «revolutionär» und «Gamechanger» werden nicht verwendet.
+- Feste Markenbegriffe (freigegeben 06.12.2026): Claim «Engineering business growth.» (englisch, ersetzt «Boost your performance through agentic marketing, sales & processes.»). Hero-Subheadline und Unternehmensbeschreibungen stehen verbindlich in `src/data/divisions.ts` (`BRAND`) und werden nicht abgewandelt. Den Claim nicht auf jeder Unterseite wiederholen, «Engineering» und «Growth» nicht in Fliesstexten häufen. Kern der Positionierung: Marketing, Vertrieb und Technologie verbunden mit eigener kreativer und technischer Umsetzung. Media wird darin nicht als Mittel zur Kundengewinnung genannt. Die Kategorie «AI-First-Scaling-Partner» wird nicht mehr verwendet.
+- Die vier Geschäftsbereiche heissen in Navigation, Überschriften und Karten «Marketing», «Studios», «Media» und «Technology», vollständig «performanceboost Marketing» usw. Sie sind Bereiche eines Unternehmens, keine eigenen Firmen. Beschreibungen dazu immer auf Deutsch.
+- Die vier Phasen tragen englische Framework-Namen (Architecture & Setup, Roll-out & Hypercare, Enablement, Iteration & Optimization) und immer einen deutschen Titel daneben. Sie gelten für Marketing und Technology, nicht für Studios und Media. Sie sind ein Vorgehen, keine Leistung: nie als Angebot oder Menüpunkt formulieren.
+- KI und Agenten sind Methode, nicht Identität. «Agentic», «AI-First» und «Scaling» nur, wo sie fachlich etwas aussagen. Immer sagen, was ein Agent konkret erledigt und wo ein Mensch freigibt. Keine Autonomie versprechen, die sich nicht verlässlich umsetzen lässt. «AI-powered», «revolutionär» und «Gamechanger» werden nicht verwendet.
+- Media: Journalistische Inhalte nie als Leistung oder Verkaufsargument formulieren. Auftragskommunikation immer als solche benennen. Geplante Formate als geplant kennzeichnen.
+- Anwendungsbeispiele ohne belegten Kundenfall als «Beispiel» kennzeichnen.
 
 ## 3. Schweizer Rechtschreibung
 

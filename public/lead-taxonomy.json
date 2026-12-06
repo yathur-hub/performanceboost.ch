@@ -1,0 +1,188 @@
+{
+  "schema_version": "4.0",
+  "divisions": [
+    {
+      "division_id": "marketing",
+      "division_label": "Marketing"
+    },
+    {
+      "division_id": "studios",
+      "division_label": "Studios"
+    },
+    {
+      "division_id": "media",
+      "division_label": "Media"
+    },
+    {
+      "division_id": "technology",
+      "division_label": "Technology"
+    },
+    {
+      "division_id": "general",
+      "division_label": "Allgemein"
+    }
+  ],
+  "services": [
+    {
+      "service_id": "growth-strategy",
+      "service_label": "KI-gestützte Marketing- & Wachstumsstrategie",
+      "division_id": "marketing",
+      "page_path": "/leistungen/growth-strategy",
+      "inquiry_type": "project_inquiry"
+    },
+    {
+      "service_id": "demand-generation",
+      "service_label": "Performance Marketing mit KI-Agenten",
+      "division_id": "marketing",
+      "page_path": "/leistungen/demand-generation",
+      "inquiry_type": "project_inquiry"
+    },
+    {
+      "service_id": "lead-generation",
+      "service_label": "KI-gestützte Lead-Generierung & GEO",
+      "division_id": "marketing",
+      "page_path": "/leistungen/lead-generation",
+      "inquiry_type": "project_inquiry"
+    },
+    {
+      "service_id": "marketing-automation",
+      "service_label": "KI-gestütztes CRM & Marketing Automation",
+      "division_id": "technology",
+      "page_path": "/leistungen/marketing-automation",
+      "inquiry_type": "project_inquiry"
+    },
+    {
+      "service_id": "sales-enablement",
+      "service_label": "Sales Enablement mit KI-Recherche",
+      "division_id": "technology",
+      "page_path": "/leistungen/sales-enablement",
+      "inquiry_type": "project_inquiry"
+    },
+    {
+      "service_id": "revenue-operations",
+      "service_label": "Revenue Operations (RevOps)",
+      "division_id": "technology",
+      "page_path": "/leistungen/revenue-operations",
+      "inquiry_type": "project_inquiry"
+    },
+    {
+      "service_id": "ai-automation",
+      "service_label": "KI-Enablement: Einführung & Schulung",
+      "division_id": "technology",
+      "page_path": "/leistungen/ai-automation",
+      "inquiry_type": "project_inquiry"
+    },
+    {
+      "service_id": "ki-agenten",
+      "service_label": "KI-Agenten & agentische Workflows",
+      "division_id": "technology",
+      "page_path": "/leistungen/ki-agenten",
+      "inquiry_type": "project_inquiry"
+    },
+    {
+      "service_id": "martech-stack",
+      "service_label": "KI-fähiger MarTech-Stack",
+      "division_id": "technology",
+      "page_path": "/leistungen/martech-stack",
+      "inquiry_type": "project_inquiry"
+    },
+    {
+      "service_id": "data-analytics",
+      "service_label": "Tracking, Attribution & Reporting",
+      "division_id": "marketing",
+      "page_path": "/leistungen/data-analytics",
+      "inquiry_type": "project_inquiry"
+    },
+    {
+      "service_id": "ecommerce-performance",
+      "service_label": "E-Commerce Performance",
+      "division_id": "marketing",
+      "page_path": "/leistungen/ecommerce-performance",
+      "inquiry_type": "project_inquiry"
+    },
+    {
+      "service_id": "dtc-growth-acquisition",
+      "service_label": "Kundengewinnung für Online-Marken (D2C)",
+      "division_id": "marketing",
+      "page_path": "/leistungen/dtc-growth-acquisition",
+      "inquiry_type": "project_inquiry"
+    },
+    {
+      "service_id": "customer-retention",
+      "service_label": "Kundenbindung & Wiederkäufe",
+      "division_id": "marketing",
+      "page_path": "/leistungen/customer-retention",
+      "inquiry_type": "project_inquiry"
+    },
+    {
+      "service_id": "paid-social-ecommerce",
+      "service_label": "Meta & TikTok Ads für Online-Shops",
+      "division_id": "marketing",
+      "page_path": "/leistungen/paid-social-ecommerce",
+      "inquiry_type": "project_inquiry"
+    },
+    {
+      "service_id": "ki-im-unternehmen",
+      "service_label": "AI Governance",
+      "division_id": "technology",
+      "page_path": "/leistungen/ki-im-unternehmen",
+      "inquiry_type": "consultation"
+    },
+    {
+      "service_id": "corporate-brand-films",
+      "service_label": "Corporate & Brand Films",
+      "division_id": "studios",
+      "page_path": "/studios/corporate-brand-films",
+      "inquiry_type": "project_inquiry"
+    },
+    {
+      "service_id": "commercials-produktvideos",
+      "service_label": "Commercials & Produktvideos",
+      "division_id": "studios",
+      "page_path": "/studios/commercials-produktvideos",
+      "inquiry_type": "project_inquiry"
+    },
+    {
+      "service_id": "employer-branding-recruiting",
+      "service_label": "Employer Branding & Recruiting",
+      "division_id": "studios",
+      "page_path": "/studios/employer-branding-recruiting",
+      "inquiry_type": "project_inquiry"
+    },
+    {
+      "service_id": "fotografie-social-content",
+      "service_label": "Fotografie & Social Content",
+      "division_id": "studios",
+      "page_path": "/studios/fotografie-social-content",
+      "inquiry_type": "project_inquiry"
+    },
+    {
+      "service_id": "personal-branding",
+      "service_label": "Personal Branding & Thought Leadership",
+      "division_id": "media",
+      "page_path": "/media/personal-branding",
+      "inquiry_type": "project_inquiry"
+    },
+    {
+      "service_id": "recherche-redaktion",
+      "service_label": "Recherche & Redaktion",
+      "division_id": "media",
+      "page_path": "/media/recherche-redaktion",
+      "inquiry_type": "project_inquiry"
+    },
+    {
+      "service_id": "reportagen-dokumentationen",
+      "service_label": "Reportagen & Dokumentationen",
+      "division_id": "media",
+      "page_path": "/media/reportagen-dokumentationen",
+      "inquiry_type": "project_inquiry"
+    },
+    {
+      "service_id": "publishing",
+      "service_label": "Publishing & Medienformate",
+      "division_id": "media",
+      "page_path": "/media/publishing",
+      "inquiry_type": "project_inquiry"
+    }
+  ]
+}

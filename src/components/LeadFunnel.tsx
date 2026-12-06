@@ -1,18 +1,22 @@
 /**
  * Qualifizierende Formularstrecke («Potenzial besprechen»), im Overlay und auf /kontakt.
  * Schritte: Auswahlfragen der Strecke (src/data/leadFlows.ts) → Kontaktangaben mit Einwilligungen.
+ * Weichen (`routes`): Die Antwort bestimmt die Strecke, mit der es weitergeht. Redaktionelle Anliegen (EDITORIAL_ROUTE)
+ * enden mit einem Hinweis auf die E-Mail-Adresse und werden nicht an n8n gesendet (kein Verkaufs-Lead im CRM).
  * Tracking: form_start, form_step_complete (form_step = Fragen-ID), form_submit, generate_lead (nur nach n8n-Bestätigung),
  * form_error. Keine Personendaten im dataLayer.
  */
 import React, { useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, CheckCircle2, AlertCircle, Lock } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, CheckCircle2, AlertCircle, Lock, Mail } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { trackEvent } from '../lib/analytics';
 import { getAttribution } from '../lib/attribution';
 import { parseRoute } from '../lib/routes';
 import { CONTACT_WEBHOOK_URL, SITE } from '../config/site';
 import { isConfirmedLead } from '../lib/leadPayload';
-import type { LeadFlow } from '../data/leadFlows';
+import { buildLeadEnvelope, classificationTracking, newSubmissionId } from '../lib/leadEnvelope';
+import { classifyLead } from '../data/leadTaxonomy';
+import { EDITORIAL_ROUTE, LEAD_FLOWS, type LeadFlow } from '../data/leadFlows';
 import {
   EMPTY_CONTACT,
   MARKETING_CONSENT_TEXT,
@@ -30,7 +34,10 @@ type Status = 'idle' | 'submitting' | 'success' | 'error';
 const inputClass =
   'w-full bg-surface border border-slate-300 focus:border-[#686CFA] focus:ring-3 focus:ring-[#686CFA]/15 rounded-xl py-3 px-3.5 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 transition-colors outline-none aria-[invalid=true]:border-red-400';
 
-export default function LeadFunnel({ flow, formLocation, onDone }: { flow: LeadFlow; formLocation: string; onDone?: () => void }) {
+export default function LeadFunnel({ flow: initialFlow, formLocation, onDone }: { flow: LeadFlow; formLocation: string; onDone?: () => void }) {
+  // Aktive Strecke: startet mit der Strecke der Seite und wechselt an einer Weiche in die Strecke des Anliegens.
+  const [flow, setFlow] = useState<LeadFlow>(initialFlow);
+  const [editorial, setEditorial] = useState(false);
   const total = flow.questions.length + 1;
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
@@ -38,6 +45,8 @@ export default function LeadFunnel({ flow, formLocation, onDone }: { flow: LeadF
   const [errors, setErrors] = useState<Partial<Record<ContactField, string>>>({});
   const [status, setStatus] = useState<Status>('idle');
   const startedAt = useRef<string | null>(null);
+  // Eine ID pro Formularinstanz: Wiederholte Absendeversuche tragen dieselbe ID (Idempotenz in n8n und Cockpit).
+  const submissionId = useRef<string>(newSubmissionId());
   const formRef = useRef<HTMLFormElement>(null);
 
   const tracking = useMemo(
@@ -47,6 +56,8 @@ export default function LeadFunnel({ flow, formLocation, onDone }: { flow: LeadF
       form_location: formLocation,
       page_type: parseRoute(window.location.pathname).pageType,
       segment: flow.id,
+      // Geschäftsbereich und Leistung (ohne Personendaten); Antworten nur für bereichsübergreifende Anfragen relevant
+      ...classificationTracking(classifyLead(window.location.pathname, flow.id)),
     }),
     [flow, formLocation],
   );
@@ -68,6 +79,23 @@ export default function LeadFunnel({ flow, formLocation, onDone }: { flow: LeadF
   const choose = (opt: string) => {
     if (!question) return;
     start();
+    // Weiche: nachfolgende Fragen durch die Strecke des gewählten Anliegens ersetzen
+    const target = question.routes?.[opt];
+    if (target) {
+      setAnswers((prev) => ({ ...prev, [question.id]: [opt] }));
+      trackEvent('form_step_complete', { ...tracking(), form_step: question.id });
+      if (target === EDITORIAL_ROUTE) {
+        window.setTimeout(() => setEditorial(true), 180);
+        return;
+      }
+      const next = LEAD_FLOWS[target];
+      if (next) {
+        const head = flow.questions.slice(0, step + 1);
+        setFlow({ id: next.id, title: next.title, questions: [...head, ...next.questions] });
+      }
+      window.setTimeout(() => setStep((s) => s + 1), 180);
+      return;
+    }
     if (question.multi) {
       setAnswers((prev) => {
         const cur = prev[question.id] ?? [];
@@ -99,7 +127,8 @@ export default function LeadFunnel({ flow, formLocation, onDone }: { flow: LeadF
     setStatus('submitting');
     trackEvent('form_submit', tracking());
     const route = parseRoute(window.location.pathname);
-    const payload = buildQualifierPayload(flow, answers, values, {
+    const envelope = buildLeadEnvelope({ submissionId: submissionId.current, formId: QUALIFIER_FORM_ID, formType: 'qualifier', flowId: flow.id, answers });
+    const payload = { ...buildQualifierPayload(flow, answers, values, {
       formId: QUALIFIER_FORM_ID,
       formName: `Formularstrecke ${flow.title}`,
       formLocation,
@@ -109,7 +138,7 @@ export default function LeadFunnel({ flow, formLocation, onDone }: { flow: LeadF
       formStartedAt: startedAt.current,
       submittedAt: new Date().toISOString(),
       attribution: getAttribution(),
-    });
+    }), ...envelope };
     try {
       const res = await fetch(CONTACT_WEBHOOK_URL, {
         method: 'POST',
@@ -156,9 +185,9 @@ export default function LeadFunnel({ flow, formLocation, onDone }: { flow: LeadF
       {/* Fortschritt */}
       <div>
         <div className="flex items-center justify-between text-xs text-slate-500 mb-2">
-          <span>Schritt {Math.min(step + 1, total)} von {total}</span>
-          {step > 0 && (
-            <button type="button" onClick={() => setStep((s) => Math.max(0, s - 1))} className="inline-flex items-center gap-1 font-semibold text-slate-600 hover:text-slate-900">
+          <span>{question?.routes ? `Schritt ${step + 1}` : `Schritt ${Math.min(step + 1, total)} von ${total}`}</span>
+          {(step > 0 || editorial) && (
+            <button type="button" onClick={() => (editorial ? setEditorial(false) : setStep((s) => Math.max(0, s - 1)))} className="inline-flex items-center gap-1 font-semibold text-slate-600 hover:text-slate-900">
               <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" /> Zurück
             </button>
           )}
@@ -170,13 +199,31 @@ export default function LeadFunnel({ flow, formLocation, onDone }: { flow: LeadF
 
       <AnimatePresence mode="wait" initial={false}>
       <motion.div
-        key={question ? question.id : 'contact'}
+        key={editorial ? 'editorial' : question ? question.id : 'contact'}
         initial={{ opacity: 0, x: 24 }}
         animate={{ opacity: 1, x: 0 }}
         exit={{ opacity: 0, x: -24 }}
         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
       >
-      {question ? (
+      {editorial ? (
+        <div className="space-y-4">
+          <h3 className="text-xl sm:text-2xl font-display font-semibold text-slate-950 leading-snug">Redaktionelle Anliegen per E-Mail</h3>
+          <p className="text-sm text-slate-600 leading-relaxed">
+            Themenvorschläge, Hinweise, Interview- und Medienanfragen behandeln wir getrennt von Kundenanfragen. Sie werden nicht in
+            unser Vertriebssystem übernommen. Schreiben Sie uns kurz, worum es geht und bis wann Sie eine Antwort brauchen.
+          </p>
+          <p className="text-xs text-slate-500 leading-relaxed">
+            Bitte senden Sie vertrauliche Unterlagen nicht ungefragt. Wir melden uns und besprechen mit Ihnen einen geeigneten Weg.
+          </p>
+          <a
+            href={`mailto:${SITE.email}?subject=${encodeURIComponent('Redaktion: ')}`}
+            onClick={() => trackEvent('cta_click', { cta_location: `${formLocation}_redaktion`, cta_target: 'mailto' })}
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-12 px-7 rounded-full bg-[#686CFA] hover:bg-[#5a5fe0] text-white font-display font-semibold transition-colors"
+          >
+            <Mail className="w-4 h-4" aria-hidden="true" /> E-Mail schreiben
+          </a>
+        </div>
+      ) : question ? (
         <fieldset className="space-y-4">
           <legend className="text-xl sm:text-2xl font-display font-semibold text-slate-950 leading-snug">{question.label}</legend>
           {question.hint && <p className="text-sm text-slate-500 -mt-2">{question.hint}</p>}
@@ -188,6 +235,7 @@ export default function LeadFunnel({ flow, formLocation, onDone }: { flow: LeadF
                   key={opt}
                   type="button"
                   role={question.multi ? 'checkbox' : 'radio'}
+                  data-route={question.routes?.[opt]}
                   aria-checked={selected}
                   onClick={() => choose(opt)}
                   className={`group flex items-center justify-between gap-3 text-left rounded-2xl border px-4 py-3.5 text-sm font-semibold transition-all min-h-[56px] ${

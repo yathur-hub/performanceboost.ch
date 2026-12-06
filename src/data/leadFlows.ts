@@ -1,8 +1,13 @@
 /**
- * Qualifizierende Formularstrecken pro Unterseite (Overlay «Potenzial besprechen»).
+ * Qualifizierende Formularstrecken pro Unterseite (Overlay «Gespräch anfragen»).
  * Ablauf: 2–3 themenspezifische Auswahlfragen → Unternehmensgrösse → Zeitpunkt → Kontaktangaben.
  * Die Strecke wird über den aktuellen Pfad bestimmt (resolveFlow). Antworten gehen lesbar in `message`
  * und strukturiert in `qualification` an n8n (formId `qualifier`, ohne Jahresumsatz).
+ *
+ * Dachmarke (12/2026): Die allgemeine Strecke fragt zuerst nach dem Anliegen und verzweigt per `routes` in die Strecke
+ * des Geschäftsbereichs. Redaktionelle Anliegen (Media) führen auf `EDITORIAL_ROUTE`: Hinweis mit E-Mail-Adresse statt
+ * Formular, damit sie nicht als Verkaufs-Lead im CRM landen. Bestehende `title`-Werte bleiben unverändert (GA4 form_name,
+ * Cockpit formName).
  */
 
 export interface FlowQuestion {
@@ -12,7 +17,15 @@ export interface FlowQuestion {
   options: string[];
   /** Mehrfachauswahl erlaubt (mit «Weiter»-Button statt Auto-Weiter). */
   multi?: boolean;
+  /**
+   * Weiche: Antwort → ID der Strecke, mit der es weitergeht (deren Fragen ersetzen die restlichen Fragen),
+   * oder EDITORIAL_ROUTE für redaktionelle Anliegen ohne CRM-Lead.
+   */
+  routes?: Record<string, string>;
 }
+
+/** Ziel der Weiche für redaktionelle Anliegen (Media): kein Formularversand, Hinweis auf die E-Mail-Adresse. */
+export const EDITORIAL_ROUTE = 'editorial';
 
 export interface LeadFlow {
   id: string;
@@ -39,8 +52,154 @@ const flow = (id: string, title: string, questions: FlowQuestion[]): LeadFlow =>
   questions: [...questions, SIZE, TIMING],
 });
 
+/** Anliegen nach Geschäftsbereich (erste Frage der allgemeinen Strecke und der Media-Strecke). */
+const CONCERN_OPTIONS = {
+  marketing: 'Marketing und Kundengewinnung',
+  studios: 'Film, Video oder Fotografie',
+  technology: 'CRM, Automatisierung, Web oder KI',
+  combined: 'Ein Projekt über mehrere Bereiche',
+  editorial: 'Redaktion, Interview oder Medienanfrage',
+  other: 'Etwas anderes',
+} as const;
+
+const CONCERN: FlowQuestion = {
+  id: 'concern',
+  label: 'Worum geht es bei Ihrem Anliegen?',
+  options: Object.values(CONCERN_OPTIONS),
+  routes: {
+    [CONCERN_OPTIONS.marketing]: 'marketing',
+    [CONCERN_OPTIONS.studios]: 'studios',
+    [CONCERN_OPTIONS.technology]: 'technology',
+    [CONCERN_OPTIONS.combined]: 'combined',
+    [CONCERN_OPTIONS.editorial]: EDITORIAL_ROUTE,
+    [CONCERN_OPTIONS.other]: 'other',
+  },
+};
+
 export const LEAD_FLOWS: Record<string, LeadFlow> = {
-  general: flow('general', 'Potenzial besprechen', [
+  // Allgemeine Strecke (Startseite, Kontakt, Übersichten): zuerst das Anliegen, dann die Strecke des Bereichs.
+  general: { id: 'general', title: 'Gespräch anfragen', questions: [CONCERN] },
+  combined: flow('combined', 'Projekt besprechen', [
+    {
+      id: 'divisions',
+      label: 'Welche Bereiche betrifft Ihr Projekt?',
+      hint: 'Mehrfachauswahl möglich',
+      multi: true,
+      options: ['Marketing und Kampagnen', 'Film, Video oder Fotos', 'Website und Technik', 'CRM und Vertrieb', 'Automatisierung und KI', 'Noch offen'],
+    },
+    {
+      id: 'stage',
+      label: 'Wie weit ist Ihr Vorhaben?',
+      options: ['Erste Idee', 'Ziel klar, Umsetzung offen', 'Konzept vorhanden', 'Läuft, soll besser werden'],
+    },
+  ]),
+  other: flow('other', 'Anliegen besprechen', [
+    {
+      id: 'topic',
+      label: 'Was beschreibt Ihr Anliegen am besten?',
+      options: ['Strategie und Prioritäten', 'Zusammenarbeit oder Partnerschaft', 'Frage zu einem bestehenden Projekt', 'Etwas ganz anderes'],
+    },
+  ]),
+  studios: flow('studios', 'Produktion besprechen', [
+    {
+      id: 'format',
+      label: 'Was möchten Sie produzieren?',
+      hint: 'Mehrfachauswahl möglich',
+      multi: true,
+      options: ['Unternehmens- oder Markenfilm', 'Werbefilm oder Produktvideo', 'Recruiting oder Employer Branding', 'Interviews oder Testimonials', 'Fotografie', 'Social-Media-Inhalte', 'Noch offen'],
+    },
+    {
+      id: 'purpose',
+      label: 'Wofür ist die Produktion gedacht?',
+      options: ['Kampagne oder Verkauf', 'Website und Präsentationen', 'Anlass oder Jubiläum', 'Eigenständiges Film- oder Kreativprojekt', 'Noch offen'],
+    },
+  ]),
+  technology: flow('technology', 'Systeme besprechen', [
+    {
+      id: 'topic',
+      label: 'Wobei brauchen Sie Unterstützung?',
+      hint: 'Mehrfachauswahl möglich',
+      multi: true,
+      options: ['CRM und Vertrieb', 'Abläufe automatisieren', 'Systeme verbinden', 'Website oder Webanwendung', 'Eigene Software', 'KI sinnvoll einsetzen', 'Daten und Reporting'],
+    },
+    {
+      id: 'crm',
+      label: 'Nutzen Sie bereits ein CRM?',
+      options: ['Ja, HubSpot', 'Ja, ein anderes CRM', 'Excel oder Listen', 'Nein'],
+    },
+  ]),
+  // Media-Seite: Redaktionelles führt auf den E-Mail-Hinweis, Auftragskommunikation in die passende Strecke.
+  media: {
+    id: 'media',
+    title: 'Anfrage an Media',
+    questions: [
+      {
+        id: 'concern',
+        label: 'Was für ein Anliegen haben Sie?',
+        options: [
+          'Personal Branding',
+          'Themenvorschlag oder Hinweis',
+          'Interview- oder Medienanfrage',
+          'Redaktionelle Auftragsarbeit oder Corporate Publishing',
+          'Reportage oder Dokumentation im Auftrag',
+          'Film- oder Videoproduktion im Auftrag',
+        ],
+        routes: {
+          'Personal Branding': 'personalbranding',
+          'Themenvorschlag oder Hinweis': EDITORIAL_ROUTE,
+          'Interview- oder Medienanfrage': EDITORIAL_ROUTE,
+          'Redaktionelle Auftragsarbeit oder Corporate Publishing': 'publishing',
+          'Reportage oder Dokumentation im Auftrag': 'documentary',
+          'Film- oder Videoproduktion im Auftrag': 'studios',
+        },
+      },
+    ],
+  },
+  publishing: flow('publishing', 'Corporate Publishing besprechen', [
+    {
+      id: 'format',
+      label: 'Welche Inhalte brauchen Sie?',
+      hint: 'Mehrfachauswahl möglich',
+      multi: true,
+      options: ['Fachartikel oder Hintergrundbericht', 'Kundenmagazin oder Wissensformat', 'Interviews', 'Berichte oder Porträts', 'Publikationskonzept', 'Noch offen'],
+    },
+  ]),
+  // Personal Branding (kommerziell, Media): normale Formularstrecke mit CRM-Lead.
+  personalbranding: flow('personalbranding', 'Personal Branding besprechen', [
+    {
+      id: 'role',
+      label: 'Was beschreibt Ihre Rolle am besten?',
+      options: ['Unternehmer oder Gründer', 'CEO oder Führungskraft', 'Berater oder Selbständige', 'Fachexperte', 'Verwaltungsrat', 'Vertrieb', 'Andere Rolle'],
+    },
+    {
+      id: 'goal',
+      label: 'Was soll Ihre Personenmarke bewirken?',
+      hint: 'Mehrfachauswahl möglich',
+      multi: true,
+      options: ['Positionierung klären', 'Als Fachperson wahrgenommen werden', 'Regelmässig Inhalte veröffentlichen', 'Fotos oder Film', 'Relevante Reichweite aufbauen', 'Anfragen und Mandate gewinnen', 'Noch offen'],
+    },
+    {
+      id: 'status',
+      label: 'Wie präsent sind Sie heute?',
+      options: ['Kaum sichtbar', 'Gelegentlich aktiv', 'Regelmässig aktiv, aber ohne Strategie', 'Etabliert, soll weiterentwickelt werden'],
+    },
+  ]),
+  documentary: flow('documentary', 'Dokumentation besprechen', [
+    {
+      id: 'format',
+      label: 'Welche Form ist geplant?',
+      hint: 'Mehrfachauswahl möglich',
+      multi: true,
+      options: ['Textreportage', 'Fotoreportage', 'Videoreportage', 'Dokumentarischer Kurzfilm', 'Langzeitbeobachtung', 'Noch offen'],
+    },
+    {
+      id: 'publication',
+      label: 'Wo soll das Ergebnis erscheinen?',
+      options: ['Auf eigenen Kanälen des Auftraggebers', 'In einem Medium', 'Bei einem Anlass', 'Noch offen'],
+    },
+  ]),
+  // Frühere allgemeine Strecke, weiterhin für Lösungs- und Branchenseiten ohne eigene Strecke verfügbar.
+  potential: flow('potential', 'Potenzial besprechen', [
     {
       id: 'focus',
       label: 'Wo möchten Sie Ihr Unternehmen voranbringen?',
@@ -254,9 +413,14 @@ const SERVICE_FLOW: Record<string, string> = {
 
 const AREA_FLOW: Record<string, string> = {
   'ki-im-unternehmen': 'ai',
+};
+
+/** Strecke pro Geschäftsbereich (/marketing, /studios, /media, /technology). */
+const DIVISION_FLOW: Record<string, string> = {
   marketing: 'marketing',
-  sales: 'sales',
-  prozesse: 'automation',
+  studios: 'studios',
+  media: 'media',
+  technology: 'technology',
 };
 
 const CHALLENGE_FLOW: Record<string, string> = {
@@ -271,7 +435,11 @@ export function resolveFlow(pathname: string): LeadFlow {
   const path = pathname.replace(/\/+$/, '') || '/';
   const [, section, slug] = path.split('/');
   let id = 'general';
-  if (section === 'leistungen' && slug) id = SERVICE_FLOW[slug] ?? AREA_FLOW[slug] ?? 'general';
+  if (!slug && DIVISION_FLOW[section]) id = DIVISION_FLOW[section];
+  else if (section === 'studios' && slug) id = 'studios';
+  else if (section === 'media' && slug === 'personal-branding') id = 'personalbranding';
+  else if (section === 'media') id = 'media';
+  else if (section === 'leistungen' && slug) id = SERVICE_FLOW[slug] ?? AREA_FLOW[slug] ?? 'general';
   else if (section === 'loesungen' && slug) id = CHALLENGE_FLOW[slug] ?? 'branch';
   else if (section === 'martech' || section === 'werkzeuge') id = 'stack';
   else if (section === 'labor') id = 'ai';

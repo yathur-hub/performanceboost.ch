@@ -1,13 +1,11 @@
 /**
- * Kompetenzbereiche (Positionierung «Boost your performance through agentic marketing, sales & processes.»).
+ * Fachinhalte zu Marketing, Vertrieb, Abläufen und Governance (ehemals die drei «Agentic»-Bereiche, bis 12/2026).
  *
- * Drei Ebenen, strikt getrennt (docs/agentic-positioning/01):
- * - Was wir verbessern: die drei Bereiche Marketing, Sales, Prozesse (`kind: 'area'`).
- * - Was wir konkret leisten: die Leistungen in `services` (Detailseiten aus services.ts).
- * - Wie wir vorgehen: die vier Phasen in src/data/approach.ts (kein Bereich, keine Leistung).
- * Agentic AI ist der Enabler in allen drei Bereichen und hat eine übergreifende Seite (`kind: 'capability'`).
- *
- * Zentrale Quelle für: Hub-Seiten /leistungen/<id>, Navigation, Footer, Startseite, Leistungsübersicht.
+ * Seit der Neupositionierung als Dachmarke (docs/dachmarke/01-konzept.md) sind die Geschäftsbereiche in
+ * src/data/divisions.ts die primäre Struktur. Diese Datei bleibt die Quelle für Fachinhalte, die dort weiterverwendet werden:
+ * - `kind: 'area'` (marketing, sales, prozesse): keine eigenen Seiten mehr (301 auf /marketing bzw. /technology).
+ *   Ihre Abschnitte zu KI und Agenten, Einordnungen und eigener Praxis erscheinen auf den Seiten Marketing und Technology.
+ * - `kind: 'capability'` (ki-im-unternehmen = AI Governance): eigene Seite /leistungen/ki-im-unternehmen, Teil von Technology.
  * Texte: Sie-Form, keine Zahlen oder Ergebnisse ohne belegten Kundenfall.
  */
 import { SERVICES } from './services';
@@ -71,7 +69,7 @@ export interface ServiceArea {
 }
 
 /** Vom Inhaber bestätigte Abläufe aus dem eigenen Betrieb (Prozesse und Agentic AI). */
-const OWN_PRACTICE: ServiceArea['practice'] = {
+export const OWN_PRACTICE: NonNullable<ServiceArea['practice']> = {
   title: 'So arbeiten wir selbst',
   intro: 'Bei performanceboost laufen dieselben Werkzeuge, die wir Ihnen empfehlen. Einige Beispiele aus dem eigenen Betrieb:',
   items: [
@@ -308,11 +306,11 @@ export const SERVICE_AREAS: ServiceArea[] = [
   {
     id: 'ki-im-unternehmen',
     kind: 'capability',
-    label: 'Governance',
-    shortLabel: 'Governance',
-    labelZu: 'Governance',
+    label: 'AI Governance',
+    shortLabel: 'AI Governance',
+    labelZu: 'AI Governance',
     subtitle: 'Regeln, Rechte und Freigaben für KI-Agenten',
-    role: 'Governance legt fest, was Agenten in allen drei Bereichen dürfen, wer freigibt und wie das nachvollziehbar bleibt.',
+    role: 'Governance legt fest, was Agenten in Marketing, Vertrieb und Abläufen dürfen, wer freigibt und wie das nachvollziehbar bleibt.',
     headline: 'Klare Regeln für KI-Agenten, damit Ihr Team die Kontrolle behält.',
     definition:
       'Governance legt fest, unter welchen Bedingungen KI und Agenten in Ihren Abläufen arbeiten. Jeder Agent erhält nur die Rechte, die er für seine Aufgabe braucht. Wir definieren, welche Daten er verwenden darf, was ohne Freigabe nach aussen gehen darf, wie jede Aktion protokolliert wird und wer bei Fehlern entscheidet. Vor dem Start testen wir mit echten Fällen, im Betrieb überwachen wir Qualität und Kosten. Dazu kommen Schulung und schriftliche Regeln, damit Ihr Team KI sicher nutzt.',
@@ -320,8 +318,8 @@ export const SERVICE_AREAS: ServiceArea[] = [
     teaser: 'Rechte, Freigaben, Protokolle, Tests mit echten Fällen und schriftliche Regeln für Daten und Tools, dazu Schulung und eine Standortbestimmung.',
     outcome: 'KI, die im Alltag genutzt wird und deren Nutzen sich beziffern lässt.',
     fields: ['Rechte und Freigaben', 'Protokolle und Monitoring', 'Regeln für Daten und Tools', 'KI-Standortbestimmung', 'Schulung'],
-    ctaLabel: 'Governance besprechen',
-    seoTitle: 'KI-Governance im Unternehmen: Regeln und Freigaben für KI-Agenten | performanceboost',
+    ctaLabel: 'AI Governance besprechen',
+    seoTitle: 'KI-Governance: Regeln und Freigaben für KI-Agenten | performanceboost',
     seoDescription:
       'Governance für KI-Agenten in Schweizer KMU: Rechte, Freigaben, Tests mit echten Fällen, Protokolle, Regeln für Daten und Tools sowie Schulung.',
     services: ['ki-agenten', 'ai-automation'],
@@ -397,9 +395,10 @@ export const AGENTIC_LEVELS: { label: string; title: string; desc: string; examp
   },
 ];
 
-export const AREA_IDS = SERVICE_AREAS.map((a) => a.id);
+/** Seiten unter /leistungen/<id>, die noch eigenständig ausgeliefert werden (nur AI Governance). */
+export const AREA_IDS = SERVICE_AREAS.filter((a) => a.kind === 'capability').map((a) => a.id);
 
-/** Die drei Kompetenzbereiche (ohne die übergreifende Agentic-AI-Seite). */
+/** Fachinhalte der früheren Bereiche Marketing, Sales und Prozesse (ohne eigene Seite, siehe Kopfkommentar). */
 export const AREAS = SERVICE_AREAS.filter((a) => a.kind === 'area');
 
 export function isAreaId(slug: string): slug is AreaId {
@@ -412,14 +411,14 @@ export function getArea(id: AreaId): ServiceArea {
   return area;
 }
 
-/** Hauptbereich einer Leistung = erster Kompetenzbereich, der sie in `services` führt. */
+/** Früherer Hauptbereich einer Leistung (nur noch für Tests und Fachinhalte; Navigation nutzt divisionOfService). */
 export function primaryAreaOf(serviceSlug: string): ServiceArea | undefined {
   return AREAS.find((a) => a.services.includes(serviceSlug));
 }
 
 /**
  * Passende Leistungen für eine Detailseite. Bewusst über Bereichsgrenzen hinweg,
- * weil Marketing, Sales und Prozesse als ein System gedacht sind. E-Commerce und B2B werden nicht gemischt.
+ * weil Marketing und Technology oft im selben Projekt zusammenarbeiten. E-Commerce und B2B werden nicht gemischt.
  */
 const CROSS_LINKS: Record<string, string[]> = {
   'growth-strategy': ['demand-generation', 'revenue-operations', 'data-analytics'],

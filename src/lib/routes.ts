@@ -6,9 +6,17 @@ import { AREA_IDS, isAreaId } from '../data/serviceAreas';
 import { CHALLENGE_SLUGS, isChallengeSlug } from '../data/challenges';
 import { REAL_ESTATE_SLUGS, isRealEstateSlug } from '../data/realEstateLanding';
 import { TOPIC_SLUGS, isTopicSlug } from '../data/martechWissen';
+import { DIVISION_IDS, isDivisionId } from '../data/divisions';
+import { STUDIO_SERVICE_SLUGS, isStudioServiceSlug } from '../data/studioServices';
+import { MEDIA_SERVICE_SLUGS, isMediaServiceSlug } from '../data/mediaServices';
 
 export type RouteView =
   | 'home'
+  | 'geschaeftsbereich'
+  | 'studios_leistung'
+  | 'media_leistung'
+  | 'media_qualitaet'
+  | 'media_personal_branding'
   | 'skills'
   | 'loesungen'
   | 'loesungen_detail'
@@ -51,6 +59,19 @@ export function parseRoute(pathname: string): ParsedRoute {
   const notFound: ParsedRoute = { view: 'not_found', path, pageType: 'not_found' };
 
   if (path === '/') return { view: 'home', path, pageType: 'home' };
+  // Geschäftsbereiche der Dachmarke: /marketing, /studios, /media, /technology
+  const top = path.slice(1);
+  if (isDivisionId(top)) return { view: 'geschaeftsbereich', slug: top, path, pageType: `bereich_${top}` };
+  if (path.startsWith('/studios/')) {
+    const slug = path.slice('/studios/'.length);
+    return isStudioServiceSlug(slug) ? { view: 'studios_leistung', slug, path, pageType: 'studios_leistung' } : notFound;
+  }
+  if (path === '/media/qualitaetsstandards') return { view: 'media_qualitaet', path, pageType: 'media_qualitaetsstandards' };
+  if (path === '/media/personal-branding') return { view: 'media_personal_branding', path, pageType: 'personal_branding' };
+  if (path.startsWith('/media/')) {
+    const slug = path.slice('/media/'.length);
+    return isMediaServiceSlug(slug) ? { view: 'media_leistung', slug, path, pageType: 'media_leistung' } : notFound;
+  }
   if (path === '/skills') return { view: 'skills', path, pageType: 'tools' };
   if (path === '/loesungen') return { view: 'loesungen', path, pageType: 'loesungen' };
   if (path === '/ueber-uns') return { view: 'about', path, pageType: 'ueber_uns' };
@@ -110,6 +131,11 @@ export function parseRoute(pathname: string): ParsedRoute {
 export function indexablePaths(): string[] {
   return [
     '/',
+    ...DIVISION_IDS.map((id) => `/${id}`),
+    ...STUDIO_SERVICE_SLUGS.map((slug) => `/studios/${slug}`),
+    '/media/personal-branding',
+    ...MEDIA_SERVICE_SLUGS.map((slug) => `/media/${slug}`),
+    '/media/qualitaetsstandards',
     '/leistungen',
     '/ansatz',
     ...AREA_IDS.map((id) => `/leistungen/${id}`),

@@ -1,6 +1,7 @@
 /**
- * Bereichsseite (/leistungen/marketing, /sales, /prozesse) und übergreifende Seite Agentic AI
- * (/leistungen/ki-im-unternehmen). Inhalte aus src/data/serviceAreas.ts, Phasen aus src/data/approach.ts.
+ * Seite AI Governance (/leistungen/ki-im-unternehmen), Teil von performanceboost Technology.
+ * Die früheren Bereichsseiten /leistungen/marketing, /sales, /prozesse leiten seit 12/2026 auf /marketing bzw. /technology.
+ * Inhalte aus src/data/serviceAreas.ts, Phasen aus src/data/approach.ts.
  * Reihenfolge: Hero · Grafik · Ausgangslage/Ziele · Leistungen + Kompetenzfelder · Agenten (bzw. Stufen) ·
  * So gehen wir vor · eigene Praxis · Branchen (Marketing) · Referenz · Checks/Lösungen/Ratgeber · FAQ · andere Bereiche · CTA.
  */
@@ -8,6 +9,8 @@ import { Visual3D, VISUAL_BY_AREA } from '../components/Visual3D';
 import React from 'react';
 import { Bot, ShieldCheck, RotateCcw, ArrowRight } from 'lucide-react';
 import { getArea, servicesOf, SERVICE_AREAS, AGENTIC_LEVELS, type AreaId } from '../data/serviceAreas';
+import { getDivision } from '../data/divisions';
+import { DivisionTeaser } from '../components/divisions/DivisionTeaser';
 import { PHASES } from '../data/approach';
 import { BrandVisual } from '../components/BrandVisual';
 import { PhaseAgentRail } from '../components/system/SystemBlocks';
@@ -33,7 +36,7 @@ import { SOLUTIONS_SECTORS } from '../data/solutionsData';
 import Link from '../components/Link';
 
 
-/** Passende Kundenstimme je Bereich (nur bestehende, wörtliche Zitate). Agentic AI: Systembau bei CarlaCares. */
+/** Passende Kundenstimme je Bereich (nur bestehende, wörtliche Zitate). AI Governance: Systembau bei CarlaCares. */
 const AREA_TESTIMONIAL: Record<AreaId, string> = {
   marketing: 'ibrahim-akyol',
   sales: 'simon-karrica',
@@ -44,7 +47,6 @@ const AREA_TESTIMONIAL: Record<AreaId, string> = {
 export default function ServiceAreaView({ id }: { id: AreaId }) {
   const area = getArea(id);
   const services = servicesOf(area);
-  const others = SERVICE_AREAS.filter((a) => a.id !== id);
   const isArea = area.kind === 'area';
   const groups = area.serviceGroups ?? [{ label: '', services: area.services }];
 
@@ -53,7 +55,7 @@ export default function ServiceAreaView({ id }: { id: AreaId }) {
       {/* HERO */}
       <section className="pt-36 md:pt-40 pb-4 bg-surface/60">
         <Container className="space-y-7">
-          <Breadcrumb items={[{ label: 'Startseite', href: '/' }, { label: 'Leistungen', href: '/leistungen' }, { label: area.shortLabel }]} />
+          <Breadcrumb items={[{ label: 'Startseite', href: '/' }, { label: 'Technology', href: '/technology' }, { label: area.shortLabel }]} />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="hero-enter lg:col-span-8 max-w-4xl space-y-6">
             <h1 className="text-[2rem] sm:text-5xl font-display font-semibold tracking-tight text-slate-900 leading-[1.1] text-balance">
@@ -166,7 +168,7 @@ export default function ServiceAreaView({ id }: { id: AreaId }) {
       </section>
 
 
-      {/* AGENTEN IM BEREICH bzw. STUFEN (Agentic-AI-Seite) */}
+      {/* AGENTEN IM BEREICH bzw. STUFEN (Governance-Seite) */}
       {area.agentic && (
         <section className="bg-surface border-y border-line/40 py-16 md:py-24">
           <Container className="space-y-8">
@@ -234,9 +236,12 @@ export default function ServiceAreaView({ id }: { id: AreaId }) {
               ))}
             </ol>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
-              {SERVICE_AREAS.filter((a) => a.kind === 'area').map((a) => (
-                <TeaserCard key={a.id} href={`/leistungen/${a.id}`} title={a.agentic?.title ?? a.label} desc={a.agentic?.intro} linkText={`Zu ${a.labelZu}`} />
-              ))}
+              {SERVICE_AREAS.filter((a) => a.kind === 'area').map((a) => {
+                const target = a.id === 'marketing' ? getDivision('marketing') : getDivision('technology');
+                return (
+                  <TeaserCard key={a.id} href={target.path} title={a.agentic?.title ?? a.label} desc={a.agentic?.intro} linkText={`Zu ${target.label}`} />
+                );
+              })}
             </div>
           </Container>
         </section>
@@ -364,13 +369,18 @@ export default function ServiceAreaView({ id }: { id: AreaId }) {
       <section>
         <Container className="space-y-8">
           <SectionHeading
-            title={isArea ? 'Ein System, drei Bereiche' : 'Die drei Bereiche'}
-            intro="Agentic Marketing, Sales und Processes hängen voneinander ab. Am meisten bringt es, wenn man sie zusammen betrachtet und den grössten Engpass zuerst angeht."
+            title="Wo Governance gebraucht wird"
+            intro="Regeln für KI und Agenten betreffen vor allem die Bereiche Technology und Marketing."
           />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {others.map((o) => (
-              <TeaserCard key={o.id} href={`/leistungen/${o.id}`} title={o.label} desc={o.teaser} />
-            ))}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {(['technology', 'marketing'] as const).map((did) => {
+              const d = getDivision(did);
+              return (
+                <React.Fragment key={did}>
+                  <DivisionTeaser division={d} text={d.cardDesc} />
+                </React.Fragment>
+              );
+            })}
           </div>
         </Container>
       </section>

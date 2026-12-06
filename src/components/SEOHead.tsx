@@ -6,7 +6,11 @@ import { SOLUTIONS_SECTORS } from '../data/solutionsData';
 import { FINANCE_PAGES, isFinanceSlug } from '../data/financeLanding';
 import { SITE } from '../config/site';
 import type { ParsedRoute } from '../lib/routes';
-import { isAreaId, getArea, primaryAreaOf, servicesOf } from '../data/serviceAreas';
+import { isAreaId, getArea, servicesOf } from '../data/serviceAreas';
+import { BRAND, DIVISIONS, divisionOfService, getDivision, isDivisionId } from '../data/divisions';
+import { getStudioService, isStudioServiceSlug } from '../data/studioServices';
+import { getMediaService, isMediaServiceSlug } from '../data/mediaServices';
+import { PERSONAL_BRANDING } from '../data/personalBranding';
 import { CHALLENGE_PAGES, isChallengeSlug } from '../data/challenges';
 import { REAL_ESTATE_PAGES, isRealEstateSlug } from '../data/realEstateLanding';
 import { EXTENDED_SERVICES_DATA } from '../data/servicesExtendedData';
@@ -26,30 +30,34 @@ const ORGANIZATION = {
   url: SITE.baseUrl,
   logo: SITE.logoUrl,
   image: SITE.portraitUrl,
-  slogan: 'Boost your performance through agentic marketing, sales & processes.',
-  description:
-    'AI-First-Scaling-Partner für Schweizer KMU. Wir konzipieren, bauen und optimieren Marketing, Sales und Geschäftsprozesse als ein System, in dem KI von Anfang an Teil der Architektur ist: Performance Marketing und SEO, CRM und Revenue Operations, Prozessautomatisierung, Systemintegration und KI-Agenten mit klaren Freigaben.',
+  slogan: BRAND.claim,
+  description: BRAND.descriptions.standard,
   knowsAbout: [
-    'Wachstumsstrategie',
-    'Digitalstrategie',
-    'Prozessautomatisierung',
-    'Systemintegration',
-    'Künstliche Intelligenz',
-    'KI-Agenten',
-    'Agentic AI',
-    'Agentic Marketing',
-    'Agentic Sales',
-    'KI-Governance',
-    'CRM',
-    'Marketing Automation',
-    'Revenue Operations',
-    'Lead Management',
+    'Marketingstrategie',
     'Performance Marketing',
     'Google Ads',
     'Suchmaschinenoptimierung',
     'Conversion-Optimierung',
-    'Tracking und Reporting',
+    'Tracking und Attribution',
+    'Filmproduktion',
+    'Videoproduktion',
+    'Fotografie',
+    'Redaktionelle Medienproduktion',
+    'Personal Branding',
+    'CRM',
+    'HubSpot',
+    'Revenue Operations',
+    'Marketing Automation',
+    'Prozessautomatisierung',
+    'Systemintegration',
+    'Webentwicklung',
+    'Softwareentwicklung',
+    'Künstliche Intelligenz',
+    'KI-Agenten',
+    'KI-Governance',
   ],
+  // Geschäftsbereiche einer Gesellschaft (keine eigenständigen Firmen), siehe src/data/divisions.ts
+  department: DIVISIONS.map((d) => ({ '@type': 'Organization', '@id': `${SITE.baseUrl}${d.path}#bereich`, name: d.name, url: `${SITE.baseUrl}${d.path}` })),
   sameAs: [SITE.linkedinPerson],
   email: SITE.email,
   founder: { '@type': 'Person', name: SITE.owner, sameAs: [SITE.linkedinPerson] },
@@ -100,6 +108,9 @@ const HOME_CRUMB = { name: 'Startseite', url: `${SITE.baseUrl}/` };
 interface Meta {
   title: string;
   description: string;
+  /** Abweichender Titel und Text für Social-Vorschauen (sonst title/description). */
+  ogTitle?: string;
+  ogDescription?: string;
   schema: object | null;
   ogType: 'website' | 'article';
   indexable: boolean;
@@ -111,18 +122,178 @@ export function buildMeta(route: ParsedRoute): Meta {
 
   switch (route.view) {
     case 'home': {
-      const title = 'performanceboost: Agentic Marketing, Sales & Processes für Schweizer KMU';
-      const description =
-        'Der AI-First-Scaling-Partner für Schweizer KMU. Wir bauen Marketing, Vertrieb und Abläufe als ein System, das auf KI aufbaut, und verbessern es im Betrieb.';
+      const title = BRAND.homeSeo.title;
+      const description = BRAND.homeSeo.description;
       return {
         ...base,
+        title,
+        description,
+        ogTitle: BRAND.social.title,
+        ogDescription: BRAND.social.description,
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            { '@type': 'WebSite', '@id': WEBSITE_ID, url: `${SITE.baseUrl}/`, name: SITE.name, description: BRAND.descriptions.short, inLanguage: 'de-CH', publisher: { '@id': ORG_ID } },
+            ORGANIZATION,
+          ],
+        },
+      };
+    }
+    case 'geschaeftsbereich': {
+      if (!route.slug || !isDivisionId(route.slug)) return { title: 'Seite nicht gefunden | performanceboost', description: '', schema: null, ogType: 'website', indexable: false };
+      const d = getDivision(route.slug);
+      const title = d.seo.title;
+      const description = truncate(d.seo.description);
+      const og = { ogTitle: d.seo.ogTitle, ogDescription: d.seo.ogDescription };
+      const deptRef = { '@id': `${SITE.baseUrl}${d.path}#bereich` };
+      const linked = d.offerings.flatMap((g) => g.items).filter((o) => o.href);
+      return {
+        ...base,
+        ...og,
         title,
         description,
         schema: {
           '@context': 'https://schema.org',
           '@graph': [
-            { '@type': 'WebSite', '@id': WEBSITE_ID, url: SITE.baseUrl, name: SITE.name, inLanguage: 'de-CH', publisher: { '@id': ORG_ID } },
-            ORGANIZATION,
+            {
+              ...webPage('CollectionPage', url, title, description),
+              '@context': undefined,
+              about: deptRef,
+              ...(linked.length
+                ? {
+                    mainEntity: {
+                      '@type': 'ItemList',
+                      itemListElement: linked.map((o, i) => ({ '@type': 'ListItem', position: i + 1, name: o.title, url: `${SITE.baseUrl}${o.href}` })),
+                    },
+                  }
+                : {}),
+            },
+            // Media ist kein Verkaufsangebot, daher kein Service-Eintrag (redaktionelle Unabhängigkeit).
+            ...(d.id === 'media'
+              ? []
+              : [
+                  {
+                    '@type': 'Service',
+                    '@id': `${url}#service`,
+                    name: d.name,
+                    description: d.cardDesc,
+                    url,
+                    serviceType: d.seo.serviceTypes,
+                    provider: { '@id': ORG_ID },
+                    areaServed: { '@type': 'Country', name: 'Schweiz' },
+                  },
+                ]),
+            crumbList([HOME_CRUMB, { name: 'Geschäftsbereiche', url: `${SITE.baseUrl}/leistungen` }, { name: d.label, url }]),
+            faqPage(url, d.faq),
+          ],
+        },
+      };
+    }
+    case 'studios_leistung': {
+      if (!route.slug || !isStudioServiceSlug(route.slug)) return { title: 'Seite nicht gefunden | performanceboost', description: '', schema: null, ogType: 'website', indexable: false };
+      const st = getStudioService(route.slug);
+      const studiosUrl = `${SITE.baseUrl}/studios`;
+      return {
+        ...base,
+        title: st.seo.title,
+        description: truncate(st.seo.description),
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            { ...webPage('WebPage', url, st.seo.title, st.seo.description), '@context': undefined, about: { '@id': `${url}#service` } },
+            {
+              '@type': 'Service',
+              '@id': `${url}#service`,
+              name: `${st.name} – performanceboost Studios`,
+              serviceType: st.seo.serviceType,
+              description: st.hero.intro,
+              url,
+              provider: { '@id': ORG_ID },
+              brand: { '@id': `${studiosUrl}#bereich` },
+              areaServed: { '@type': 'Country', name: 'Schweiz' },
+              isRelatedTo: { '@id': `${studiosUrl}#service` },
+              hasOfferCatalog: {
+                '@type': 'OfferCatalog',
+                name: st.offerings.title,
+                itemListElement: st.offerings.groups.flatMap((g) => g.items).map((it) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: it.title } })),
+              },
+            },
+            crumbList([HOME_CRUMB, { name: 'Studios', url: studiosUrl }, { name: st.name, url }]),
+            faqPage(url, st.faq),
+          ],
+        },
+      };
+    }
+    case 'media_leistung': {
+      if (!route.slug || !isMediaServiceSlug(route.slug)) return { title: 'Seite nicht gefunden | performanceboost', description: '', schema: null, ogType: 'website', indexable: false };
+      const m = getMediaService(route.slug);
+      const mediaUrl = `${SITE.baseUrl}/media`;
+      // Bewusst kein Article- oder NewsArticle-Markup: Es gibt noch keine veröffentlichten eigenen Beiträge
+      // noch keine veröffentlichten Artikel (keine erfundenen Autoren oder Daten).
+      return {
+        ...base,
+        title: m.seo.title,
+        description: truncate(m.seo.description),
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            { ...webPage('WebPage', url, m.seo.title, m.seo.description), '@context': undefined, about: { '@id': `${mediaUrl}#bereich` }, keywords: m.seo.keywords.join(', ') },
+            crumbList([HOME_CRUMB, { name: 'Media', url: mediaUrl }, { name: m.name, url }]),
+            faqPage(url, m.faq),
+          ],
+        },
+      };
+    }
+    case 'media_personal_branding': {
+      const pb = PERSONAL_BRANDING;
+      const mediaUrl = `${SITE.baseUrl}/media`;
+      return {
+        ...base,
+        title: pb.seo.title,
+        description: truncate(pb.seo.description),
+        ogTitle: pb.seo.ogTitle,
+        ogDescription: pb.seo.ogDescription,
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            { ...webPage('WebPage', url, pb.seo.title, pb.seo.description), '@context': undefined, about: { '@id': `${url}#service` }, keywords: pb.seo.keywords.join(', ') },
+            {
+              '@type': 'Service',
+              '@id': `${url}#service`,
+              name: pb.name,
+              alternateName: 'Personal Branding',
+              serviceType: 'Personal Branding',
+              description: pb.hero.subheadline,
+              url,
+              provider: { '@id': ORG_ID },
+              brand: { '@id': `${mediaUrl}#bereich` },
+              areaServed: { '@type': 'Country', name: 'Schweiz' },
+              audience: { '@type': 'Audience', audienceType: pb.audiences.map((a) => a.title).join(', ') },
+              hasOfferCatalog: {
+                '@type': 'OfferCatalog',
+                name: 'Kompetenzfelder',
+                itemListElement: pb.dimensions.map((d) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: d.title, description: d.lead } })),
+              },
+            },
+            crumbList([HOME_CRUMB, { name: 'Media', url: mediaUrl }, { name: 'Personal Branding', url }]),
+            faqPage(url, pb.faq),
+          ],
+        },
+      };
+    }
+    case 'media_qualitaet': {
+      const title = 'Redaktionelle Qualitätsstandards | performanceboost Media';
+      const description =
+        'Woran performanceboost Media Inhalte misst: fundierte Recherche, Faktenorientierung, inhaltliche Tiefe, Transparenz, Authentizität, Produktionsqualität und Verantwortung.';
+      return {
+        ...base,
+        title,
+        description: truncate(description),
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            { ...webPage('WebPage', url, title, description), '@context': undefined, about: { '@id': `${SITE.baseUrl}/media#bereich` } },
+            crumbList([HOME_CRUMB, { name: 'Media', url: `${SITE.baseUrl}/media` }, { name: 'Qualitätsstandards', url }]),
           ],
         },
       };
@@ -152,7 +323,7 @@ export function buildMeta(route: ParsedRoute): Meta {
                 })),
               },
             },
-            crumbList([HOME_CRUMB, { name: 'Leistungen', url: `${SITE.baseUrl}/leistungen` }, { name: area.shortLabel, url }]),
+            crumbList([HOME_CRUMB, { name: 'Technology', url: `${SITE.baseUrl}/technology` }, { name: area.shortLabel, url }]),
             faqPage(url, area.faq),
           ],
         },
@@ -163,12 +334,11 @@ export function buildMeta(route: ParsedRoute): Meta {
       if (service) {
         const title = `${service.title} | performanceboost`;
         const description = truncate(`${service.shortDesc} ${service.description}`);
-        const area = primaryAreaOf(service.slug);
+        const division = divisionOfService(service.slug);
         const faq = EXTENDED_SERVICES_DATA.find((e) => e.slug === service.slug)?.faq ?? [];
         const crumbs = [
           HOME_CRUMB,
-          { name: 'Leistungen', url: `${SITE.baseUrl}/leistungen` },
-          ...(area ? [{ name: area.shortLabel, url: `${SITE.baseUrl}/leistungen/${area.id}` }] : []),
+          ...(division ? [{ name: division.label, url: `${SITE.baseUrl}${division.path}` }] : [{ name: 'Leistungen', url: `${SITE.baseUrl}/leistungen` }]),
           { name: service.title, url },
         ];
         return {
@@ -186,7 +356,7 @@ export function buildMeta(route: ParsedRoute): Meta {
                 url,
                 provider: { '@id': ORG_ID },
                 areaServed: { '@type': 'Country', name: 'Schweiz' },
-                ...(area ? { category: area.shortLabel } : {}),
+                ...(division ? { category: division.name, isRelatedTo: { '@id': `${SITE.baseUrl}${division.path}#service` } } : {}),
               },
               crumbList(crumbs),
               ...(faq.length ? [faqPage(url, faq)] : []),
@@ -194,9 +364,9 @@ export function buildMeta(route: ParsedRoute): Meta {
           },
         };
       }
-      const title = 'Leistungen: Agentic Marketing, Sales & Processes für KMU | performanceboost';
+      const title = 'Leistungen der vier Geschäftsbereiche | performanceboost';
       const description =
-        'Die Bausteine eines Systems, das auf KI aufbaut: Performance Marketing und SEO, CRM und Revenue Operations, Prozessautomatisierung, Systemintegration und KI-Agenten.';
+        'Alle Leistungen von performanceboost im Überblick: Marketing und Kundengewinnung, Film- und Fotoproduktion, Redaktion und Medienformate sowie CRM, Automatisierung, Software und KI.';
       return { ...base, title, description, schema: webPage('CollectionPage', url, title, description) };
     }
     case 'loesungen': {
@@ -286,9 +456,9 @@ export function buildMeta(route: ParsedRoute): Meta {
       };
     }
     case 'about': {
-      const title = 'Über uns: Yathur Nathan & performanceboost | performanceboost';
+      const title = 'Über uns: Yathur Nathan und das Unternehmen | performanceboost';
       const description =
-        'performanceboost ist der AI-First-Scaling-Partner für Schweizer KMU. Inhaber Yathur Nathan baut Daten, Systeme und KI-Agenten selbst. Sitz in Fläsch (GR).';
+        'Inhabergeführt in Fläsch (GR): performanceboost verbindet Marketing, Vertrieb und Technologie mit eigener Umsetzung. Gründer Yathur Nathan, vier Geschäftsbereiche.';
       return {
         ...base,
         title,
@@ -299,7 +469,7 @@ export function buildMeta(route: ParsedRoute): Meta {
     case 'kontakt': {
       const title = 'Kontakt & Erstgespräch | performanceboost';
       const description =
-        'Schildern Sie uns kurz Ihre Ausgangslage. Sie erhalten innert eines Arbeitstags eine persönliche Antwort von Yathur Nathan.';
+        'Projektanfragen für Marketing, Film und Foto, Technologie oder mehrere Bereiche. Persönliche Antwort innert eines Arbeitstags. Redaktionelle Anliegen per E-Mail.';
       return { ...base, title, description, schema: webPage('ContactPage', url, title, description) };
     }
     case 'impressum':
@@ -390,9 +560,9 @@ export function buildMeta(route: ParsedRoute): Meta {
       return { ...base, title, description, schema: webPage('WebPage', url, title, description) };
     }
     case 'ansatz': {
-      const title = 'Unser Ansatz: von der Analyse zur laufenden Optimierung | performanceboost';
+      const title = 'Arbeitsweise: so laufen Projekte ab | performanceboost';
       const description =
-        'Architecture & Setup, Roll-out & Hypercare, Enablement und Iteration: so bauen wir Marketing, Vertrieb und Prozesse mit Automatisierung und KI-Agenten. Einstieg dort, wo Sie stehen.';
+        'Vier Phasen für Marketing- und Technology-Projekte, ein Produktionsablauf für Filme und ein redaktioneller Ablauf für Media. Umfang, Ergebnis und Preis stehen vor dem Start fest.';
       return {
         ...base,
         title,
@@ -401,7 +571,7 @@ export function buildMeta(route: ParsedRoute): Meta {
           '@context': 'https://schema.org',
           '@graph': [
             { ...webPage('WebPage', url, title, description), '@context': undefined },
-            crumbList([HOME_CRUMB, { name: 'Ansatz', url }]),
+            crumbList([HOME_CRUMB, { name: 'Arbeitsweise', url }]),
           ],
         },
       };
@@ -444,8 +614,10 @@ export function buildHeadTags(route: ParsedRoute): HeadTags {
     metas: [
       { attr: 'name', key: 'description', content: meta.description },
       { attr: 'name', key: 'robots', content: meta.indexable ? 'index, follow, max-image-preview:large' : 'noindex, follow' },
-      { attr: 'property', key: 'og:title', content: meta.title },
-      { attr: 'property', key: 'og:description', content: meta.description },
+      { attr: 'property', key: 'og:title', content: meta.ogTitle ?? meta.title },
+      { attr: 'property', key: 'og:description', content: meta.ogDescription ?? meta.description },
+      { attr: 'name', key: 'twitter:title', content: meta.ogTitle ?? meta.title },
+      { attr: 'name', key: 'twitter:description', content: meta.ogDescription ?? meta.description },
       { attr: 'property', key: 'og:url', content: canonicalUrl },
       { attr: 'property', key: 'og:type', content: meta.ogType },
       { attr: 'property', key: 'og:site_name', content: SITE.name },

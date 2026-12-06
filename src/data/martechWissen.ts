@@ -41,7 +41,7 @@ export const MARTECH_LAYERS: MartechLayer[] = [
     short: 'Auswertung, Messmodelle, KI-Agenten',
     desc: 'Dashboards, Attribution und Marketing-Mix-Modelle, dazu KI-Agenten, die auf den Daten arbeiten. Was hier herauskommt, ist nur so gut wie die Schichten darunter.',
     examples: ['BI und Dashboards', 'Attribution und MMM', 'KI-Agenten', 'GEO-Monitoring'],
-    service: { href: '/leistungen/ki-agenten', label: 'KI-Agenten & Agentic Automation' },
+    service: { href: '/leistungen/ki-agenten', label: 'KI-Agenten & agentische Workflows' },
   },
   {
     id: 'orchestrierung',
@@ -50,7 +50,7 @@ export const MARTECH_LAYERS: MartechLayer[] = [
     short: 'Workflows, Integrationen, Ereignisse',
     desc: 'Die Verbindungen zwischen den Systemen: Workflows, Webhooks, Integrationsplattformen und die Regeln, welches System bei einem Widerspruch recht hat.',
     examples: ['n8n, Make, Zapier, Windmill', 'Webhooks und APIs', 'Synchronisation', 'Event-Routing'],
-    service: { href: '/leistungen/prozesse', label: 'Agentic Processes' },
+    service: { href: '/technology', label: 'performanceboost Technology' },
   },
   {
     id: 'daten',
@@ -130,7 +130,7 @@ Mit sauber definierten Stufen werden Umwandlungsquoten pro Stufe, Durchlaufzeite
 
 Diese Einordnung ist eine fachliche Einschätzung aus der Arbeit mit CRM-Datenstrukturen, keine Studie.`,
     sources: [],
-    related: { href: '/leistungen/revenue-operations', label: 'Agentic Revenue Operations (RevOps)' },
+    related: { href: '/leistungen/revenue-operations', label: 'Revenue Operations (RevOps)' },
   },
   {
     slug: 'server-side-tagging',
@@ -369,7 +369,7 @@ Das eigene ERP von performanceboost stellt Agenten seine Funktionen über MCP be
       { label: 'HubSpot: MCP Server', url: 'https://developers.hubspot.com/mcp' },
       { label: 'Zapier: MCP', url: 'https://zapier.com/mcp' },
     ],
-    related: { href: '/leistungen/ki-agenten', label: 'KI-Agenten & Agentic Automation' },
+    related: { href: '/leistungen/ki-agenten', label: 'KI-Agenten & agentische Workflows' },
   },
   {
     slug: 'agenten-beobachten',
@@ -407,7 +407,7 @@ Ein Protokoll enthält, was der Agent verarbeitet hat, also oft Personendaten. A
     sources: [
       { label: 'ClickHouse: Übernahme von Langfuse', url: 'https://clickhouse.com/blog/clickhouse-acquires-langfuse-open-source-llm-observability' },
     ],
-    related: { href: '/leistungen/ki-agenten', label: 'KI-Agenten & Agentic Automation' },
+    related: { href: '/leistungen/ki-agenten', label: 'KI-Agenten & agentische Workflows' },
   },
   {
     slug: 'geo-monitoring',
@@ -446,7 +446,7 @@ Bevor man Sichtbarkeit misst, sollte die Grundlage stimmen: klare, strukturierte
       { label: 'Otterly.AI', url: 'https://otterly.ai' },
       { label: 'SparkToro: AIs are highly inconsistent when recommending brands', url: 'https://sparktoro.com/blog/new-research-ais-are-highly-inconsistent-when-recommending-brands-or-products-marketers-should-take-care-when-tracking-ai-visibility/' },
     ],
-    related: { href: '/leistungen/marketing', label: 'Marketing (SEO und GEO)' },
+    related: { href: '/marketing', label: 'Marketing (SEO und GEO)' },
   },
   {
     slug: 'open-source-lizenzen',

@@ -295,3 +295,25 @@
 @keyframes pbx-rail-x { from { background-position: -30% 0; } to { background-position: 130% 0; } }
 .pbx-phase-rail-dot { width: 7px; height: 7px; margin-top: 5px; border-radius: 99px; background: #686CFA; box-shadow: 0 0 0 3px rgba(104,108,250,0.2); flex-shrink: 0; }
 @media (prefers-reduced-motion: reduce) { .pbx-phase-rail-track::after { animation: none !important; } }
+
+/* ---------- Geschäftsbereiche der Dachmarke (12/2026, docs/dachmarke/01-konzept.md) ----------
+ * Eine Corporate Identity, vier Bereichsfarben nur als Markierung (Label, Nummern, Kanten, Zeichen), nie als Fläche
+ * oder Verlauf. --division wird pro Seite in DivisionView gesetzt, auf der Startseite pro Karte.
+ * Media erhält eine redaktionelle Serifenschrift aus den Systemschriften (keine zusätzliche Webfont-Ladung),
+ * Studios eine Bildrahmen-Anmutung im Hero. */
+.division { --division: #686CFA; }
+.division-label { color: var(--division); font-weight: 600; }
+.division-num { color: var(--division); }
+.division-group { display: flex; align-items: center; gap: 10px; }
+.division-group::before { content: ''; width: 18px; height: 2px; border-radius: 2px; background: var(--division); }
+.division-step { border-top: 2px solid var(--division) !important; }
+.division-emblem { opacity: 0.9; filter: drop-shadow(0 30px 60px rgba(0,0,0,0.45)); }
+.division-serif { font-family: "Iowan Old Style", "Charter", "Palatino Linotype", Palatino, Georgia, serif; font-weight: 600; letter-spacing: -0.005em; }
+.division-media .division-h1, .division-media h2 { font-family: "Iowan Old Style", "Charter", "Palatino Linotype", Palatino, Georgia, serif; font-weight: 600; letter-spacing: -0.01em; }
+.division-studios .division-hero { position: relative; }
+.division-studios .division-hero::before, .division-studios .division-hero::after { content: ''; position: absolute; left: 0; right: 0; height: 10px; background: repeating-linear-gradient(90deg, rgba(233,178,122,0.22) 0 18px, transparent 18px 30px); pointer-events: none; }
+.division-studios .division-hero::before { top: 88px; }
+.division-studios .division-hero::after { bottom: 0; }
+@media (max-width: 767px) { .division-studios .division-hero::before { top: 72px; } }
+.dv-card { --division: #686CFA; position: relative; }
+.dv-card::before { content: ''; position: absolute; left: 28px; right: 28px; top: -1px; height: 2px; border-radius: 2px; background: var(--division); opacity: 0.85; }

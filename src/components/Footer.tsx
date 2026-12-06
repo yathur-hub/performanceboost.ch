@@ -1,20 +1,19 @@
 /**
- * Footer: Marke + Claim · Leistungen (3 Bereiche, Ansatz, Governance) · Wissen · Unternehmen · Kontakt.
+ * Footer: Marke + Claim · Geschäftsbereiche (Marketing, Studios, Media, Technology) · Wissen · Unternehmen · Kontakt.
  * Einzelleistungen sind bewusst nicht im Footer; sie sind über die Bereichsseiten und /leistungen verlinkt.
  */
 import React from 'react';
 import { Mail, MapPin } from 'lucide-react';
 import { SITE } from '../config/site';
-import { AREAS } from '../data/serviceAreas';
+import { BRAND, DIVISIONS } from '../data/divisions';
 
 interface FooterProps {
   onNavigate: (path: string) => void;
 }
 
 const SERVICE_LINKS = [
-  ...AREAS.map((a) => ({ href: `/leistungen/${a.id}`, label: a.label })),
-  { href: '/ansatz', label: 'Ansatz' },
-  { href: '/leistungen/ki-im-unternehmen', label: 'Governance' },
+  ...DIVISIONS.map((d) => ({ href: d.path, label: d.label })),
+  { href: '/leistungen', label: 'Alle Leistungen' },
   { href: '/loesungen', label: 'Lösungen nach Branche' },
 ];
 
@@ -28,6 +27,7 @@ const KNOWLEDGE_LINKS = [
 
 const COMPANY_LINKS = [
   { href: '/ueber-uns', label: 'Über uns' },
+  { href: '/ansatz', label: 'Arbeitsweise' },
   { href: '/referenzen', label: 'Referenzen' },
   { href: '/kontakt', label: 'Kontakt' },
 ];
@@ -59,15 +59,15 @@ export default function Footer({ onNavigate }: FooterProps) {
               />
             </a>
             <p className="text-sm font-display font-semibold text-slate-900 leading-snug max-w-xs" lang="en">
-              Boost your performance through agentic marketing, sales &amp; processes.
+              {BRAND.claim}
             </p>
             <p className="text-sm text-slate-600 leading-relaxed max-w-xs">
-              AI-First-Scaling-Partner für Schweizer KMU. Agentic Marketing, Sales und Processes als ein System, das auf KI aufbaut, inhabergeführt in Graubünden.
+              {BRAND.descriptions.footer}
             </p>
           </div>
 
           {([
-            ['Leistungen', SERVICE_LINKS],
+            ['Geschäftsbereiche', SERVICE_LINKS],
             ['Wissen', KNOWLEDGE_LINKS],
             ['Unternehmen', COMPANY_LINKS],
           ] as const).map(([heading, links]) => (

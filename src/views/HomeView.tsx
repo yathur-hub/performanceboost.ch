@@ -1,304 +1,296 @@
 /**
- * Startseite (Positionierung «Boost your performance through agentic marketing, sales & processes.»,
- * Konzept: docs/agentic-positioning/01, Kapitel 5).
+ * Startseite der Dachmarke performanceboost (Neupositionierung 12/2026, docs/dachmarke/01-konzept.md, Kapitel 6;
+ * Claim «Engineering business growth.» und Hero-Subheadline freigegeben 06.12.2026, Texte in BRAND).
  *
- * Dramaturgie vom Geschäftsproblem zur Kontaktaufnahme, ohne doppelte Leistungsdarstellung:
- * Hero · Herausforderungen · Drei Bereiche · Zusammenspiel (Systemdiagramm + Stufen der Automatisierung) ·
- * Vorgehen (vier Phasen, modular) · Kundenstimmen · Inhaber + Wissen · FAQ · Abschluss-CTA.
+ * Dramaturgie: Hero (Claim, Einordnung, vier Bereiche als Grafik) · Positionierung · Vier Geschäftsbereiche ·
+ * Zusammenspiel (illustrative Beispiele) · Kundenstimmen · Arbeitsweise je Bereich · Unternehmen und Inhaber · FAQ ·
+ * Abschluss-CTA für alle Bereiche.
+ * KI und Agenten erscheinen hier als Methode (Technology, Marketing), nicht als Identität der Marke.
  */
-import { Visual3D, VISUAL_BY_AREA } from '../components/Visual3D';
 import React, { useState, lazy, Suspense } from 'react';
 import { ArrowRight, RotateCcw } from 'lucide-react';
 import { AnimatePresence } from 'motion/react';
 const ProblemFinder = lazy(() => import('../components/home/ProblemFinder'));
-import { RevenueSystemGraphic } from '../components/home/RevenueSystemGraphic';
 import { ClientTestimonials } from '../components/home/ClientTestimonials';
 import { SITE } from '../config/site';
 import Link from '../components/Link';
 import { Container, CtaButton, FaqList, SectionHeading } from '../components/bp/Blocks';
-import { AREAS, AGENTIC_LEVELS } from '../data/serviceAreas';
+import { BRAND, COLLABORATION_EXAMPLES, DIVISIONS, getDivision, type DivisionId } from '../data/divisions';
 import { PHASES } from '../data/approach';
-import { CHALLENGE_CARDS } from '../data/challenges';
-import { BrandVisual } from '../components/BrandVisual';
-import { AgentNetwork, ScrollStatement, ComparisonRows, CardDeck, PhaseAgentRail } from '../components/system/SystemBlocks';
+import { ScrollStatement } from '../components/system/SystemBlocks';
+import { DivisionMap } from '../components/divisions/DivisionMap';
+import { DivisionMark } from '../components/divisions/DivisionMark';
 
 interface HomeViewProps {
   onNavigate: (path: string) => void;
 }
 
-
 const DIFFERENCES = [
-  { title: 'Bauen statt nur beraten', desc: 'Wir entwerfen die Architektur und setzen sie selbst um, von der Datenbasis bis zum Agenten.' },
-  { title: 'Im eigenen Betrieb erprobt', desc: 'Anfragen, Recherche und Entwürfe laufen bei uns über dieselben Systeme, die wir empfehlen.' },
-  { title: 'Direkt mit dem Inhaber', desc: 'Yathur Nathan arbeitet persönlich an Ihrem System, ohne Account Manager dazwischen.' },
+  { title: 'Inhabergeführt', desc: 'Yathur Nathan führt das Unternehmen und arbeitet selbst an Ihren Projekten, ohne Account Manager dazwischen.' },
+  { title: 'Einzeln oder zusammen', desc: 'Sie beauftragen einen Bereich oder mehrere. Bei gemeinsamen Projekten haben Sie eine Ansprechperson.' },
+  { title: 'Selbst gebaut und betrieben', desc: 'Unser eigener Betrieb läuft auf den Systemen, die wir empfehlen, von der Anfrage bis zur Rechnung.' },
 ];
 
-/** Vergleich klassisches Wachstum vs. AI First (Startseite). Keine Zahlen, keine Versprechen. */
-const COMPARISON = [
-  { topic: 'Wachstum', classic: 'Mehr Aufträge brauchen mehr Personal, mehr Dienstleister und mehr Abstimmung.', aiFirst: 'Kapazität wächst über Abläufe, in denen Regeln und Agenten die Vorarbeit übernehmen.' },
-  { topic: 'Systeme', classic: 'Einzelne Tools, Daten werden von Hand übertragen.', aiFirst: 'Ein verbundenes System mit gemeinsamer Datenbasis und einem führenden System pro Datentyp.' },
-  { topic: 'Rolle der KI', classic: 'Einzelne Mitarbeitende nutzen KI für Texte, jede Person auf ihre Weise.', aiFirst: 'KI ist Teil jedes Ablaufs, mit Unternehmenskontext, festen Rechten, Freigaben und Protokollen.' },
-  { topic: 'Steuerung', classic: 'Gemessen werden Klicks, Reichweite und Aktivitäten.', aiFirst: 'Gemessen werden Anfragen, Aufträge, Reaktionszeiten und Kosten pro Fall, die Daten fliessen zurück.' },
-  { topic: 'Zusammenarbeit', classic: 'Konzept, Umsetzung und Betrieb liegen bei verschiedenen Partnern.', aiFirst: 'Wir entwerfen, bauen und verbessern das System mit Ihrem Team, ohne Übergaben zwischen Partnern.' },
+/** Arbeitsweise je Bereich, kompakt. Vier Phasen nur dort, wo sie fachlich passen (Marketing, Technology). */
+const WAYS_OF_WORKING: { divisions: DivisionId[]; title: string; intro: string; steps: { label: string; title: string }[]; recurringFrom?: number }[] = [
+  {
+    divisions: ['marketing', 'technology'],
+    title: 'Marketing und Technology',
+    intro: 'Vier Phasen, Einstieg dort, wo Ihr Unternehmen heute steht.',
+    steps: PHASES.map((p) => ({ label: p.label, title: p.title })),
+    recurringFrom: 2,
+  },
+  {
+    divisions: ['studios'],
+    title: 'Studios',
+    intro: 'Der Ablauf einer Film- und Fotoproduktion.',
+    steps: getDivision('studios').method.steps.map((s) => ({ label: s.label, title: s.title })),
+  },
+  {
+    divisions: ['media'],
+    title: 'Media',
+    intro: 'Der redaktionelle Ablauf, unabhängig von Kundenaufträgen.',
+    steps: getDivision('media').method.steps.map((s) => ({ label: s.label, title: s.title })),
+  },
 ];
 
 const FAQ = [
   {
-    q: 'Was heisst «agentic marketing, sales & processes»?',
-    a: 'Wir gestalten Marketing, Vertrieb und die Abläufe dahinter als ein System und planen Automatisierung und KI von Anfang an mit. Feste Regeln übernehmen, was immer gleich abläuft. KI-Agenten bearbeiten Aufgaben über mehrere Schritte, etwa recherchieren, vorqualifizieren oder Entwürfe vorbereiten, mit klar begrenzten Rechten. Ihr Team gibt frei und entscheidet.',
+    q: 'Was ist performanceboost?',
+    a: 'performanceboost ist ein inhabergeführtes Unternehmen mit Sitz in Fläsch, Graubünden. Es verbindet Marketing, Vertrieb und Technologie mit eigener kreativer und technischer Umsetzungskompetenz: Wir beraten zu Strategie und Positionierung und setzen selbst um, von Kampagnen und Filmen bis zu CRM, Software und automatisierten Abläufen.',
   },
   {
-    q: 'Sind Sie eine Agentur oder eine Beratung?',
-    a: 'Keines von beiden im klassischen Sinn. Eine Agentur liefert Kampagnen, eine Beratung liefert Konzepte. Wir entwerfen mit Ihnen die Architektur, bauen das System selbst und verbessern es im Betrieb. Kampagnen, CRM und Automatisierungen sind Bausteine dieses Systems. Gemessen wird an Ihren Geschäftszahlen, und wo eine einfache Regel verlässlicher ist als ein Agent, bauen wir die Regel.',
+    q: 'Welche Geschäftsbereiche gibt es?',
+    a: 'performanceboost Marketing plant und betreibt Kampagnen, SEO, Landingpages und Tracking. performanceboost Studios produziert Filme, Videos und Fotos. performanceboost Media entwickelt recherchierte Inhalte, redaktionelle Medienformate und Personenmarken. performanceboost Technology baut CRM, Automatisierungen, Schnittstellen, Websites und Software.',
   },
   {
-    q: 'Was ist der Unterschied zwischen Automatisierung und einem KI-Agenten?',
-    a: 'Eine Automatisierung folgt festen Regeln und läuft immer gleich ab, zum Beispiel wenn eine Anfrage ins CRM übernommen wird. Ein KI-Agent bearbeitet eine Aufgabe über mehrere Schritte und wählt innerhalb eines festen Rahmens selbst den nächsten Schritt, zum Beispiel wenn er ein Unternehmen recherchiert und eine Gesprächsvorbereitung schreibt. In der Praxis werden beide kombiniert.',
+    q: 'Können einzelne Leistungen unabhängig beauftragt werden?',
+    a: 'Ja. Jeder Bereich lässt sich einzeln beauftragen, etwa nur eine Filmproduktion, nur eine Google-Ads-Kampagne oder nur die Einrichtung eines CRM. Wenn ein Vorhaben mehr braucht, arbeiten die Bereiche im selben Projekt.',
   },
   {
-    q: 'Woher weiss ein Agent, was in unserem Unternehmen richtig ist?',
-    a: 'Aus dem Kontext, den wir mit Ihnen aufbauen. Dazu gehören Angebote, Zielkunden-Kriterien, Markenregeln sowie freigegebene Texte und Unterlagen. Faktenaussagen wie Preise oder Leistungsumfang stützt ein Agent nur auf diese Quellen. Fehlt eine Quelle, geht nichts hinaus. Den Kontext pflegen wir laufend, denn er bestimmt die Qualität mehr als das Sprachmodell.',
+    q: 'Produziert performanceboost auch eigenständige Filme?',
+    a: 'Ja. Studios realisiert auch Filme ohne Werbeziel, etwa Porträts, Dokumentationen oder Filme für einen Anlass. Nicht jeder Film muss Anfragen oder Verkäufe bringen.',
   },
   {
-    q: 'Für welche Unternehmen eignet sich performanceboost?',
-    a: 'Für Schweizer KMU, die wachsen möchten, ohne dass der Aufwand im gleichen Mass mitwächst, vor allem Dienstleister und B2B-Unternehmen, aber auch Onlineshops. Wichtig ist eine Geschäftsleitung, die mitentscheidet, und die Bereitschaft, Abläufe zu verändern.',
+    q: 'Wie arbeiten die Geschäftsbereiche zusammen?',
+    a: 'Je nach Projekt. Für eine Lancierung kann Studios den Film produzieren, Marketing die Kampagne planen und Technology dafür sorgen, dass Anfragen im CRM landen. Viele Projekte betreffen aber nur einen Bereich. Media arbeitet redaktionell unabhängig und nutzt bei Bedarf die Produktion von Studios.',
   },
   {
-    q: 'Müssen wir alle drei Bereiche und alle Phasen beziehen?',
-    a: 'Nein. Viele Projekte beginnen mit einem klar umrissenen Thema, etwa Kampagnen, einem CRM oder einer Automatisierung, und in der Phase, die zu Ihrer Ausgangslage passt. Wir achten darauf, dass es zum Rest passt, und erweitern nur, wenn es sich für Sie lohnt.',
+    q: 'Welche Rolle spielen KI und Automatisierung?',
+    a: 'Sie sind Werkzeuge, kein Selbstzweck. In Technology und Marketing setzen wir Automatisierung und KI-Agenten dort ein, wo sie Arbeit verlässlich abnehmen, mit klaren Rechten und Freigaben. Oft ist eine einfache Regel die bessere Lösung. Was veröffentlicht wird oder Geld kostet, entscheidet ein Mensch.',
   },
   {
-    q: 'Wie viel Aufwand habe ich als Kunde?',
-    a: 'Zu Beginn brauchen wir Ihr Wissen über Angebot, Kunden und Abläufe sowie die nötigen Zugänge. Danach genügt in der Regel ein kurzer regelmässiger Austausch. Die Umsetzung übernehmen wir.',
+    q: 'Wie unterscheidet sich Media von kommerzieller Content Production?',
+    a: 'In eigenen Formaten entscheidet Media nach inhaltlicher Relevanz, was publiziert wird, unabhängig von Kundenaufträgen. Inhalte, die ein Unternehmen bezahlt, sind Auftragskommunikation. Sie entstehen bei Studios oder Marketing, werden gekennzeichnet und erscheinen nie als redaktioneller Beitrag.',
   },
   {
-    q: 'Was kostet eine Zusammenarbeit?',
-    a: 'Wir arbeiten mit Festpreisen für definierte Ergebnisse, nicht nach Stunden. Nach dem Erstgespräch erhalten Sie ein schriftliches Angebot mit Umfang, Ergebnis und Preis. Das Erstgespräch selbst ist kostenlos.',
+    q: 'Für welche Unternehmen und Projekte eignet sich performanceboost?',
+    a: 'Vor allem für Schweizer KMU, Dienstleister, B2B-Unternehmen und Onlineshops, die neue Kunden gewinnen, ihre Geschichte erzählen oder ihre Systeme verbinden möchten. Studios arbeitet auch für Organisationen und Einzelpersonen mit eigenständigen Filmprojekten.',
+  },
+  {
+    q: 'Wie läuft eine Zusammenarbeit ab?',
+    a: 'Am Anfang steht ein kostenloses Gespräch von 30 Minuten. Danach erhalten Sie eine schriftliche Offerte mit Umfang, Ergebnis und Festpreis. Marketing- und Technology-Projekte folgen unseren vier Phasen, Filmproduktionen dem Ablauf von der Konzeption bis zur Postproduktion.',
   },
 ];
 
 export default function HomeView({ onNavigate }: HomeViewProps) {
   const [showProblemFinder, setShowProblemFinder] = useState(false);
+  const scrollToDivisions = () =>
+    document.getElementById('geschaeftsbereiche')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 
   return (
     <div className="space-y-16 md:space-y-28 pb-24 text-slate-800" id="home-view">
-      {/* 1 HERO: Claim über die volle Breite, darunter Text und System-Konsole (eine Choreografie, system.css) */}
+      {/* 1 HERO: Claim über die volle Breite, darunter Einordnung und die vier Bereiche als Grafik */}
       <section className="pbx pbx-hero relative pt-[8.5rem] sm:pt-40 md:pt-44 pb-16 sm:pb-24 overflow-hidden" data-rv-skip>
         <Container className="relative z-10">
           <h1 lang="en" className="pbx-h1 max-w-[15ch] lg:max-w-none">
-            <span className="pbx-line"><span style={{ ['--d' as string]: '80ms' }}>Boost your performance</span></span>
-            <span className="pbx-line"><span className="pbx-accent" style={{ ['--d' as string]: '200ms' }}>through agentic marketing,</span></span>
-            <span className="pbx-line"><span className="pbx-accent" style={{ ['--d' as string]: '320ms' }}>sales &amp; processes.</span></span>
+            <span className="pbx-line"><span style={{ ['--d' as string]: '80ms' }}>{BRAND.claimLines[0]}</span></span>
+            <span className="pbx-line"><span className="pbx-accent" style={{ ['--d' as string]: '200ms' }}>{BRAND.claimLines[1]}</span></span>
           </h1>
           <div className="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
             <div className="lg:col-span-5 lg:pt-3">
               <p className="pbx-lead pbx-seq" style={{ ['--d' as string]: '520ms' }}>
-                performanceboost ist der AI-First-Scaling-Partner für Schweizer KMU. Wir bauen Marketing, Vertrieb und Abläufe als ein
-                System, das auf KI aufbaut, damit Ihr Unternehmen wachsen kann, ohne dass mit jedem Auftrag die Handarbeit mitwächst.
+                {BRAND.heroSubheadline}
               </p>
               <div className="pbx-seq mt-9 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-x-6 sm:gap-y-2" style={{ ['--d' as string]: '640ms' }}>
-                <CtaButton label="Ausgangslage besprechen" location="home_hero" pageSlug="home" />
-                <button type="button" onClick={() => setShowProblemFinder(true)} data-cta="hero_secondary" className="pbx-link cursor-pointer whitespace-nowrap">
-                  Welches Problem möchten Sie lösen? <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <CtaButton label="Projekt besprechen" location="home_hero" pageSlug="home" />
+                <button type="button" onClick={scrollToDivisions} data-cta="hero_secondary" className="pbx-link cursor-pointer whitespace-nowrap">
+                  Geschäftsbereiche entdecken <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                 </button>
               </div>
             </div>
             <div className="lg:col-span-7 flex lg:justify-end">
-              <AgentNetwork />
+              <DivisionMap />
             </div>
           </div>
         </Container>
       </section>
 
-      {/* 1b STATEMENT: Aufhellung beim Scrollen */}
+      {/* 2 POSITIONIERUNG */}
       <section className="pbx" data-rv-skip>
         <Container>
           <div className="h-px mb-16 sm:mb-24 bg-line" />
-          <ScrollStatement className="max-w-5xl" text="In vielen KMU wächst mit jedem Auftrag die Handarbeit mit. Wir bauen Marketing, Vertrieb und Abläufe als ein System, in dem Daten, Automatisierung und Agenten die Vorarbeit übernehmen und Ihr Team dort entscheidet, wo es zählt." />
-        </Container>
-      </section>
-
-      {/* 2 HERAUSFORDERUNGEN: Einstieg über das Geschäftsproblem */}
-      <section>
-        <Container className="space-y-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
-            <div className="lg:col-span-8 space-y-5">
-              <SectionHeading
-                title="Wachstum, das heute an Handarbeit hängt"
-                intro="In vielen KMU wächst der Aufwand mit jedem Auftrag mit. Mehr Anfragen bedeuten mehr Abtippen, mehr Nachfassen und mehr Abstimmung, und KI wird nur für einzelne Aufgaben genutzt."
-              />
-              <p className="text-body-sm text-slate-500 leading-relaxed max-w-2xl">
-                Sichtbar wird oft nur das Symptom, etwa liegengebliebene Anfragen, Offerten ohne Nachfassen oder Zahlen, die nicht stimmen.
-                Die Ursache liegt meist in Abläufen, Daten und Übergaben, die nie als System gebaut wurden. Genau dort setzen wir an.
-              </p>
-            </div>
-            <div className="hidden lg:block lg:col-span-4">
-              <BrandVisual id="ursachen-unter-der-oberflaeche" sizes="(min-width: 1280px) 400px, 30vw" className="max-w-[340px] ml-auto" />
-            </div>
-          </div>
-          <CardDeck items={CHALLENGE_CARDS} />
-        </Container>
-      </section>
-
-      {/* 2b VERGLEICH: fixierte Überschrift, Zeilen werden beim Scrollen aktiv */}
-      <section className="pbx" data-rv-skip>
-        <Container className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-4">
-            <div className="lg:sticky lg:top-32 space-y-5">
-              <h2 className="pbx-h2">Klassisch wachsen oder <span lang="en" className="whitespace-nowrap">AI First</span></h2>
-              <p className="text-body-sm text-slate-600 leading-relaxed max-w-sm">
-                Der Unterschied zeigt sich darin, wie Abläufe, Daten und KI zusammengebaut sind.
-              </p>
-            </div>
-          </div>
-          <div className="lg:col-span-8">
-            <ComparisonRows rows={COMPARISON} />
+          <ScrollStatement
+            className="max-w-5xl"
+            text="Wir entwickeln die Strategie und setzen sie selbst um. Positionierung, Kampagnen, Filme, Websites, CRM und Automatisierungen entstehen bei denselben Menschen, die den Plan gemacht haben."
+          />
+          <div className="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 max-w-5xl">
+            <p className="text-body text-slate-700 leading-relaxed">
+              Wachstum entsteht selten an einer einzigen Stelle. Ein Unternehmen gewinnt neue Kunden, wenn Angebot und Positionierung klar
+              sind, Inhalte überzeugen, der Vertrieb Anfragen schnell bearbeitet und die Systeme dahinter zusammenarbeiten. In vielen
+              Unternehmen liegen diese Teile bei verschiedenen Dienstleistern. Wir betrachten Marketing, Vertrieb und Technologie
+              gemeinsam und setzen um, was wir empfehlen.
+            </p>
+            <p className="text-body text-slate-700 leading-relaxed">
+              Gleichzeitig ist jeder Bereich ein eigenes Handwerk. Ein Film kann für sich stehen, ein CRM-Projekt braucht keinen Film,
+              und redaktionelle Arbeit folgt ihren eigenen Regeln. Deshalb sind Marketing, Studios, Media und Technology eigenständige
+              Geschäftsbereiche unter einer Marke, einzeln beauftragbar und bei Bedarf im selben Projekt.
+            </p>
           </div>
         </Container>
       </section>
 
-      {/* 3 DREI BEREICHE, EIN SYSTEM */}
-      <section>
+      {/* 3 VIER GESCHÄFTSBEREICHE */}
+      <section id="geschaeftsbereiche" className="scroll-mt-28">
         <Container className="space-y-10">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-line/80 pb-6">
             <SectionHeading
-              title="Drei Bereiche, eine gemeinsame KI-Basis"
-              intro="Agentic Marketing, Agentic Sales und Agentic Processes laufen auf derselben Datenbasis, demselben Unternehmenskontext und denselben Regeln für Agenten. Deshalb bauen wir sie als ein System und beginnen dort, wo der Engpass heute am grössten ist."
+              title="Vier Geschäftsbereiche"
+              intro="Gleichwertig, eigenständig und unter einer Marke. Wählen Sie den Bereich, der zu Ihrem Vorhaben passt."
             />
             <Link href="/leistungen" className="text-xs font-bold text-[#686CFA] hover:text-accent-strong inline-flex items-center gap-1.5 shrink-0">
-              Alle Leistungen ansehen <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              Alle Leistungen im Überblick <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Link>
           </div>
-          <ol className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            {AREAS.map((a, i) => (
-              <li key={a.id}>
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {DIVISIONS.map((d) => (
+              <li key={d.id} className="dv-card" style={{ ['--division' as string]: d.accent } as React.CSSProperties}>
                 <Link
-                  href={`/leistungen/${a.id}`}
-                  className="group flex flex-col h-full rounded-3xl border border-line/80 bg-surface p-7 sm:p-8 transition-all duration-300 hover:border-[#686CFA]/50 hover:shadow-[var(--shadow-premium-md)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#686CFA]/30"
+                  href={d.path}
+                  className="group flex flex-col h-full rounded-3xl border border-line/80 bg-surface p-7 sm:p-9 transition-all duration-300 hover:border-[var(--division)] hover:shadow-[var(--shadow-premium-md)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#686CFA]/30"
                 >
                   <span className="flex items-start justify-between gap-4">
                     <span>
-                      <span className="text-[11px] font-mono font-bold text-[#686CFA]">0{i + 1}</span>
-                      <span className="block mt-1 text-2xl font-display font-semibold text-slate-900">{a.label}</span>
-                      <span className="block text-sm text-slate-500">{a.subtitle}</span>
+                      <span className="block text-xs font-semibold text-slate-500">performanceboost</span>
+                      <span lang="en" className="block mt-0.5 text-3xl font-display font-semibold text-slate-900">{d.label}</span>
+                      <span className="block mt-1 text-sm" style={{ color: d.accent }}>{d.tagline}</span>
                     </span>
-                    <Visual3D id={VISUAL_BY_AREA[a.id]} sizes="88px" className="h-20 w-auto shrink-0 transition-transform duration-500 group-hover:-translate-y-1.5" />
+                    <DivisionMark id={d.id} className="w-14 h-14 shrink-0 transition-transform duration-500 group-hover:-translate-y-1" />
                   </span>
-                  <span className="mt-6 text-lg font-display font-semibold text-slate-900 leading-snug">{a.cardTitle}</span>
-                  <span className="mt-2 text-body-sm text-slate-600 leading-relaxed">{a.teaser}</span>
+                  <span className="mt-6 text-body-sm text-slate-600 leading-relaxed">{d.cardDesc}</span>
                   <ul className="mt-5 flex flex-wrap gap-1.5">
-                    {a.fields.map((f) => (
-                      <li key={f} className="text-[12px] font-semibold text-slate-600 bg-canvas border border-line rounded-full px-2.5 py-1">
-                        {f}
+                    {d.highlights.map((h) => (
+                      <li key={h} className="text-[12px] font-semibold text-slate-600 bg-canvas border border-line rounded-full px-2.5 py-1">
+                        {h}
                       </li>
                     ))}
                   </ul>
-                  <span className="mt-6 pt-5 border-t border-slate-200/80 text-body-sm text-slate-800 leading-relaxed">
-                    <span className="font-bold text-[#686CFA]">Ergebnis:</span> {a.outcome}
-                  </span>
-                  <span className="mt-auto pt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#686CFA]">
-                    Zu {a.labelZu} <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  <span className="mt-auto pt-6 inline-flex items-center gap-1.5 text-xs font-bold text-[#686CFA]">
+                    Zu {d.name} <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </span>
                 </Link>
               </li>
             ))}
-          </ol>
-        </Container>
-      </section>
-
-      {/* 4 ZUSAMMENSPIEL: Systemdiagramm und Stufen von der Regel bis zum Agenten */}
-      <section className="bg-surface border-y border-line/40 py-20 md:py-28">
-        <Container className="space-y-14">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-32">
-              <h2 className="text-2xl sm:text-3.5xl font-display font-semibold text-slate-900 tracking-tight text-balance">
-                Zuerst der Engpass, dann das nächste Tool.
-              </h2>
-              <p className="text-body text-slate-700 leading-relaxed">
-                Marketing und Vertrieb hängen voneinander ab. Der Vertrieb kann nur abschliessen, was das Marketing an passenden Anfragen
-                bringt, und das Marketing wird nur besser, wenn es erfährt, welche Anfragen zu Aufträgen werden. Getragen wird beides von
-                Systemen, Daten und Abläufen. Auf genau dieser Grundlage arbeiten auch die Agenten.
-              </p>
-              <p className="text-body-sm text-slate-500 leading-relaxed">
-                Viele Unternehmen setzen KI heute für einzelne Aufgaben ein, etwa für Texte oder Zusammenfassungen. Wirkung entsteht erst,
-                wenn ein Ablauf von der Anfrage bis zum Auftrag durchgehend verbunden ist. Deshalb beginnen wir beim grössten Engpass, etwa
-                Anfragen, die tagelang liegen bleiben, Kampagnen ohne Messung bis zum Auftrag oder Daten, die von Hand übertragen werden.
-              </p>
-            </div>
-            <div className="lg:col-span-7 min-w-0">
-              <RevenueSystemGraphic />
-            </div>
-          </div>
-
-          <div className="space-y-6">
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
-              <SectionHeading
-                as="h3"
-                title="Agenten arbeiten, Ihr Team entscheidet"
-                intro="Wir legen pro Schritt fest, ob eine Regel, ein Modell oder ein Agent ihn übernimmt. Wie viel ein Agent selbst ausführen darf, hängt davon ab, wie teuer ein Fehler wäre und ob er sich rückgängig machen lässt."
-              />
-              <Link href="/leistungen/ki-im-unternehmen" className="text-xs font-bold text-[#686CFA] hover:text-accent-strong inline-flex items-center gap-1.5 shrink-0">
-                Governance für KI-Agenten <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </Link>
-            </div>
-            <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {AGENTIC_LEVELS.map((l, i) => (
-                <li
-                  key={l.title}
-                  className={`rounded-3xl border p-6 flex flex-col ${i === 3 ? 'bg-deep border-deep text-white' : 'bg-canvas/60 border-line/80'}`}
-                >
-                  <span className={`text-[10px] font-mono font-bold uppercase tracking-widest ${i === 3 ? 'text-[#CBCBFC]' : 'text-[#686CFA]'}`}>{l.label}</span>
-                  <h4 className={`mt-2 font-display font-semibold leading-snug ${i === 3 ? 'text-white' : 'text-slate-900'}`}>{l.title}</h4>
-                  <p className={`mt-2 text-body-sm leading-relaxed ${i === 3 ? 'text-slate-300' : 'text-slate-600'}`}>{l.desc}</p>
-                  <p className={`mt-3 text-xs leading-relaxed ${i === 3 ? 'text-slate-400' : 'text-slate-500'}`}>{l.example}</p>
-                  <p className={`mt-auto pt-4 text-xs font-bold ${i === 3 ? 'text-[#CBCBFC]' : 'text-accent-strong'}`}>{l.decides}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </Container>
-      </section>
-
-      {/* 5 VORGEHEN: vier Phasen, modular */}
-      <section>
-        <Container className="space-y-12">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
-            <SectionHeading
-              title="Wie wir vorgehen"
-              intro="Vier Phasen für Systeme mit Automatisierung und KI-Agenten, je nach Ausgangslage unterschiedlich gewichtet. Sie steigen dort ein, wo Ihr Unternehmen heute steht. Enablement und Optimierung wiederholen sich, solange wir zusammenarbeiten."
-            />
-            <Link href="/ansatz" className="text-xs font-bold text-[#686CFA] hover:text-accent-strong inline-flex items-center gap-1.5 shrink-0">
-              Mehr zum Ansatz <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </Link>
-          </div>
-          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {PHASES.map((p, idx) => (
-              <li key={p.label} className="relative bg-surface border border-line/80 p-7 rounded-3xl flex flex-col">
-                <span className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold font-mono bg-[#686CFA]/5 text-[#686CFA] px-3 py-1 rounded-lg border border-[#CBCBFC]/40">0{idx + 1}</span>
-                  {idx >= 2 && <RotateCcw className="w-4 h-4 text-[#686CFA]/70" aria-label="wiederkehrend" />}
-                </span>
-                <p lang="en" className="mt-5 text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400">{p.label}</p>
-                <h3 className="mt-1 text-base font-bold text-slate-900 font-display leading-tight">{p.title}</h3>
-                <p className="mt-3 text-body-sm text-slate-600 leading-relaxed">{p.result}</p>
-                <p className="mt-auto pt-5 text-xs text-slate-500 leading-relaxed border-t border-slate-100">
-                  <span className="font-bold text-slate-700">Einstieg, wenn:</span> {p.entry}
-                </p>
-              </li>
-            ))}
-          </ol>
-          <PhaseAgentRail />
-          <p className="text-body-sm text-slate-500 leading-relaxed max-w-3xl">
-            Viele Kunden beginnen mit einer Performance-Analyse von zwei bis drei Wochen. Sie ist ein eigener, abgeschlossener Auftrag.
-            Ob und wie es danach weitergeht, entscheiden Sie auf Basis der Ergebnisse.
+          </ul>
+          <p className="text-body-sm text-slate-500 leading-relaxed">
+            Sie wissen, was in Marketing oder Vertrieb hakt, aber nicht, wo Sie anfangen sollen?{' '}
+            <button type="button" onClick={() => setShowProblemFinder(true)} className="font-semibold text-accent-strong hover:text-white underline underline-offset-4 cursor-pointer">
+              Welches Problem möchten Sie lösen?
+            </button>
           </p>
         </Container>
       </section>
 
-      {/* 6 KUNDENSTIMMEN (unverändert) */}
+      {/* 4 ZUSAMMENSPIEL */}
+      <section className="bg-surface border-y border-line/40 py-20 md:py-28">
+        <Container className="space-y-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14">
+            <div className="lg:col-span-5 space-y-5">
+              <h2 className="text-2xl sm:text-3.5xl font-display font-semibold text-slate-900 tracking-tight text-balance">
+                Wie die Bereiche zusammenarbeiten
+              </h2>
+              <p className="text-body text-slate-700 leading-relaxed">
+                Media recherchiert und vermittelt Themen. Studios produziert Filme und Bilder. Marketing bringt kommerzielle Inhalte zu
+                den richtigen Menschen und misst, was sie bewirken. Technology baut die Systeme und Daten, auf denen das läuft.
+              </p>
+              <p className="text-body-sm text-slate-500 leading-relaxed">
+                Das ist keine feste Reihenfolge. Jeder Bereich arbeitet auch allein. Media bleibt dabei redaktionell unabhängig, auch wenn
+                es für ein Format die Produktion von Studios nutzt.
+              </p>
+            </div>
+            <div className="lg:col-span-7">
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-4">Beispiele zur Veranschaulichung, keine Kundenprojekte</p>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {COLLABORATION_EXAMPLES.map((ex) => (
+                  <li key={ex.title} className="rounded-3xl border border-line/80 bg-canvas/60 p-6 flex flex-col">
+                    <ul className="flex flex-wrap gap-1.5" aria-label="Beteiligte Bereiche">
+                      {ex.divisions.map((id) => {
+                        const d = getDivision(id);
+                        return (
+                          <li key={id} className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 border border-line rounded-full pl-1.5 pr-2.5 py-0.5">
+                            <span className="w-1.5 h-1.5 rounded-full" style={{ background: d.accent }} aria-hidden="true" /> {d.label}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                    <h3 className="mt-4 font-display font-semibold text-slate-900 leading-snug">{ex.title}</h3>
+                    <p className="mt-2 text-body-sm text-slate-600 leading-relaxed">{ex.desc}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* 5 KUNDENSTIMMEN (unverändert) */}
       <ClientTestimonials />
 
-      {/* 7 INHABER + WISSEN */}
+      {/* 6 ARBEITSWEISE */}
+      <section>
+        <Container className="space-y-10">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+            <SectionHeading
+              title="Wie wir arbeiten"
+              intro="Jeder Bereich hat seinen eigenen Ablauf. Gemeinsam ist allen, dass Umfang, Ergebnis und Preis vor dem Start feststehen."
+            />
+            <Link href="/ansatz" className="text-xs font-bold text-[#686CFA] hover:text-accent-strong inline-flex items-center gap-1.5 shrink-0">
+              Mehr zur Arbeitsweise <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            {WAYS_OF_WORKING.map((w) => (
+              <div key={w.title} className="bg-surface border border-line/80 rounded-3xl p-7 flex flex-col">
+                <span className="flex items-center gap-2">
+                  {w.divisions.map((id) => (
+                    <React.Fragment key={id}>
+                      <DivisionMark id={id} className="w-8 h-8" />
+                    </React.Fragment>
+                  ))}
+                </span>
+                <h3 lang="en" className="mt-4 font-display font-semibold text-slate-900">{w.title}</h3>
+                <p className="mt-1 text-body-sm text-slate-500 leading-relaxed">{w.intro}</p>
+                <ol className="mt-5 space-y-3">
+                  {w.steps.map((s, i) => (
+                    <li key={s.label} className="flex gap-3">
+                      <span className="text-[11px] font-mono font-bold text-[#686CFA] pt-0.5">0{i + 1}</span>
+                      <span>
+                        <span lang="en" className="block text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400">{s.label}</span>
+                        <span className="block text-sm font-semibold text-slate-800">{s.title}</span>
+                      </span>
+                      {w.recurringFrom !== undefined && i >= w.recurringFrom && (
+                        <RotateCcw className="w-3.5 h-3.5 text-slate-400 ml-auto mt-1 shrink-0" aria-label="wiederkehrend" />
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* 7 UNTERNEHMEN UND INHABER */}
       <section>
         <Container>
           <div className="bg-surface border border-line/65 p-8 md:p-12 rounded-[2rem] grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
@@ -316,13 +308,12 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
             </div>
             <div className="md:col-span-8 space-y-6">
               <h2 className="text-2xl sm:text-3xl font-display font-semibold text-slate-900 leading-tight">
-                Wir bauen, was wir empfehlen, und betreiben es selbst.
+                Ein Unternehmen aus Graubünden, geführt von seinem Gründer.
               </h2>
               <p className="text-body text-slate-600 leading-relaxed">
-                performanceboost ist inhabergeführt und in Graubünden zu Hause. Unser eigenes Unternehmen läuft auf denselben Systemen, die
-                wir bei Kunden bauen. Website-Anfragen gehen automatisch geprüft in ein selbst gebautes ERP, ein Agent bereitet Erstgespräche
-                vor, und Entwürfe gehen erst nach Freigabe hinaus. Yathur Nathan verbindet Marketing, Vertrieb, Daten, Integration und
-                KI-Agenten in einer Person, ohne Übergaben zwischen Dienstleistern.
+                performanceboost wurde von Yathur Nathan gegründet und wird von ihm geführt. Er kommt aus dem Performance Marketing, baut die
+                Technik dahinter selbst und produziert Filme und Fotos. Diese Verbindung aus Strategie, Kreativität und Technologie ist der
+                Grund für die vier Geschäftsbereiche.
               </p>
               <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {DIFFERENCES.map((d) => (
@@ -336,14 +327,14 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
                 <Link href="/ueber-uns" className="text-[#686CFA] inline-flex items-center gap-1.5">
                   Mehr über uns <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
+                <Link href="/referenzen" className="text-[#686CFA] inline-flex items-center gap-1.5">
+                  Alle Referenzen <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
                 <Link href="/martech" className="text-[#686CFA] inline-flex items-center gap-1.5">
                   MarTech-Wissen <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
                 <Link href="/labor" className="text-[#686CFA] inline-flex items-center gap-1.5">
                   Labor: was wir selbst bauen <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </Link>
-                <Link href="/referenzen" className="text-[#686CFA] inline-flex items-center gap-1.5">
-                  Alle Referenzen <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -364,23 +355,20 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
         <Container>
           <div className="w-full bg-deep text-white rounded-3xl p-8 sm:p-12 md:p-14 flex flex-col md:flex-row justify-between items-start md:items-center gap-8 shadow-[var(--shadow-premium-lg)]">
             <div className="space-y-4 max-w-2xl">
-              <h2 className="text-2xl sm:text-3xl font-display font-semibold text-white leading-tight">
-                Wo bremst Handarbeit heute Ihr Wachstum?
-              </h2>
+              <h2 className="text-2xl sm:text-3xl font-display font-semibold text-white leading-tight">Was möchten Sie als Nächstes angehen?</h2>
               <p className="text-body text-slate-300 leading-relaxed">
-                30 Minuten, kostenlos. Sie schildern einen Ablauf in Marketing, Vertrieb oder Administration, der heute viel Handarbeit
-                kostet. Wir sagen Ihnen offen, wie wir ihn als System bauen würden und ob wir der richtige Partner dafür sind.
+                Eine Kampagne, ein Film, ein CRM oder ein Projekt, das mehrere Bereiche braucht. Schildern Sie uns Ihr Vorhaben in wenigen
+                Schritten. Sie erhalten innert eines Arbeitstags eine persönliche Antwort und einen Vorschlag für ein kostenloses Gespräch.
               </p>
               <p className="text-sm text-slate-300">
-                Lieber direkt schreiben?{' '}
+                Redaktionelle Anliegen und Medienanfragen bitte an{' '}
                 <a href={`mailto:${SITE.email}`} className="font-semibold text-white underline underline-offset-2">
                   {SITE.email}
                 </a>
               </p>
             </div>
-            <div className="flex items-center gap-8 shrink-0">
-              <Visual3D id="launch-platform" shadow="dark" sizes="120px" className="hidden lg:block h-44 w-auto" />
-              <CtaButton label="Erstgespräch vereinbaren" location="home_footer" pageSlug="home" variant="accent" />
+            <div className="shrink-0">
+              <CtaButton label="Projekt besprechen" location="home_footer" pageSlug="home" variant="accent" />
             </div>
           </div>
         </Container>
