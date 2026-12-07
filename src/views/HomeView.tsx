@@ -301,7 +301,7 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
               <img
                 loading="lazy"
                 decoding="async"
-                src={SITE.portraitUrl}
+                src={SITE.portraitUrl} srcSet={SITE.portraitSrcSet} sizes="(min-width: 1024px) 288px, (min-width: 768px) 256px, 224px"
                 alt="Yathur Nathan, Gründer und Inhaber von performanceboost"
                 width={320}
                 height={320}

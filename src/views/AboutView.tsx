@@ -4,6 +4,7 @@
  */
 
 import React from 'react';
+import { SITE } from '../config/site';
 import { LeadCtaSection } from '../components/bp/Conversion';
 import { BRAND, DIVISIONS } from '../data/divisions';
 import { DivisionTeaser } from '../components/divisions/DivisionTeaser';
@@ -129,7 +130,11 @@ export default function AboutView({ onNavigate }: AboutViewProps) {
         >
           <div className="absolute -inset-2 bg-[#686CFA]/10 rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition duration-500" />
           <img loading="lazy" decoding="async" 
-            src="https://raw.githubusercontent.com/yathur-hub/NathanProductions-BrandAsstes/main/Yathur%20Office%20Shoot.jpeg" 
+            src={SITE.portrait4x5Url}
+            srcSet={SITE.portrait4x5SrcSet}
+            sizes="(min-width: 768px) 400px, 100vw"
+            width={640}
+            height={800}
             alt="Yathur Nathan" 
             className="w-full h-auto aspect-[4/5] object-cover rounded-3xl border border-line/65 shadow-[var(--shadow-premium-md)] relative z-10"
             referrerPolicy="no-referrer"

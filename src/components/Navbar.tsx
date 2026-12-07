@@ -382,7 +382,7 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
                     <motion.div variants={groupVariants} className="relative overflow-hidden rounded-3xl bg-deep text-white p-6">
                       <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-[#686CFA]/30 blur-3xl pointer-events-none" aria-hidden="true" />
                       <div className="relative flex items-center gap-3">
-                        <img src={SITE.portraitUrl} alt="" width={48} height={48} loading="lazy" className="w-12 h-12 rounded-2xl object-cover border border-white/15" referrerPolicy="no-referrer" />
+                        <img src={SITE.portraitUrl} srcSet={SITE.portraitSrcSet} sizes="48px" alt="" width={48} height={48} loading="lazy" className="w-12 h-12 rounded-2xl object-cover border border-white/15" referrerPolicy="no-referrer" />
                         <div>
                           <p className="font-display font-semibold leading-tight">Yathur Nathan</p>
                           <p className="text-xs text-slate-400">Inhaber, Ihr direkter Ansprechpartner</p>

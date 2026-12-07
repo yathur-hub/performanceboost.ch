@@ -15,7 +15,7 @@ import { FACTS_CHECKED, MARTECH_LAYERS, MARTECH_TOPICS, getLayer, getTopic } fro
 function AuthorLine() {
   return (
     <div className="flex items-center gap-3">
-      <img src={SITE.portraitUrl} alt="Yathur Nathan" width={40} height={40} className="w-10 h-10 rounded-xl object-cover border border-slate-200" referrerPolicy="no-referrer" />
+      <img src={SITE.portraitUrl} srcSet={SITE.portraitSrcSet} sizes="40px" alt="Yathur Nathan" width={40} height={40} className="w-10 h-10 rounded-xl object-cover border border-slate-200" referrerPolicy="no-referrer" />
       <div className="text-xs leading-snug">
         <p className="font-semibold text-slate-900">Yathur Nathan</p>
         <p className="text-slate-500">Marketing, MarTech und KI in Marketing & Growth</p>

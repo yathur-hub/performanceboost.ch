@@ -69,7 +69,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
             {/* Seitenleiste (ab sm): Ansprechperson und Versprechen */}
             <aside className="hidden sm:flex sm:w-[280px] shrink-0 flex-col bg-deep text-white p-7">
               <img
-                src={SITE.portraitUrl}
+                src={SITE.portraitUrl} srcSet={SITE.portraitSrcSet} sizes="64px"
                 alt="Yathur Nathan"
                 width={72}
                 height={72}

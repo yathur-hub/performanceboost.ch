@@ -73,7 +73,7 @@ export function LeadCtaSection({
             </ul>
             <div className="mt-auto pt-6 sm:pt-8 mt-6 sm:mt-auto flex items-center gap-4 border-t border-white/10">
               <img
-                src={SITE.portraitUrl}
+                src={SITE.portraitUrl} srcSet={SITE.portraitSrcSet} sizes="56px"
                 alt="Yathur Nathan"
                 width={56}
                 height={56}

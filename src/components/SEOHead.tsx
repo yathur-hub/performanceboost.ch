@@ -29,7 +29,7 @@ const ORGANIZATION = {
   name: SITE.name,
   url: SITE.baseUrl,
   logo: SITE.logoUrl,
-  image: SITE.portraitUrl,
+  image: SITE.portraitSchemaUrl,
   slogan: BRAND.claim,
   description: BRAND.descriptions.standard,
   knowsAbout: [
