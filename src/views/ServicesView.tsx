@@ -205,7 +205,7 @@ export default function ServicesView({ currentSlug, onNavigate }: ServicesViewPr
               </div>
               )}
 
-              {finderHint && finderHint.serviceSlug === service.slug && (
+              {finderHint && finderHint.href === `/leistungen/${service.slug}` && (
                 <div className="rounded-2xl border border-[#686CFA]/30 bg-[#686CFA]/5 p-4 text-left space-y-1">
                   <p className="text-sm font-semibold text-slate-900">Passend zu Ihrer Angabe «{finderHint.problemLabel}»</p>
                   <p className="text-sm text-slate-700 leading-relaxed">
