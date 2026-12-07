@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import { trackEvent } from '../../lib/analytics';
-import { SERVICES } from '../../data/services';
 import {
   MODEL_OPTIONS,
   PROBLEM_OPTIONS,
@@ -56,19 +55,18 @@ export default function ProblemFinder({ onClose, onNavigate }: ProblemFinderProp
     setStep(nextStep);
     if (nextStep === TOTAL_STEPS) {
       const result = recommend(next);
-      if (result) trackEvent('tool_complete', { tool_name: TOOL, result_label: result.serviceSlug });
+      if (result) trackEvent('tool_complete', { tool_name: TOOL, result_label: result.href });
     }
   };
 
   const result = step === TOTAL_STEPS ? recommend(answers) : null;
-  const service = result ? SERVICES.find((s) => s.slug === result.serviceSlug) : undefined;
 
   const goToService = () => {
     if (!result) return;
     rememberResult(result);
-    trackEvent('tool_cta_click', { tool_name: TOOL, cta_label: result.serviceSlug });
+    trackEvent('tool_cta_click', { tool_name: TOOL, cta_label: result.href });
     onClose();
-    onNavigate(`/leistungen/${result.serviceSlug}`);
+    onNavigate(result.href);
   };
 
   const restart = () => {
@@ -131,7 +129,7 @@ export default function ProblemFinder({ onClose, onNavigate }: ProblemFinderProp
               {step === 0 && (
                 <>
                   <h2 id="problem-finder-title" className="text-xl sm:text-2xl font-display font-semibold text-slate-950">
-                    Wie gewinnen Sie Ihre Kunden?
+                    Worum geht es bei Ihnen?
                   </h2>
                   <div className="space-y-3">
                     {MODEL_OPTIONS.map((o, i) => (
@@ -174,7 +172,7 @@ export default function ProblemFinder({ onClose, onNavigate }: ProblemFinderProp
               {step === 2 && (
                 <>
                   <h2 id="problem-finder-title" className="text-xl sm:text-2xl font-display font-semibold text-slate-950">
-                    Wie setzen Sie Marketing heute um?
+                    Wer kümmert sich heute darum?
                   </h2>
                   <div className="space-y-3">
                     {SETUP_OPTIONS.map((o, i) => (
@@ -192,7 +190,7 @@ export default function ProblemFinder({ onClose, onNavigate }: ProblemFinderProp
                 </>
               )}
 
-              {step === TOTAL_STEPS && result && service && (
+              {step === TOTAL_STEPS && result && (
                 <>
                   <h2 id="problem-finder-title" className="text-xl sm:text-2xl font-display font-semibold text-slate-950">
                     Das passt zu Ihrer Situation
@@ -202,7 +200,7 @@ export default function ProblemFinder({ onClose, onNavigate }: ProblemFinderProp
                   </p>
                   <div className="rounded-2xl border border-[#686CFA]/30 bg-[#686CFA]/5 p-5 space-y-3">
                     <p className="text-xs font-semibold uppercase tracking-wide text-accent-strong">Empfohlene Leistung</p>
-                    <h3 className="text-lg font-display font-semibold text-slate-950">{service.title}</h3>
+                    <h3 className="text-lg font-display font-semibold text-slate-950">{result.title}</h3>
                     <p className="text-sm text-slate-700 leading-relaxed">{result.reason}</p>
                     <button
                       type="button"

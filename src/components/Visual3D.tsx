@@ -1,5 +1,5 @@
 /**
- * Dekorative 3D-Visuals (Brand Assets «3D Visuals», Vol. 1 + 2) im Stil der Hero-Rakete.
+ * Dekorative 3D-Visuals (Brand Assets «3D Visuals», Vol. 1–4) im Stil der Hero-Rakete.
  * Rein dekorativ: alt="" + aria-hidden. Varianten 480/960 px in /images/3d, Seitenverhältnis fix gegen Layout-Shift.
  * Zuordnung: ein Leitobjekt pro Leistungsfeld, ein eigenes Objekt pro Leistung (Lead-CTA), siehe VISUAL_BY_*.
  */
@@ -42,6 +42,10 @@ export const VISUALS = {
   'residential-building': 'square',
   'alpine-chalet': 'square',
   'precision-key': 'square',
+  // Vol. 4 Dachmarke (Geschäftsbereiche; Marketing = growth-arrow aus Vol. 1, Technology = tech-core)
+  'growth-arrow': 'square',
+  'cinema-camera': 'square',
+  'fountain-pen': 'square',
 } as const satisfies Record<string, keyof typeof ASPECT>;
 
 export type VisualId = keyof typeof VISUALS;
@@ -52,6 +56,14 @@ export const VISUAL_BY_AREA: Record<string, VisualId> = {
   sales: 'speedometer',
   prozesse: 'gears',
   'ki-im-unternehmen': 'energy-core',
+};
+
+/** Leitobjekt pro Geschäftsbereich (gleiches Motiv wie DivisionMark), für Lead-CTAs der Bereichs- und Leistungsseiten. */
+export const VISUAL_BY_DIVISION: Record<'marketing' | 'studios' | 'media' | 'technology', VisualId> = {
+  marketing: 'growth-arrow',
+  studios: 'cinema-camera',
+  media: 'fountain-pen',
+  technology: 'tech-core',
 };
 
 /** Eigenes Objekt pro Leistung (Lead-CTA am Seitenende). */

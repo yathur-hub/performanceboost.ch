@@ -1,67 +1,33 @@
 /**
- * Zeichen der vier Geschäftsbereiche (Dachmarke, 12/2026). Eine gemeinsame Bildsprache aus Linien im Raster 48×48,
- * je Bereich ein eigenes Motiv in der Bereichsfarbe (src/data/divisions.ts `accent`). Keine eigenen Logos:
- * die Marke bleibt performanceboost, die Zeichen unterscheiden nur die Bereiche.
+ * Zeichen der vier Geschäftsbereiche (Dachmarke, seit 07.12.2026): 3D-Visuals aus der performanceboost-Bibliothek
+ * (Brand Assets/3D Visuals), freigestellt als WebP in public/images/3d/divisions/<id>-{160,480,960}.webp.
  *
- * Marketing: Zielkreise mit Pfeil (Ziel, Reichweite) · Studios: Bildausschnitt mit Rahmenmarken (Kamera, Kader)
- * Media: Spalten mit Zeilen (Satz, Publikation) · Technology: verbundene Knoten im Raster (Systeme, Daten)
- * Rein dekorativ (aria-hidden), Name des Bereichs steht immer als Text daneben.
+ * Marketing: Growth Arrow (Vol. 1) · Studios: Filmkamera (Vol. 4) · Media: Füllfeder (Vol. 4)
+ * Technology: Connected Technology Core (Vol. 1). Keine eigenen Logos: die Marke bleibt performanceboost,
+ * die Zeichen unterscheiden nur die Bereiche. Rein dekorativ (alt=""), der Name des Bereichs steht immer als Text daneben.
  */
 import React from 'react';
-import { getDivision, type DivisionId } from '../../data/divisions';
+import type { DivisionId } from '../../data/divisions';
+
+const SIZES = [160, 480, 960] as const;
 
 export function DivisionMark({ id, className = 'w-10 h-10', framed = true }: { id: DivisionId; className?: string; framed?: boolean }) {
-  const { accent } = getDivision(id);
-  const stroke = { stroke: accent, strokeWidth: 1.6, fill: 'none', strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
+  const base = `/images/3d/divisions/${id}`;
   return (
-    <svg viewBox="0 0 48 48" className={className} aria-hidden="true" focusable="false">
-      {framed && <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="12" fill="#14151C" stroke="#2C2D3A" strokeWidth="1" />}
-      {id === 'marketing' && (
-        <g {...stroke}>
-          <circle cx="22" cy="26" r="11" opacity="0.45" />
-          <circle cx="22" cy="26" r="6" opacity="0.75" />
-          <circle cx="22" cy="26" r="1.6" fill={accent} />
-          <path d="M22 26 L35 13" />
-          <path d="M30 13 H35 V18" />
-        </g>
-      )}
-      {id === 'studios' && (
-        <g {...stroke}>
-          <path d="M12 17 V13 H16" />
-          <path d="M32 13 H36 V17" />
-          <path d="M36 31 V35 H32" />
-          <path d="M16 35 H12 V31" />
-          <circle cx="24" cy="24" r="6" opacity="0.8" />
-          <circle cx="24" cy="24" r="2" fill={accent} stroke="none" />
-          <path d="M20 9 H28" opacity="0.4" />
-          <path d="M20 39 H28" opacity="0.4" />
-        </g>
-      )}
-      {id === 'media' && (
-        <g {...stroke}>
-          <path d="M12 13 H36" strokeWidth="2.2" />
-          <path d="M12 19 H22" opacity="0.8" />
-          <path d="M12 23 H22" opacity="0.6" />
-          <path d="M12 27 H22" opacity="0.6" />
-          <path d="M12 31 H20" opacity="0.6" />
-          <path d="M26 19 H36" opacity="0.8" />
-          <path d="M26 23 H36" opacity="0.6" />
-          <path d="M26 27 H36" opacity="0.6" />
-          <path d="M26 31 H33" opacity="0.6" />
-          <path d="M12 36 H36" opacity="0.35" />
-        </g>
-      )}
-      {id === 'technology' && (
-        <g {...stroke}>
-          <path d="M14 14 L24 24 L34 14 M24 24 V35 M14 35 H34" opacity="0.55" />
-          <circle cx="14" cy="14" r="2.6" />
-          <circle cx="34" cy="14" r="2.6" />
-          <circle cx="24" cy="24" r="3.2" fill={accent} />
-          <circle cx="14" cy="35" r="2.6" />
-          <circle cx="24" cy="35" r="2.6" />
-          <circle cx="34" cy="35" r="2.6" />
-        </g>
-      )}
-    </svg>
+    <span
+      className={`relative inline-flex items-center justify-center align-middle ${framed ? 'rounded-[25%] border border-[#2C2D3A] bg-[#14151C]' : ''} ${className}`}
+      aria-hidden="true"
+    >
+      <img
+        src={`${base}-160.webp`}
+        srcSet={SIZES.map((s) => `${base}-${s}.webp ${s}w`).join(', ')}
+        sizes={framed ? '64px' : '(max-width: 767px) 192px, 256px'}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        draggable={false}
+        className={`block w-full h-full object-contain select-none ${framed ? 'p-[8%]' : ''}`}
+      />
+    </span>
   );
 }

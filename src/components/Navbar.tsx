@@ -14,7 +14,6 @@ import { motion, AnimatePresence, useReducedMotion, type Variants } from 'motion
 import { EASE_OUT, EASE_EXIT, DURATIONS } from '../lib/motion';
 import { SITE } from '../config/site';
 import { DIVISIONS } from '../data/divisions';
-import { DivisionMark } from './divisions/DivisionMark';
 import { useContactModal } from '../context/ContactModalContext';
 import { trackEvent } from '../lib/analytics';
 
@@ -284,7 +283,6 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
                                 aria-controls={`menu-area-${division.id}`}
                                 className="md:hidden w-full flex items-center gap-3 text-left rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#686CFA]"
                               >
-                                <DivisionMark id={division.id} className="w-9 h-9 shrink-0" />
                                 <span className="flex-1 min-w-0">
                                   <span lang="en" className="block font-display font-semibold text-slate-900">{division.label}</span>
                                   <span className="block text-xs text-slate-500">{division.tagline}</span>
@@ -295,8 +293,7 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
                               </button>
                               {/* Ab md: Kopf als Link auf die Bereichsseite */}
                               <a href={hub} onClick={(e) => go(hub, e)} aria-current={isCurrent(hub) ? 'page' : undefined} className="hidden md:block group rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#686CFA]">
-                                <DivisionMark id={division.id} className="w-10 h-10 transition-transform duration-300 group-hover:-translate-y-0.5" />
-                                <span lang="en" className={`block mt-4 text-2xl font-display font-semibold group-hover:text-accent-strong transition-colors ${isCurrent(hub) ? 'text-accent-strong' : 'text-slate-900'}`}>{division.label}</span>
+                                <span lang="en" className={`block text-2xl font-display font-semibold group-hover:text-accent-strong transition-colors ${isCurrent(hub) ? 'text-accent-strong' : 'text-slate-900'}`}>{division.label}</span>
                                 <span className="block mt-0.5 text-sm text-slate-500">{division.tagline}</span>
                               </a>
                               <div id={`menu-area-${division.id}`} className={`menu-accordion ${expanded ? 'is-open' : ''}`}>

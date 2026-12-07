@@ -5,6 +5,7 @@
  * Media: Serifenschrift (division-media), Hero ohne Vertriebs-Versprechen, Abschluss mit E-Mail für redaktionelle Anliegen
  * (kein CRM-Lead) und optional Formular für Auftragsarbeiten.
  */
+import { VISUAL_BY_DIVISION } from '../components/Visual3D';
 import React from 'react';
 import { ArrowRight, ArrowDown, Mail } from 'lucide-react';
 import { STUDIO_SERVICES } from '../data/studioServices';
@@ -143,7 +144,7 @@ export default function ServicePageView({ division: divisionId, slug }: { divisi
       {s.contact ? (
         <EditorialContact s={s} location={`${divisionId}_${slug}`} />
       ) : (
-        <LeadCtaSection formLocation={`${divisionId}_${slug}`} title={s.cta.title} intro={s.cta.text} ctaLabel={s.cta.label} />
+        <LeadCtaSection formLocation={`${divisionId}_${slug}`} title={s.cta.title} intro={s.cta.text} ctaLabel={s.cta.label} visual={VISUAL_BY_DIVISION[divisionId]} />
       )}
     </div>
   );

@@ -22,6 +22,7 @@ import { HeroTrust, LeadCtaSection } from '../components/bp/Conversion';
 import { DivisionMark } from '../components/divisions/DivisionMark';
 import { DivisionTeaser } from '../components/divisions/DivisionTeaser';
 import { BrandVisual } from '../components/BrandVisual';
+import { VISUAL_BY_DIVISION } from '../components/Visual3D';
 import { RevenueSystemGraphic } from '../components/home/RevenueSystemGraphic';
 import Link from '../components/Link';
 import { SITE } from '../config/site';
@@ -465,7 +466,7 @@ export default function DivisionView({ id }: { id: DivisionId }) {
       </section>
 
       {/* ABSCHLUSS */}
-      {isMedia ? <MediaContact d={d} /> : <LeadCtaSection formLocation={`bereich_${id}`} title={d.cta.title} intro={d.cta.text} ctaLabel={d.cta.label} />}
+      {isMedia ? <MediaContact d={d} /> : <LeadCtaSection formLocation={`bereich_${id}`} title={d.cta.title} intro={d.cta.text} ctaLabel={d.cta.label} visual={VISUAL_BY_DIVISION[id]} />}
     </div>
   );
 }

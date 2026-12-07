@@ -294,7 +294,7 @@ export default function PersonalBrandingView() {
         </Container>
       </section>
 
-      <LeadCtaSection formLocation="media_personal_branding" title={PB.cta.title} intro={PB.cta.text} ctaLabel={PB.cta.label} />
+      <LeadCtaSection formLocation="media_personal_branding" title={PB.cta.title} intro={PB.cta.text} ctaLabel={PB.cta.label} visual="fountain-pen" />
     </div>
   );
 }
