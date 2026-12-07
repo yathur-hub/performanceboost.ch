@@ -103,12 +103,14 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
       {/* 1 HERO: Claim über die volle Breite, darunter Einordnung und die vier Bereiche als Grafik */}
       <section className="pbx pbx-hero relative pt-[8.5rem] sm:pt-40 md:pt-44 pb-16 sm:pb-24 overflow-hidden" data-rv-skip>
         <Container className="relative z-10">
-          <h1 lang="en" className="pbx-h1 max-w-[15ch] lg:max-w-none">
+          {/* Ab lg zweispaltig: Grafik beginnt auf Höhe des Claims */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
+            <div className="lg:col-span-6">
+          <h1 lang="en" className="pbx-h1 pbx-h1--split max-w-[15ch] lg:max-w-none">
             <span className="pbx-line"><span style={{ ['--d' as string]: '80ms' }}>{BRAND.claimLines[0]}</span></span>
             <span className="pbx-line"><span className="pbx-accent" style={{ ['--d' as string]: '200ms' }}>{BRAND.claimLines[1]}</span></span>
           </h1>
-          <div className="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
-            <div className="lg:col-span-5 lg:pt-3">
+            <div className="mt-10 sm:mt-14 lg:max-w-[34rem]">
               <p className="pbx-lead pbx-seq" style={{ ['--d' as string]: '520ms' }}>
                 {BRAND.heroSubheadline}
               </p>
@@ -119,7 +121,8 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
                 </button>
               </div>
             </div>
-            <div className="lg:col-span-7 flex lg:justify-end">
+            </div>
+            <div className="lg:col-span-6 flex lg:justify-end">
               <DivisionMap />
             </div>
           </div>
