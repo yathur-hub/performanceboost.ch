@@ -14,8 +14,15 @@ export const SITE = {
     'https://raw.githubusercontent.com/yathur-hub/performanceboost-brandassets/main/perfromanceboost_logo_transparent-removebg-preview.png',
   /** Social-Sharing-Bild (1200 × 630): Favicon-Marke auf dunklem Grund, public/images/og-image.png */
   ogImageUrl: 'https://performanceboost.ch/images/og-image.png',
-  portraitUrl:
-    'https://raw.githubusercontent.com/yathur-hub/NathanProductions-BrandAsstes/main/Yathur%20Office%20Shoot.jpeg',
+  /** Porträt Yathur Nathan (12/2026), selbst gehostet in public/images/portrait. Quadrat: Kopf und Schultern mittig. */
+  portraitUrl: '/images/portrait/yathur-nathan-square-320.webp',
+  portraitSrcSet:
+    '/images/portrait/yathur-nathan-square-160.webp 160w, /images/portrait/yathur-nathan-square-320.webp 320w, /images/portrait/yathur-nathan-square-640.webp 640w',
+  /** Absolute JPG-Fassung für strukturierte Daten. */
+  portraitSchemaUrl: 'https://performanceboost.ch/images/portrait/yathur-nathan-square-800.jpg',
+  /** Hochformat 4:5 (Über uns). */
+  portrait4x5Url: '/images/portrait/yathur-nathan-4x5-640.webp',
+  portrait4x5SrcSet: '/images/portrait/yathur-nathan-4x5-640.webp 640w, /images/portrait/yathur-nathan-4x5-1080.webp 1080w',
 } as const;
 
 /** n8n-Webhook für das Kontaktformular (Payload-Vertrag: docs/lead-payload-v3.md). */

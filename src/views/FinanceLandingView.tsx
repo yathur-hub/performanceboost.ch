@@ -166,7 +166,7 @@ export default function FinanceLandingView({ slug }: FinanceLandingViewProps) {
             <aside className="lg:col-span-5">
               <div className="flex items-center gap-5 rounded-3xl border border-slate-200 bg-surface p-6 sm:p-8">
                 <img
-                  src={SITE.portraitUrl}
+                  src={SITE.portraitUrl} srcSet={SITE.portraitSrcSet} sizes="144px"
                   alt="Yathur Nathan"
                   width={112}
                   height={112}
@@ -462,7 +462,7 @@ export default function FinanceLandingView({ slug }: FinanceLandingViewProps) {
           <div className="grid grid-cols-1 items-center gap-8 rounded-3xl border border-slate-200 bg-surface p-8 sm:p-10 md:grid-cols-12">
             <div className="flex flex-col items-center gap-3 md:col-span-4">
               <img
-                src={SITE.portraitUrl}
+                src={SITE.portraitUrl} srcSet={SITE.portraitSrcSet} sizes="144px"
                 alt="Yathur Nathan"
                 width={144}
                 height={144}
