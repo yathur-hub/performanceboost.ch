@@ -95,11 +95,11 @@ export function DivisionMap() {
         <g className="pbx-net-core" style={{ ['--d' as string]: '300ms' }}>
           <circle cx={CENTER.x} cy={CENTER.y} r="64" className="pbx-net-ring" />
           <circle cx={CENTER.x} cy={CENTER.y} r="54" fill="url(#dm-core)" stroke="#686CFA" strokeWidth="1.25" />
-          {/* Bildmarke aus dem Favicon (150er-Raster), erster Balken hell für dunkle Fläche */}
+          {/* Bildmarke aus dem Favicon (150er-Raster), erster Balken hell für dunkle Fläche, dritter wie im Favicon auf Weiss */}
           <g transform={`translate(${CENTER.x - 75 * 0.44} ${CENTER.y - 75 * 0.44}) scale(0.44)`}>
             <path d="M17 33 H51 L41 117 H7 Z" fill="#EEEEF4" />
             <path d="M63 33 H97 L87 117 H53 Z" fill="#686CFA" />
-            <path d="M109 33 H143 L133 117 H99 Z" fill="#686CFA" fillOpacity="0.45" />
+            <path d="M109 33 H143 L133 117 H99 Z" fill="#CBCBFC" />
           </g>
         </g>
 
