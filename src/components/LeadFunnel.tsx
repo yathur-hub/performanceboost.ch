@@ -319,7 +319,7 @@ export default function LeadFunnel({ flow: initialFlow, formLocation, onDone }: 
         <fieldset className="space-y-4">
           <legend className="text-xl sm:text-2xl font-display font-semibold text-slate-950 leading-snug">{question.label}</legend>
           {question.hint && <p className="text-sm text-slate-500 -mt-2">{question.hint}</p>}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div className={`grid gap-2.5 ${question.compact ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2'}`}>
             {question.options.map((opt) => {
               const selected = answers[question.id]?.includes(opt) ?? false;
               return (
@@ -330,7 +330,7 @@ export default function LeadFunnel({ flow: initialFlow, formLocation, onDone }: 
                   data-route={question.routes?.[opt]}
                   aria-checked={selected}
                   onClick={() => choose(opt)}
-                  className={`group flex items-center justify-between gap-3 text-left rounded-2xl border px-4 py-3.5 text-sm font-semibold transition-all min-h-[56px] ${
+                  className={`group flex items-center justify-between gap-3 text-left rounded-2xl border font-semibold transition-all ${question.compact ? 'px-3 py-2.5 text-[13px] leading-snug min-h-[48px]' : 'px-4 py-3.5 text-sm min-h-[56px]'} ${
                     selected
                       ? 'border-[#686CFA] bg-[#686CFA]/8 text-slate-950 shadow-[0_0_0_1px_#686CFA]'
                       : 'border-slate-200 bg-surface text-slate-800 hover:border-[#686CFA]/50 hover:bg-[#686CFA]/[0.03]'

@@ -41,9 +41,8 @@ export default function PerformanceAnalysisView() {
                 {ANALYSIS_HERO.title}
               </h1>
               <p className="text-base sm:text-lg text-slate-700 leading-relaxed max-w-3xl">{ANALYSIS_HERO.intro}</p>
-              <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-2">
+              <div className="pt-2">
                 <CtaButton label={ANALYSIS_HERO.cta} location={`${PAGE}_hero`} pageSlug="performance-analyse" />
-                <span className="text-sm text-slate-500 text-center sm:text-left">{ANALYSIS_HERO.ctaNote}</span>
               </div>
             </div>
             <div className="hidden lg:flex lg:col-span-4 justify-end rocket-in">

@@ -11,7 +11,6 @@ export const ANALYSIS_HERO = {
   title: 'Wachstum, das man planen kann.',
   intro: 'Die Performance-Analyse zeigt in drei Wochen, wo Ihr Wachstum hängen bleibt, was es Sie kostet und was zuerst zu tun ist.',
   cta: 'Performance-Analyse starten',
-  ctaNote: 'Festpreis · Ergebnis in drei Wochen',
 };
 
 export const ANALYSIS_PROBLEM = {

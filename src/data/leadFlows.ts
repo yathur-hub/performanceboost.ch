@@ -26,6 +26,8 @@ export interface FlowQuestion {
   why?: string;
   /** Freitextfrage statt Auswahl (freiwillig, mit «Überspringen»). `options` bleibt leer. */
   freeText?: { placeholder: string };
+  /** Viele kurze Antworten (z. B. Branchen): dreispaltig und kompakter. */
+  compact?: boolean;
 }
 
 /** Ziel der Weiche für redaktionelle Anliegen (Media): kein Formularversand, Hinweis auf die E-Mail-Adresse. */
@@ -44,8 +46,8 @@ export interface LeadFlow {
   contact?: { title: string; text: string; submitLabel: string; note: string };
   /** Bestätigung gibt die Antworten dieser Fragen wörtlich zurück (Spiegel statt Standardtext). */
   mirror?: { questionIds: string[]; text: string };
-  /** Drei Zusagen in der Seitenspalte des Overlays (Antwortzeit, Gespräch, Konditionen). */
-  promises?: [string, string, string];
+  /** Zusagen in der Seitenspalte des Overlays (höchstens drei; Standard: Antwortzeit, Erstgespräch, kostenlos). */
+  promises?: string[];
 }
 
 const SIZE: FlowQuestion = {
@@ -218,7 +220,7 @@ export const LEAD_FLOWS: Record<string, LeadFlow> = {
     id: 'analyse',
     title: 'Performance-Analyse starten',
     duration: 'ca. 2 Minuten',
-    promises: ['Persönliche Antwort innert eines Arbeitstags', 'Analyse durch den Inhaber, in drei Wochen', 'Festpreis, vereinbart vor dem Start'],
+    promises: ['Persönliche Antwort innert eines Arbeitstags', 'Analyse durch den Inhaber persönlich'],
     intro: {
       title: 'Erzählen Sie uns kurz, wo Sie stehen.',
       text: 'So bereiten wir uns gezielt auf das erste Gespräch vor, und Sie müssen nicht alles zweimal erklären. Dauer: etwa zwei Minuten.',
@@ -231,8 +233,9 @@ export const LEAD_FLOWS: Record<string, LeadFlow> = {
         multi: true,
         options: [
           'Unsere Kunden kaufen einmal und dann kaum mehr.',
-          'Marketing und Vertrieb ziehen nicht am selben Strang.',
+          'Zwischen Marketing und Vertrieb gehen Anfragen verloren.',
           'Wir machen Werbung, wissen aber nicht, was wirklich wirkt.',
+          'Wir wissen nicht genau, was uns ein Neukunde kostet.',
           'Unser Wachstum ist schwer planbar.',
           'Ich bin nicht sicher. Genau das möchte ich herausfinden.',
         ],
@@ -241,7 +244,15 @@ export const LEAD_FLOWS: Record<string, LeadFlow> = {
       {
         id: 'situation',
         label: 'Wie würden Sie Ihre Situation beschreiben?',
-        options: ['Wir wachsen, aber nicht so planbar, wie wir möchten.', 'Unser Wachstum ist ins Stocken geraten.', 'Unser Umsatz ist rückläufig.'],
+        options: [
+          'Wir wachsen stark, aber Abläufe und Systeme kommen nicht mehr mit.',
+          'Wir wachsen, aber nicht so planbar, wie wir möchten.',
+          'Wir wachsen, aber langsamer als geplant.',
+          'Unser Umsatz stagniert seit einiger Zeit.',
+          'Unser Umsatz ist leicht rückläufig.',
+          'Unser Umsatz ist deutlich rückläufig.',
+          'Wir stehen vor einem Umbruch: neuer Markt, neues Angebot oder neue Führung.',
+        ],
         why: 'Wachstum sichern und Wachstum zurückgewinnen sind verschiedene Aufgaben.',
       },
       {
@@ -250,12 +261,31 @@ export const LEAD_FLOWS: Record<string, LeadFlow> = {
         hint: 'Freiwillig',
         options: [],
         freeText: { placeholder: 'z. B. neue Agentur, mehr Werbebudget, neues CRM, eigene Marketingstelle …' },
-        why: 'Wir wollen nichts vorschlagen, was Sie schon ausprobiert haben.',
       },
       {
         id: 'sector',
-        label: 'In welchem Bereich sind Sie tätig?',
-        options: ['Dienstleistungen für Unternehmen', 'Onlinehandel', 'Industrie und Produktion', 'Anderer Bereich'],
+        label: 'In welcher Branche sind Sie tätig?',
+        compact: true,
+        options: [
+          'Bau, Handwerk und Gebäudetechnik',
+          'Beratung und Treuhand',
+          'Bildung und Weiterbildung',
+          'Detailhandel',
+          'Energie und Umwelt',
+          'Finanzen und Versicherungen',
+          'Gesundheit, Medizin und Pharma',
+          'Grosshandel und B2B-Handel',
+          'Immobilien',
+          'Industrie und Maschinenbau',
+          'IT und Software',
+          'Konsumgüter und Lebensmittel',
+          'Logistik und Transport',
+          'Marketing, Medien und Kommunikation',
+          'Onlinehandel',
+          'Stiftung, Verband oder Non-Profit',
+          'Tourismus, Gastronomie und Freizeit',
+          'Andere Branche',
+        ],
         why: 'So bringen wir Beispiele mit, die zu Ihrer Branche passen.',
       },
       { ...SIZE, why: 'So schätzen wir ein, wie umfangreich die Analyse bei Ihnen wird.' },
