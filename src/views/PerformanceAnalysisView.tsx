@@ -236,6 +236,8 @@ export default function PerformanceAnalysisView() {
         points={ANALYSIS_CLOSING.points}
         visual="speedometer"
         ctaLabel={ANALYSIS_HERO.cta}
+        pointsTitle={ANALYSIS_CLOSING.pointsTitle}
+        stepsTitle={ANALYSIS_CLOSING.stepsTitle}
         questionsText="Zu Ihrer Ausgangslage und dem, was Sie beschäftigt. Dauert rund zwei Minuten."
       />
     </div>

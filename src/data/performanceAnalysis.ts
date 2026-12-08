@@ -10,8 +10,8 @@ export const ANALYSIS_PATH = '/performance-analyse';
 export const ANALYSIS_HERO = {
   title: 'Wachstum, das man planen kann.',
   intro: 'Die Performance-Analyse zeigt in drei Wochen, wo Ihr Wachstum hängen bleibt, was es Sie kostet und was zuerst zu tun ist.',
-  cta: 'Erstgespräch vereinbaren',
-  ctaNote: '30 Minuten, unverbindlich.',
+  cta: 'Performance-Analyse starten',
+  ctaNote: 'Festpreis · Ergebnis in drei Wochen',
 };
 
 export const ANALYSIS_PROBLEM = {
@@ -125,7 +125,7 @@ export const NEXT_OPTIONS = {
 export const ANALYSIS_FAQ = [
   {
     q: 'Was kostet die Performance-Analyse?',
-    a: 'Sie hat einen Festpreis. Wir offerieren ihn nach dem Erstgespräch, abhängig von Grösse und Ausgangslage Ihres Unternehmens. Es gibt keine Nachforderungen.',
+    a: 'Sie hat einen Festpreis. Wir offerieren ihn nach einem ersten Gespräch, abhängig von Grösse und Ausgangslage Ihres Unternehmens. Es gibt keine Nachforderungen.',
   },
   { q: 'Wie viel Zeit braucht es von unserer Seite?', a: 'Rund 4 bis 6 Stunden über drei Wochen: Gespräche, Zugänge und der Ergebnis-Workshop.' },
   {
@@ -145,10 +145,12 @@ export const ANALYSIS_FAQ = [
 
 export const ANALYSIS_CLOSING = {
   title: 'Machen Sie Ihr Wachstum planbar.',
-  intro: 'In einem kurzen Erstgespräch klären wir Ihre Ausgangslage und ob die Performance-Analyse für Sie passt.',
+  intro: 'In einem ersten Gespräch klären wir Ihre Ausgangslage und ob die Performance-Analyse für Sie passt.',
   points: [
     'Wir klären Ihre Ausgangslage und welche Blockade Sie vermuten.',
-    'Sie erfahren, wie die Analyse bei Ihnen ablaufen würde und was sie kostet.',
-    'Das Erstgespräch ist kostenlos und unverbindlich. Die Analyse selbst ist ein bezahlter Auftrag.',
+    'Sie erfahren, wie die Analyse bei Ihnen abläuft und was sie kostet.',
+    'Vor dem Start erhalten Sie eine Offerte mit Festpreis. Sie entscheiden danach.',
   ],
+  pointsTitle: 'So geht es weiter',
+  stepsTitle: 'In drei Schritten zum Start',
 };

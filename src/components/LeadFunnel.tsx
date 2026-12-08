@@ -199,8 +199,8 @@ export default function LeadFunnel({ flow: initialFlow, formLocation, onDone }: 
           </div>
         )}
         <p className="text-sm text-slate-600 leading-relaxed">
-          {flow.mirror.text} Yathur Nathan meldet sich innert eines Arbeitstags persönlich bei Ihnen, mit einem Terminvorschlag für das
-          kostenlose Erstgespräch.
+          {flow.mirror.text} Yathur Nathan meldet sich innert eines Arbeitstags persönlich bei Ihnen, mit einem Terminvorschlag für ein
+          erstes Gespräch.
         </p>
         {answers.timing?.[0] === 'Ich informiere mich erst einmal.' && (
           <p className="text-sm text-slate-600 leading-relaxed">Kein Druck. Gerne sprechen wir auch dann, wenn Sie erst eine Einschätzung möchten.</p>
