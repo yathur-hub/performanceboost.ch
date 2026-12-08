@@ -11,7 +11,7 @@ import { SOLUTIONS_SECTORS } from '../data/solutionsData';
 import { sectorDiagram } from '../data/diagrams';
 import { Diagram } from '../components/diagrams/Diagram';
 import { CtaButton } from '../components/bp/Blocks';
-import { HeroTrust, LeadCtaSection } from '../components/bp/Conversion';
+import { LeadCtaSection } from '../components/bp/Conversion';
 import Link from '../components/Link';
 import { 
   ArrowLeft, CheckCircle2, AlertOctagon, HelpCircle, ChevronDown, Check,
@@ -82,7 +82,6 @@ export default function SolutionDetailView({ slug, onNavigate }: SolutionDetailV
               
               <div className="pt-2 space-y-4">
                 <CtaButton label="Potenzial besprechen" location={`branche_${slug}_hero`} pageSlug={slug} />
-                <HeroTrust />
               </div>
             </div>
 

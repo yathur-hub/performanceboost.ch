@@ -5,7 +5,7 @@ import React from 'react';
 import { CHALLENGE_PAGES, type ChallengeSlug } from '../data/challenges';
 import { CHALLENGE_DIAGRAMS } from '../data/diagrams';
 import { Diagram } from '../components/diagrams/Diagram';
-import { HeroTrust, LeadCtaSection } from '../components/bp/Conversion';
+import { LeadCtaSection } from '../components/bp/Conversion';
 import { SERVICES } from '../data/services';
 import {
   Breadcrumb,
@@ -40,7 +40,6 @@ export default function ChallengeView({ slug }: { slug: ChallengeSlug }) {
             <h1 className="text-[2rem] sm:text-5xl font-display font-semibold tracking-tight text-slate-900 leading-[1.1] text-balance">{page.h1}</h1>
             <p className="text-base sm:text-lg text-slate-700 leading-relaxed max-w-3xl">{page.intro}</p>
             <CtaButton label={page.ctaLabel} location={`challenge_${slug}_hero`} pageSlug={slug} />
-            <HeroTrust />
           </div>
         </Container>
       </section>

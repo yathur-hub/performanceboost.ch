@@ -18,7 +18,7 @@ import { AREAS, OWN_PRACTICE, type ServiceArea } from '../data/serviceAreas';
 import { SOLUTIONS_SECTORS } from '../data/solutionsData';
 import { TESTIMONIALS_DATA } from '../components/home/ClientTestimonials';
 import { Breadcrumb, Container, CtaButton, FaqList, ResourceLinks, SectionHeading, ToolLinks } from '../components/bp/Blocks';
-import { HeroTrust, LeadCtaSection } from '../components/bp/Conversion';
+import { LeadCtaSection } from '../components/bp/Conversion';
 import { DivisionMark } from '../components/divisions/DivisionMark';
 import { DivisionTeaser } from '../components/divisions/DivisionTeaser';
 import { BrandVisual } from '../components/BrandVisual';
@@ -77,7 +77,6 @@ export default function DivisionView({ id }: { id: DivisionId }) {
                   {isMedia ? 'Leistungsbereiche ansehen' : 'Leistungen ansehen'} <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
-              {!isMedia && <HeroTrust />}
             </div>
             <div className="hidden lg:flex lg:col-span-4 justify-center">
               <DivisionMark id={id} className="w-64 h-64 division-emblem" framed={false} />

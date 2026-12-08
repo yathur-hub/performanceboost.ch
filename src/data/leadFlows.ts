@@ -44,6 +44,8 @@ export interface LeadFlow {
   contact?: { title: string; text: string; submitLabel: string; note: string };
   /** Bestätigung gibt die Antworten dieser Fragen wörtlich zurück (Spiegel statt Standardtext). */
   mirror?: { questionIds: string[]; text: string };
+  /** Drei Zusagen in der Seitenspalte des Overlays (Antwortzeit, Gespräch, Konditionen). */
+  promises?: [string, string, string];
 }
 
 const SIZE: FlowQuestion = {
@@ -214,11 +216,12 @@ export const LEAD_FLOWS: Record<string, LeadFlow> = {
   // keine Budgetfrage, Kontaktangaben zuletzt, Bestätigung spiegelt die Antworten.
   analyse: {
     id: 'analyse',
-    title: 'Performance-Analyse besprechen',
+    title: 'Performance-Analyse starten',
     duration: 'ca. 2 Minuten',
+    promises: ['Persönliche Antwort innert eines Arbeitstags', 'Analyse durch den Inhaber, in drei Wochen', 'Festpreis, vereinbart vor dem Start'],
     intro: {
       title: 'Erzählen Sie uns kurz, wo Sie stehen.',
-      text: 'So bereiten wir uns gezielt auf das Erstgespräch vor, und Sie müssen nicht alles zweimal erklären. Dauer: etwa zwei Minuten.',
+      text: 'So bereiten wir uns gezielt auf das erste Gespräch vor, und Sie müssen nicht alles zweimal erklären. Dauer: etwa zwei Minuten.',
     },
     questions: [
       {
@@ -266,8 +269,8 @@ export const LEAD_FLOWS: Record<string, LeadFlow> = {
     contact: {
       title: 'Wie erreichen wir Sie?',
       text: 'Yathur Nathan meldet sich innert eines Arbeitstags persönlich bei Ihnen.',
-      submitLabel: 'Erstgespräch anfragen',
-      note: 'Wir verwenden Ihre Angaben nur, um das Erstgespräch vorzubereiten. Keine Weitergabe an Dritte.',
+      submitLabel: 'Analyse starten',
+      note: 'Wir verwenden Ihre Angaben nur, um das erste Gespräch vorzubereiten. Keine Weitergabe an Dritte.',
     },
     mirror: { questionIds: ['blocker', 'situation'], text: 'Genau darauf bereiten wir uns vor.' },
   },

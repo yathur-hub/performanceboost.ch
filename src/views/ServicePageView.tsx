@@ -17,7 +17,7 @@ import { trackEvent } from '../lib/analytics';
 import { MediaFrame } from '../components/divisions/MediaFrame';
 import { TESTIMONIALS_DATA } from '../components/home/ClientTestimonials';
 import { Breadcrumb, Container, CtaButton, FaqList, SectionHeading } from '../components/bp/Blocks';
-import { HeroTrust, LeadCtaSection } from '../components/bp/Conversion';
+import { LeadCtaSection } from '../components/bp/Conversion';
 import { DivisionMark } from '../components/divisions/DivisionMark';
 import { StudioFrame } from '../components/divisions/StudioFrame';
 import Link from '../components/Link';
@@ -97,9 +97,7 @@ export default function ServicePageView({ division: divisionId, slug }: { divisi
                     Qualitätsstandards
                   </Link>
                 </p>
-              ) : (
-                <HeroTrust />
-              )}
+              ) : null}
             </div>
             <div className="lg:col-span-5">
               {isMedia ? (

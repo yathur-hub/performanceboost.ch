@@ -8,7 +8,7 @@ import { ArrowRight, ArrowDown, RotateCcw, Check } from 'lucide-react';
 import { PERSONAL_BRANDING as PB } from '../data/personalBranding';
 import { getDivision } from '../data/divisions';
 import { Breadcrumb, Container, CtaButton, FaqList, SectionHeading } from '../components/bp/Blocks';
-import { HeroTrust, LeadCtaSection } from '../components/bp/Conversion';
+import { LeadCtaSection } from '../components/bp/Conversion';
 import { DivisionMark } from '../components/divisions/DivisionMark';
 import Link from '../components/Link';
 
@@ -44,7 +44,6 @@ export default function PersonalBrandingView() {
                   {PB.hero.secondaryCta} <ArrowDown className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
-              <HeroTrust />
             </div>
             <div className="lg:col-span-5">
               <PositioningRings />

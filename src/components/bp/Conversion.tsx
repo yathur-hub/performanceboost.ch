@@ -1,34 +1,16 @@
 /**
  * Conversion-Bausteine für Unterseiten (CRO-Landingpage-Muster):
  * - LeadCtaSection: Abschluss-Block mit Erwartungen ans Erstgespräch, Ansprechperson und Button zum Overlay
- * - HeroTrust: Vertrauenszeile unter dem Hero-CTA
  * - OpenLeadButton: öffnet das Overlay mit der qualifizierenden Formularstrecke (src/components/LeadFunnel.tsx)
  * - StickyMobileCta: fixierter CTA-Balken auf Mobile, ausgeblendet im Hero und wenn das Formular sichtbar ist
  * Alle CTAs öffnen dasselbe Overlay; die Strecke richtet sich nach der aktuellen Seite.
  */
 import { Visual3D, type VisualId } from '../Visual3D';
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, Check, Clock, ListChecks, Send, ShieldCheck, UserCheck, Mail } from 'lucide-react';
+import { ArrowRight, Check, Clock, ListChecks, Send, Mail } from 'lucide-react';
 import { useContactModal } from '../../context/ContactModalContext';
 import { SITE } from '../../config/site';
 import { trackEvent } from '../../lib/analytics';
-
-export function HeroTrust({ className = '', align = 'left' }: { className?: string; align?: 'left' | 'center' }) {
-  const items = [
-    { icon: UserCheck, text: 'Persönlich vom Inhaber' },
-    { icon: Clock, text: 'Antwort innert eines Arbeitstags' },
-    { icon: ShieldCheck, text: 'Erstgespräch kostenlos' },
-  ];
-  return (
-    <ul className={`flex flex-wrap gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-600 ${align === 'center' ? 'justify-center' : ''} ${className}`}>
-      {items.map(({ icon: Icon, text }) => (
-        <li key={text} className="inline-flex items-center gap-1.5">
-          <Icon className="w-4 h-4 text-[#686CFA]" aria-hidden="true" /> {text}
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 export function LeadCtaSection({
   title = 'Sprechen wir über Ihre Ausgangslage.',
@@ -42,6 +24,8 @@ export function LeadCtaSection({
   visual,
   ctaLabel,
   questionsText = 'Zu Ihrer Situation und Ihren Zielen, mit Auswahlantworten. Dauert rund eine Minute.',
+  pointsTitle = 'So läuft das Erstgespräch ab',
+  stepsTitle = 'In drei Schritten zum Erstgespräch',
 }: {
   title?: string;
   intro?: string;
@@ -53,6 +37,10 @@ export function LeadCtaSection({
   ctaLabel?: string;
   /** Beschreibung des ersten Schritts (Fragen der Strecke). */
   questionsText?: string;
+  /** Überschrift über den Punkten links, Standard «So läuft das Erstgespräch ab». */
+  pointsTitle?: string;
+  /** Überschrift über den drei Schritten, Standard «In drei Schritten zum Erstgespräch». */
+  stepsTitle?: string;
 }) {
   return (
     <section id="lead-cta" className="scroll-mt-28">
@@ -66,7 +54,7 @@ export function LeadCtaSection({
             )}
             <h2 className="text-2xl sm:text-3xl font-display font-semibold leading-tight">{title}</h2>
             <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed">{intro}</p>
-            <p className="hidden sm:block mt-8 text-sm font-semibold text-white">So läuft das Erstgespräch ab</p>
+            <p className="hidden sm:block mt-8 text-sm font-semibold text-white">{pointsTitle}</p>
             <ul className="hidden sm:block mt-3 space-y-3">
               {points.map((p) => (
                 <li key={p} className="flex gap-3 text-sm text-slate-300 leading-relaxed">
@@ -98,7 +86,7 @@ export function LeadCtaSection({
             </div>
           </div>
           <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center">
-            <p className="text-lg font-display font-semibold text-slate-900">In drei Schritten zum Erstgespräch</p>
+            <p className="text-lg font-display font-semibold text-slate-900">{stepsTitle}</p>
             <ol className="mt-5 space-y-4">
               {[
                 { icon: ListChecks, title: 'Ein paar kurze Fragen', text: questionsText },
