@@ -97,8 +97,6 @@ const FAQ = [
 
 export default function HomeView({ onNavigate }: HomeViewProps) {
   const [showProblemFinder, setShowProblemFinder] = useState(false);
-  const scrollToDivisions = () =>
-    document.getElementById('geschaeftsbereiche')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 
   return (
     <div className="space-y-16 md:space-y-28 pb-24 text-slate-800" id="home-view">
@@ -127,9 +125,6 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
                   Performance-Analyse <ArrowRight className="w-5 h-5 max-sm:w-4 max-sm:h-4" aria-hidden="true" />
                 </Link>
                 <CtaButton label="Projekt besprechen" location="home_hero" pageSlug="home" variant="light" />
-                <button type="button" onClick={scrollToDivisions} data-cta="hero_secondary" className="pbx-link cursor-pointer whitespace-nowrap">
-                  Geschäftsbereiche entdecken <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                </button>
               </div>
             </div>
             </div>
