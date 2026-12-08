@@ -79,9 +79,9 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
               <p className="mt-4 font-display font-semibold">Yathur Nathan</p>
               <p className="text-xs text-slate-400">Inhaber, Ihr direkter Ansprechpartner</p>
               <ul className="mt-8 space-y-4 text-sm text-slate-300">
-                <li className="flex gap-2.5"><Clock className="w-4.5 h-4.5 text-[#9fa2f7] shrink-0" aria-hidden="true" /> Persönliche Antwort innert eines Arbeitstags</li>
-                <li className="flex gap-2.5"><UserCheck className="w-4.5 h-4.5 text-[#9fa2f7] shrink-0" aria-hidden="true" /> Erstgespräch mit dem Inhaber, 30 Minuten</li>
-                <li className="flex gap-2.5"><ShieldCheck className="w-4.5 h-4.5 text-[#9fa2f7] shrink-0" aria-hidden="true" /> Kostenlos und unverbindlich</li>
+                <li className="flex gap-2.5"><Clock className="w-4.5 h-4.5 text-[#9fa2f7] shrink-0" aria-hidden="true" /> {flow.promises?.[0] ?? 'Persönliche Antwort innert eines Arbeitstags'}</li>
+                <li className="flex gap-2.5"><UserCheck className="w-4.5 h-4.5 text-[#9fa2f7] shrink-0" aria-hidden="true" /> {flow.promises?.[1] ?? 'Erstgespräch mit dem Inhaber, 30 Minuten'}</li>
+                <li className="flex gap-2.5"><ShieldCheck className="w-4.5 h-4.5 text-[#9fa2f7] shrink-0" aria-hidden="true" /> {flow.promises?.[2] ?? 'Kostenlos und unverbindlich'}</li>
               </ul>
               <a
                 href={`mailto:${SITE.email}`}
