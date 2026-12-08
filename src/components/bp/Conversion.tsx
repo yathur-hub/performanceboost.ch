@@ -1,34 +1,16 @@
 /**
  * Conversion-Bausteine für Unterseiten (CRO-Landingpage-Muster):
  * - LeadCtaSection: Abschluss-Block mit Erwartungen ans Erstgespräch, Ansprechperson und Button zum Overlay
- * - HeroTrust: Vertrauenszeile unter dem Hero-CTA
  * - OpenLeadButton: öffnet das Overlay mit der qualifizierenden Formularstrecke (src/components/LeadFunnel.tsx)
  * - StickyMobileCta: fixierter CTA-Balken auf Mobile, ausgeblendet im Hero und wenn das Formular sichtbar ist
  * Alle CTAs öffnen dasselbe Overlay; die Strecke richtet sich nach der aktuellen Seite.
  */
 import { Visual3D, type VisualId } from '../Visual3D';
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, Check, Clock, ListChecks, Send, ShieldCheck, UserCheck, Mail } from 'lucide-react';
+import { ArrowRight, Check, Clock, ListChecks, Send, Mail } from 'lucide-react';
 import { useContactModal } from '../../context/ContactModalContext';
 import { SITE } from '../../config/site';
 import { trackEvent } from '../../lib/analytics';
-
-export function HeroTrust({ className = '', align = 'left' }: { className?: string; align?: 'left' | 'center' }) {
-  const items = [
-    { icon: UserCheck, text: 'Persönlich vom Inhaber' },
-    { icon: Clock, text: 'Antwort innert eines Arbeitstags' },
-    { icon: ShieldCheck, text: 'Erstgespräch kostenlos' },
-  ];
-  return (
-    <ul className={`flex flex-wrap gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-600 ${align === 'center' ? 'justify-center' : ''} ${className}`}>
-      {items.map(({ icon: Icon, text }) => (
-        <li key={text} className="inline-flex items-center gap-1.5">
-          <Icon className="w-4 h-4 text-[#686CFA]" aria-hidden="true" /> {text}
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 export function LeadCtaSection({
   title = 'Sprechen wir über Ihre Ausgangslage.',

@@ -6,7 +6,7 @@
 import React from 'react';
 import { Check, X } from 'lucide-react';
 import { Breadcrumb, Container, CtaButton, FaqList, SectionHeading } from '../components/bp/Blocks';
-import { HeroTrust, LeadCtaSection } from '../components/bp/Conversion';
+import { LeadCtaSection } from '../components/bp/Conversion';
 import { Visual3D } from '../components/Visual3D';
 import {
   ANALYSIS_CLOSING,
@@ -45,7 +45,6 @@ export default function PerformanceAnalysisView() {
                 <CtaButton label={ANALYSIS_HERO.cta} location={`${PAGE}_hero`} pageSlug="performance-analyse" />
                 <span className="text-sm text-slate-500 text-center sm:text-left">{ANALYSIS_HERO.ctaNote}</span>
               </div>
-              <HeroTrust />
             </div>
             <div className="hidden lg:flex lg:col-span-4 justify-end rocket-in">
               <Visual3D id="speedometer" sizes="(min-width: 1280px) 340px, 28vw" className="w-full max-w-[320px] h-auto" priority />

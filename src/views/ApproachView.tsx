@@ -7,7 +7,7 @@
 import React from 'react';
 import { ArrowRight, RotateCcw } from 'lucide-react';
 import { Breadcrumb, Container, CtaButton, FaqList, SectionHeading } from '../components/bp/Blocks';
-import { HeroTrust, LeadCtaSection } from '../components/bp/Conversion';
+import { LeadCtaSection } from '../components/bp/Conversion';
 import { PHASES, PRINCIPLES, WORK_MODES } from '../data/approach';
 import { getDivision, type DivisionId } from '../data/divisions';
 import { DivisionMark } from '../components/divisions/DivisionMark';
@@ -58,7 +58,6 @@ export default function ApproachView() {
               <div className="flex flex-col sm:flex-row gap-3 pt-2">
                 <CtaButton label="Projekt besprechen" location="ansatz_hero" pageSlug="ansatz" />
               </div>
-              <HeroTrust />
             </div>
             <div className="hidden lg:block lg:col-span-4 rocket-in">
               <BrandVisual id="route-zum-ziel" sizes="(min-width: 1280px) 380px, 30vw" className="max-w-[360px] ml-auto" />

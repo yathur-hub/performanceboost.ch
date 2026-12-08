@@ -16,7 +16,7 @@ import { DivisionMark } from '../components/divisions/DivisionMark';
 import { PHASES } from '../data/approach';
 import Link from '../components/Link';
 import { Breadcrumb, TeaserCard } from '../components/bp/Blocks';
-import { HeroTrust, LeadCtaSection, OpenLeadButton } from '../components/bp/Conversion';
+import { LeadCtaSection, OpenLeadButton } from '../components/bp/Conversion';
 import { Diagram } from '../components/diagrams/Diagram';
 import { SERVICE_DIAGRAMS } from '../data/diagrams';
 import { trackEvent } from '../lib/analytics';
@@ -222,7 +222,6 @@ export default function ServicesView({ currentSlug, onNavigate }: ServicesViewPr
                   {divisionOfService(service.slug)?.cta.label ?? 'Erstgespräch vereinbaren'} <ArrowRight className="w-4 h-4 text-white" />
                 </button>
               </div>
-              <HeroTrust className="pt-1" />
             </div>
 
             {/* Themengrafik (ersetzt den früheren interaktiven Rechner) */}

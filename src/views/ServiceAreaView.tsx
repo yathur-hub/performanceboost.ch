@@ -31,7 +31,7 @@ import {
 import { CHALLENGE_PAGES, isChallengeSlug } from '../data/challenges';
 import { AREA_DIAGRAMS } from '../data/diagrams';
 import { Diagram } from '../components/diagrams/Diagram';
-import { HeroTrust, LeadCtaSection } from '../components/bp/Conversion';
+import { LeadCtaSection } from '../components/bp/Conversion';
 import { SOLUTIONS_SECTORS } from '../data/solutionsData';
 import Link from '../components/Link';
 
@@ -66,7 +66,6 @@ export default function ServiceAreaView({ id }: { id: AreaId }) {
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
               <CtaButton label={area.ctaLabel} location={`hub_${id}_hero`} pageSlug={id} />
             </div>
-            <HeroTrust />
           </div>
           <div className="hidden lg:flex lg:col-span-4 justify-center rocket-in">
             <Visual3D id={VISUAL_BY_AREA[id]} priority sizes="340px" className="max-h-80 w-auto max-w-full animate-float" />
