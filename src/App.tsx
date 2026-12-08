@@ -22,6 +22,7 @@ const MartechView = lazyView(() => import('./views/MartechView'));
 const ToolsView = lazyView(() => import('./views/ToolsView'));
 const LabView = lazyView(() => import('./views/LabView'));
 const ApproachView = lazyView(() => import('./views/ApproachView'));
+const PerformanceAnalysisView = lazyView(() => import('./views/PerformanceAnalysisView'));
 const DivisionView = lazyView(() => import('./views/DivisionView'));
 const ServicePageView = lazyView(() => import('./views/ServicePageView'));
 const QualityStandardsView = lazyView(() => import('./views/QualityStandardsView'));
@@ -61,6 +62,7 @@ const VIEW_PRELOAD: Partial<Record<string, () => Promise<void>>> = {
   werkzeuge: ToolsView.preload,
   labor: LabView.preload,
   ansatz: ApproachView.preload,
+  performance_analyse: PerformanceAnalysisView.preload,
   leistungen: ServicesView.preload,
   ressourcen: ResourcesView.preload,
   about: AboutView.preload,
@@ -282,6 +284,7 @@ function AppContent() {
             {parsed.view === 'werkzeuge' && <ToolsView />}
             {parsed.view === 'labor' && <LabView />}
             {parsed.view === 'ansatz' && <ApproachView />}
+            {parsed.view === 'performance_analyse' && <PerformanceAnalysisView />}
             {parsed.view === 'leistungen' && (
               <ServicesView currentSlug={parsed.slug} onNavigate={handleNavigate} />
             )}

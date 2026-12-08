@@ -21,11 +21,13 @@ describe('Formularstrecken', () => {
     expect(resolveFlow('/loesungen/vertrieb-optimieren').id).toBe('sales');
     expect(resolveFlow('/loesungen/handwerk').id).toBe('branch');
     expect(resolveFlow('/referenzen/').id).toBe('general');
+    expect(resolveFlow('/performance-analyse').id).toBe('analyse');
+    expect(resolveFlow('/performance-analyse/').id).toBe('analyse');
   });
 
   it('jede Strecke ohne Weiche endet mit Grösse und Zeitpunkt, alle Fragen haben Optionen', () => {
     for (const f of Object.values(LEAD_FLOWS)) {
-      for (const q of f.questions) expect(q.options.length, `${f.id}/${q.id}`).toBeGreaterThanOrEqual(3);
+      for (const q of f.questions.filter((x) => !x.freeText)) expect(q.options.length, `${f.id}/${q.id}`).toBeGreaterThanOrEqual(3);
       if (f.questions.some((q) => q.routes)) continue;
       expect(f.questions.slice(-2).map((q) => q.id), f.id).toEqual(['size', 'timing']);
     }
@@ -75,5 +77,32 @@ describe('Kontaktangaben', () => {
     expect(p.message).toContain('Einwilligung Marketing (E-Mail): nein');
     expect(p.qualification.answers).toHaveLength(2);
     expect(p.consent.privacy).toBe(true);
+  });
+});
+
+describe('Strecke Performance-Analyse', () => {
+  const flow = LEAD_FLOWS.analyse;
+
+  it('fragt nicht nach Budget, begründet jede Frage und hat höchstens sechs Fragen', () => {
+    expect(flow.questions.length).toBeLessThanOrEqual(6);
+    for (const q of flow.questions) {
+      expect(q.why, q.id).toBeTruthy();
+      expect(q.id).not.toBe('budget');
+    }
+  });
+
+  it('Freitext ist freiwillig: ohne Antwort fehlt die Frage im Payload, mit Antwort steht sie in message und qualification', () => {
+    const values = { ...EMPTY_CONTACT, salutation: 'Frau' as const, company: 'Muster AG', firstName: 'Anna', lastName: 'Muster', email: 'anna@muster.ch', privacyConsent: true };
+    const base = { blocker: ['Unser Wachstum ist schwer planbar.'], situation: ['Unser Umsatz ist rückläufig.'] };
+    const without = buildQualifierPayload(flow, base, values, ctx);
+    expect(without.qualification.answers.map((a) => a.id)).toEqual(['blocker', 'situation']);
+    const withText = buildQualifierPayload(flow, { ...base, tried: ['Neue Agentur'] }, values, ctx);
+    expect(withText.message).toContain('Was haben Sie bereits unternommen? Neue Agentur');
+    expect(withText.qualification.flow).toBe('analyse');
+  });
+
+  it('spiegelt nur bestehende Fragen', () => {
+    const ids = flow.questions.map((q) => q.id);
+    for (const id of flow.mirror!.questionIds) expect(ids).toContain(id);
   });
 });

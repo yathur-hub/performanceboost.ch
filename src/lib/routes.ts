@@ -31,6 +31,7 @@ export type RouteView =
   | 'datenschutz'
   | 'leistungen'
   | 'ansatz'
+  | 'performance_analyse'
   | 'ressourcen'
   | 'martech'
   | 'werkzeuge'
@@ -77,6 +78,7 @@ export function parseRoute(pathname: string): ParsedRoute {
   if (path === '/ueber-uns') return { view: 'about', path, pageType: 'ueber_uns' };
   if (path === '/referenzen') return { view: 'referenzen', path, pageType: 'referenzen' };
   if (path === '/ansatz') return { view: 'ansatz', path, pageType: 'ansatz' };
+  if (path === '/performance-analyse') return { view: 'performance_analyse', path, pageType: 'performance_analyse' };
   if (path === '/kontakt') return { view: 'kontakt', path, pageType: 'kontakt' };
   if (path === '/impressum') return { view: 'impressum', path, pageType: 'rechtliches' };
   if (path === '/datenschutz') return { view: 'datenschutz', path, pageType: 'rechtliches' };
@@ -138,6 +140,7 @@ export function indexablePaths(): string[] {
     '/media/qualitaetsstandards',
     '/leistungen',
     '/ansatz',
+    '/performance-analyse',
     ...AREA_IDS.map((id) => `/leistungen/${id}`),
     ...SERVICES.map((s) => `/leistungen/${s.slug}`),
     '/loesungen',

@@ -94,7 +94,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
             <div className="flex-1 flex flex-col min-h-0">
               <div className="flex items-center justify-between gap-4 px-5 sm:px-8 pt-[max(1rem,env(safe-area-inset-top))] sm:pt-7">
                 <h2 id="lead-modal-title" className="text-sm font-semibold text-slate-500">
-                  {flow.title} <span className="text-slate-300">·</span> ca. 1 Minute
+                  {flow.title} <span className="text-slate-300">·</span> {flow.duration ?? 'ca. 1 Minute'}
                 </h2>
                 <button
                   type="button"

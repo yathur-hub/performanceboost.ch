@@ -52,7 +52,7 @@ export const WORK_MODES = [
   {
     title: 'Performance-Analyse',
     forWhom: 'Wenn Sie wissen möchten, wo es sich am meisten lohnt',
-    desc: 'Wir prüfen Marketing, Vertrieb, Daten und Abläufe und zeigen, wo Wachstum heute an Handarbeit hängt und welche Teile sich als System auf KI-Basis bauen lassen. Sie erhalten eine schriftliche Auswertung mit Prioritäten und einem Plan für die nächsten 90 Tage. In der Regel dauert die Analyse zwei bis drei Wochen.',
+    desc: 'Wir prüfen Marketing, Vertrieb, Daten und Abläufe und zeigen, wo Wachstum heute an Handarbeit hängt und welche Teile sich als System auf KI-Basis bauen lassen. Sie erhalten eine schriftliche Auswertung mit Prioritäten und einem Plan für die nächsten 90 Tage. Die Analyse dauert drei Wochen und ist ein eigener Auftrag mit Festpreis.',
   },
   {
     title: 'Umsetzungsprojekt',

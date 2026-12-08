@@ -9,7 +9,7 @@
  * · Arbeitsweise · Referenzen · Wissen · Unternehmen · Kontakt. AI Governance liegt unter Technology.
  */
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { ArrowRight, Mail, Plus, Layers, Quote } from 'lucide-react';
+import { ArrowRight, Mail, Plus, Layers, Quote, Gauge } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion, type Variants } from 'motion/react';
 import { EASE_OUT, EASE_EXIT, DURATIONS } from '../lib/motion';
 import { SITE } from '../config/site';
@@ -18,6 +18,7 @@ import { useContactModal } from '../context/ContactModalContext';
 import { trackEvent } from '../lib/analytics';
 
 const APPROACH_LINKS = [
+  { href: '/performance-analyse', label: 'Performance-Analyse', desc: 'Wo Ihr Wachstum hängen bleibt, in drei Wochen', icon: Gauge },
   { href: '/ansatz', label: 'Arbeitsweise', desc: 'Wie Projekte in den vier Bereichen ablaufen', icon: Layers },
   { href: '/referenzen', label: 'Referenzen', desc: 'Was Kundinnen und Kunden über die Zusammenarbeit sagen', icon: Quote },
 ];

@@ -30,7 +30,7 @@ const FAQ = [
   },
   {
     q: 'Wie lange dauert ein Vorhaben?',
-    a: 'Eine Performance-Analyse dauert meist zwei bis drei Wochen, ein Umsetzungsprojekt je nach Umfang einige Wochen bis wenige Monate. Betrieb und Weiterentwicklung laufen ohne festes Ende, mit einer monatlichen Auswertung.',
+    a: 'Eine Performance-Analyse dauert drei Wochen, ein Umsetzungsprojekt je nach Umfang einige Wochen bis wenige Monate. Betrieb und Weiterentwicklung laufen ohne festes Ende, mit einer monatlichen Auswertung.',
   },
   {
     q: 'Was passiert, wenn wir nach einem Projekt selbst weitermachen?',
@@ -168,6 +168,9 @@ export default function ApproachView() {
             Die Performance-Analyse ist ein eigener, abgeschlossener Auftrag. Ob Sie danach mit uns weiterarbeiten, entscheiden Sie auf Basis
             der Ergebnisse.
           </p>
+          <Link href="/performance-analyse" className="inline-flex items-center gap-1.5 text-xs font-bold text-[#686CFA] hover:text-accent-strong">
+            Mehr zur Performance-Analyse <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </Link>
         </Container>
       </section>
 

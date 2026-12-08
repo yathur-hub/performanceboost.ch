@@ -14,9 +14,11 @@ const ProblemFinder = lazy(() => import('../components/home/ProblemFinder'));
 import { ClientTestimonials } from '../components/home/ClientTestimonials';
 import { SITE } from '../config/site';
 import Link from '../components/Link';
+import { trackEvent } from '../lib/analytics';
 import { Container, CtaButton, FaqList, SectionHeading } from '../components/bp/Blocks';
 import { BRAND, COLLABORATION_EXAMPLES, DIVISIONS, getDivision, type DivisionId } from '../data/divisions';
 import { PHASES } from '../data/approach';
+import { BLOCKERS } from '../data/performanceAnalysis';
 import { ScrollStatement } from '../components/system/SystemBlocks';
 import { DivisionMap } from '../components/divisions/DivisionMap';
 import { DivisionMark } from '../components/divisions/DivisionMark';
@@ -95,8 +97,6 @@ const FAQ = [
 
 export default function HomeView({ onNavigate }: HomeViewProps) {
   const [showProblemFinder, setShowProblemFinder] = useState(false);
-  const scrollToDivisions = () =>
-    document.getElementById('geschaeftsbereiche')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 
   return (
     <div className="space-y-16 md:space-y-28 pb-24 text-slate-800" id="home-view">
@@ -110,15 +110,21 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
             <span className="pbx-line"><span style={{ ['--d' as string]: '80ms' }}>{BRAND.claimLines[0]}</span></span>
             <span className="pbx-line"><span className="pbx-accent" style={{ ['--d' as string]: '200ms' }}>{BRAND.claimLines[1]}</span></span>
           </h1>
-            <div className="mt-10 sm:mt-14 lg:max-w-[34rem]">
-              <p className="pbx-lead pbx-seq" style={{ ['--d' as string]: '520ms' }}>
+            <div className="mt-10 sm:mt-14">
+              <p className="pbx-lead pbx-seq lg:max-w-[34rem]" style={{ ['--d' as string]: '520ms' }}>
                 {BRAND.heroSubheadline}
               </p>
               <div className="pbx-seq mt-9 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-x-6 sm:gap-y-2" style={{ ['--d' as string]: '640ms' }}>
-                <CtaButton label="Projekt besprechen" location="home_hero" pageSlug="home" />
-                <button type="button" onClick={scrollToDivisions} data-cta="hero_secondary" className="pbx-link cursor-pointer whitespace-nowrap">
-                  Geschäftsbereiche entdecken <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                </button>
+                {/* Haupteinstieg: Performance-Analyse (eigene Seite, nicht direkt das Formular). Studios/Media fragen über «Projekt besprechen» an. */}
+                <Link
+                  href="/performance-analyse"
+                  data-cta="home_hero_analyse"
+                  onClick={() => trackEvent('cta_click', { cta_location: 'home_hero', cta_target: '/performance-analyse', page_slug: 'home' })}
+                  className="btn-press w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-12 max-sm:min-h-[50px] font-display font-semibold max-sm:text-[15px] whitespace-nowrap px-7 py-3.5 max-sm:py-3 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#686CFA]/40 bg-[#686CFA] hover:bg-[#5a5fe0] text-white"
+                >
+                  Performance-Analyse <ArrowRight className="w-5 h-5 max-sm:w-4 max-sm:h-4" aria-hidden="true" />
+                </Link>
+                <CtaButton label="Projekt besprechen" location="home_hero" pageSlug="home" variant="light" />
               </div>
             </div>
             </div>
@@ -248,6 +254,32 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
 
       {/* 5 KUNDENSTIMMEN (unverändert) */}
       <ClientTestimonials />
+
+      {/* 5b EINSTIEG: PERFORMANCE-ANALYSE */}
+      <section>
+        <Container>
+          <div className="rounded-[2rem] border border-[#CBCBFC] bg-[#686CFA]/[0.04] p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <p className="text-[11px] font-mono font-bold uppercase tracking-widest text-accent-strong">Performance-Analyse</p>
+              <h2 className="text-2xl sm:text-3xl font-display font-semibold text-slate-900 tracking-tight text-balance">Wachstum, das man planen kann.</h2>
+              <p className="text-body text-slate-700 leading-relaxed">
+                In drei Wochen zeigen wir, wo Ihr Wachstum hängen bleibt, was es Sie kostet und was zuerst zu tun ist.
+              </p>
+              <Link href="/performance-analyse" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#686CFA] hover:text-accent-strong">
+                Zur Performance-Analyse <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            </div>
+            <ul className="lg:col-span-5 space-y-3">
+              {BLOCKERS.map(({ title: t }, i) => (
+                <li key={t} className="flex gap-3 bg-surface border border-line/80 rounded-2xl px-4 py-3">
+                  <span className="text-[11px] font-mono font-bold text-[#686CFA] pt-0.5">0{i + 1}</span>
+                  <span className="text-sm font-semibold text-slate-800">{t}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Container>
+      </section>
 
       {/* 6 ARBEITSWEISE */}
       <section>
