@@ -27,6 +27,7 @@ const KNOWLEDGE_LINKS = [
 
 const COMPANY_LINKS = [
   { href: '/ueber-uns', label: 'Über uns' },
+  { href: '/performance-analyse', label: 'Performance-Analyse' },
   { href: '/ansatz', label: 'Arbeitsweise' },
   { href: '/referenzen', label: 'Referenzen' },
   { href: '/kontakt', label: 'Kontakt' },

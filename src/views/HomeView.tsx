@@ -17,6 +17,7 @@ import Link from '../components/Link';
 import { Container, CtaButton, FaqList, SectionHeading } from '../components/bp/Blocks';
 import { BRAND, COLLABORATION_EXAMPLES, DIVISIONS, getDivision, type DivisionId } from '../data/divisions';
 import { PHASES } from '../data/approach';
+import { BLOCKERS } from '../data/performanceAnalysis';
 import { ScrollStatement } from '../components/system/SystemBlocks';
 import { DivisionMap } from '../components/divisions/DivisionMap';
 import { DivisionMark } from '../components/divisions/DivisionMark';
@@ -248,6 +249,32 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
 
       {/* 5 KUNDENSTIMMEN (unverändert) */}
       <ClientTestimonials />
+
+      {/* 5b EINSTIEG: PERFORMANCE-ANALYSE */}
+      <section>
+        <Container>
+          <div className="rounded-[2rem] border border-[#CBCBFC] bg-[#686CFA]/[0.04] p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <p className="text-[11px] font-mono font-bold uppercase tracking-widest text-accent-strong">Performance-Analyse</p>
+              <h2 className="text-2xl sm:text-3xl font-display font-semibold text-slate-900 tracking-tight text-balance">Wachstum, das man planen kann.</h2>
+              <p className="text-body text-slate-700 leading-relaxed">
+                In drei Wochen zeigen wir, wo Ihr Wachstum hängen bleibt, was es Sie kostet und was zuerst zu tun ist.
+              </p>
+              <Link href="/performance-analyse" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#686CFA] hover:text-accent-strong">
+                Zur Performance-Analyse <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            </div>
+            <ul className="lg:col-span-5 space-y-3">
+              {BLOCKERS.map(({ title: t }, i) => (
+                <li key={t} className="flex gap-3 bg-surface border border-line/80 rounded-2xl px-4 py-3">
+                  <span className="text-[11px] font-mono font-bold text-[#686CFA] pt-0.5">0{i + 1}</span>
+                  <span className="text-sm font-semibold text-slate-800">{t}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Container>
+      </section>
 
       {/* 6 ARBEITSWEISE */}
       <section>

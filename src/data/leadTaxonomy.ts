@@ -110,6 +110,8 @@ const FLOW_CLASSIFICATION: Record<string, { division_id: LeadDivisionId; service
   personalbranding: { division_id: 'media', service_id: 'personal-branding' },
   publishing: { division_id: 'media', service_id: 'publishing' },
   documentary: { division_id: 'media', service_id: 'reportagen-dokumentationen' },
+  // Performance-Analyse: bereichsübergreifend (Marketing, Vertrieb, Daten), Beratungsanfrage ohne eigene Leistungsseite.
+  analyse: { division_id: 'general', inquiry_type: 'consultation' },
   combined: { division_id: 'general' },
   other: { division_id: 'general', inquiry_type: 'general_inquiry' },
   general: { division_id: 'general', inquiry_type: 'general_inquiry' },

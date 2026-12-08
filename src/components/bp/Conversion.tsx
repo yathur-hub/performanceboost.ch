@@ -41,6 +41,7 @@ export function LeadCtaSection({
   ],
   visual,
   ctaLabel,
+  questionsText = 'Zu Ihrer Situation und Ihren Zielen, mit Auswahlantworten. Dauert rund eine Minute.',
 }: {
   title?: string;
   intro?: string;
@@ -50,6 +51,8 @@ export function LeadCtaSection({
   visual?: VisualId;
   /** Beschriftung des Buttons, Standard «Erstgespräch vereinbaren». */
   ctaLabel?: string;
+  /** Beschreibung des ersten Schritts (Fragen der Strecke). */
+  questionsText?: string;
 }) {
   return (
     <section id="lead-cta" className="scroll-mt-28">
@@ -98,7 +101,7 @@ export function LeadCtaSection({
             <p className="text-lg font-display font-semibold text-slate-900">In drei Schritten zum Erstgespräch</p>
             <ol className="mt-5 space-y-4">
               {[
-                { icon: ListChecks, title: 'Ein paar kurze Fragen', text: 'Zu Ihrer Situation und Ihren Zielen, mit Auswahlantworten. Dauert rund eine Minute.' },
+                { icon: ListChecks, title: 'Ein paar kurze Fragen', text: questionsText },
                 { icon: Send, title: 'Kontaktangaben', text: 'Damit wir Ihnen persönlich antworten können.' },
                 { icon: Clock, title: 'Antwort innert eines Arbeitstags', text: 'Mit einer ersten Einschätzung und einem Terminvorschlag.' },
               ].map((s, i) => (

@@ -22,6 +22,10 @@ export interface FlowQuestion {
    * oder EDITORIAL_ROUTE für redaktionelle Anliegen ohne CRM-Lead.
    */
   routes?: Record<string, string>;
+  /** Kurze Begründung unter der Frage («Wozu wir fragen»), damit die Frage nicht wie Datensammeln wirkt. */
+  why?: string;
+  /** Freitextfrage statt Auswahl (freiwillig, mit «Überspringen»). `options` bleibt leer. */
+  freeText?: { placeholder: string };
 }
 
 /** Ziel der Weiche für redaktionelle Anliegen (Media): kein Formularversand, Hinweis auf die E-Mail-Adresse. */
@@ -32,6 +36,14 @@ export interface LeadFlow {
   /** Kurztitel im Overlay. */
   title: string;
   questions: FlowQuestion[];
+  /** Angabe zur Dauer im Overlay-Titel, Standard «ca. 1 Minute». */
+  duration?: string;
+  /** Einleitung über der ersten Frage. */
+  intro?: { title: string; text: string };
+  /** Abweichende Texte im Kontaktschritt. */
+  contact?: { title: string; text: string; submitLabel: string; note: string };
+  /** Bestätigung gibt die Antworten dieser Fragen wörtlich zurück (Spiegel statt Standardtext). */
+  mirror?: { questionIds: string[]; text: string };
 }
 
 const SIZE: FlowQuestion = {
@@ -198,6 +210,67 @@ export const LEAD_FLOWS: Record<string, LeadFlow> = {
       options: ['Auf eigenen Kanälen des Auftraggebers', 'In einem Medium', 'Bei einem Anlass', 'Noch offen'],
     },
   ]),
+  // Performance-Analyse (/performance-analyse): Fragen eines Beraters, nicht eines Datensammlers. Jede Frage begründet,
+  // keine Budgetfrage, Kontaktangaben zuletzt, Bestätigung spiegelt die Antworten.
+  analyse: {
+    id: 'analyse',
+    title: 'Performance-Analyse besprechen',
+    duration: 'ca. 2 Minuten',
+    intro: {
+      title: 'Erzählen Sie uns kurz, wo Sie stehen.',
+      text: 'So bereiten wir uns gezielt auf das Erstgespräch vor, und Sie müssen nicht alles zweimal erklären. Dauer: etwa zwei Minuten.',
+    },
+    questions: [
+      {
+        id: 'blocker',
+        label: 'Was beschäftigt Sie gerade am meisten?',
+        hint: 'Mehrfachauswahl möglich',
+        multi: true,
+        options: [
+          'Unsere Kunden kaufen einmal und dann kaum mehr.',
+          'Marketing und Vertrieb ziehen nicht am selben Strang.',
+          'Wir machen Werbung, wissen aber nicht, was wirklich wirkt.',
+          'Unser Wachstum ist schwer planbar.',
+          'Ich bin nicht sicher. Genau das möchte ich herausfinden.',
+        ],
+        why: 'So wissen wir, wo wir im Gespräch ansetzen.',
+      },
+      {
+        id: 'situation',
+        label: 'Wie würden Sie Ihre Situation beschreiben?',
+        options: ['Wir wachsen, aber nicht so planbar, wie wir möchten.', 'Unser Wachstum ist ins Stocken geraten.', 'Unser Umsatz ist rückläufig.'],
+        why: 'Wachstum sichern und Wachstum zurückgewinnen sind verschiedene Aufgaben.',
+      },
+      {
+        id: 'tried',
+        label: 'Was haben Sie bereits unternommen?',
+        hint: 'Freiwillig',
+        options: [],
+        freeText: { placeholder: 'z. B. neue Agentur, mehr Werbebudget, neues CRM, eigene Marketingstelle …' },
+        why: 'Wir wollen nichts vorschlagen, was Sie schon ausprobiert haben.',
+      },
+      {
+        id: 'sector',
+        label: 'In welchem Bereich sind Sie tätig?',
+        options: ['Dienstleistungen für Unternehmen', 'Onlinehandel', 'Industrie und Produktion', 'Anderer Bereich'],
+        why: 'So bringen wir Beispiele mit, die zu Ihrer Branche passen.',
+      },
+      { ...SIZE, why: 'So schätzen wir ein, wie umfangreich die Analyse bei Ihnen wird.' },
+      {
+        id: 'timing',
+        label: 'Bis wann möchten Sie Klarheit haben?',
+        options: ['In den nächsten vier Wochen', 'In den nächsten drei Monaten', 'Ich informiere mich erst einmal.'],
+        why: 'So können wir Ihnen ehrlich sagen, ob und wann wir Zeit dafür haben.',
+      },
+    ],
+    contact: {
+      title: 'Wie erreichen wir Sie?',
+      text: 'Yathur Nathan meldet sich innert eines Arbeitstags persönlich bei Ihnen.',
+      submitLabel: 'Erstgespräch anfragen',
+      note: 'Wir verwenden Ihre Angaben nur, um das Erstgespräch vorzubereiten. Keine Weitergabe an Dritte.',
+    },
+    mirror: { questionIds: ['blocker', 'situation'], text: 'Genau darauf bereiten wir uns vor.' },
+  },
   // Frühere allgemeine Strecke, weiterhin für Lösungs- und Branchenseiten ohne eigene Strecke verfügbar.
   potential: flow('potential', 'Potenzial besprechen', [
     {
@@ -435,7 +508,8 @@ export function resolveFlow(pathname: string): LeadFlow {
   const path = pathname.replace(/\/+$/, '') || '/';
   const [, section, slug] = path.split('/');
   let id = 'general';
-  if (!slug && DIVISION_FLOW[section]) id = DIVISION_FLOW[section];
+  if (section === 'performance-analyse' && !slug) id = 'analyse';
+  else if (!slug && DIVISION_FLOW[section]) id = DIVISION_FLOW[section];
   else if (section === 'studios' && slug) id = 'studios';
   else if (section === 'media' && slug === 'personal-branding') id = 'personalbranding';
   else if (section === 'media') id = 'media';

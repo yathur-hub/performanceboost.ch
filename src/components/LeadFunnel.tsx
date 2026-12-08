@@ -1,6 +1,9 @@
 /**
  * Qualifizierende Formularstrecke («Potenzial besprechen»), im Overlay und auf /kontakt.
  * Schritte: Auswahlfragen der Strecke (src/data/leadFlows.ts) → Kontaktangaben mit Einwilligungen.
+ * Optionale Erweiterungen pro Strecke (z. B. Performance-Analyse): Einleitung (`intro`), Begründung je Frage (`why`),
+ * freiwillige Freitextfrage (`freeText`), eigene Texte im Kontaktschritt (`contact`) und eine Bestätigung, die die Antworten
+ * wörtlich zurückgibt (`mirror`).
  * Weichen (`routes`): Die Antwort bestimmt die Strecke, mit der es weitergeht. Redaktionelle Anliegen (EDITORIAL_ROUTE)
  * enden mit einem Hinweis auf die E-Mail-Adresse und werden nicht an n8n gesendet (kein Verkaufs-Lead im CRM).
  * Tracking: form_start, form_step_complete (form_step = Fragen-ID), form_submit, generate_lead (nur nach n8n-Bestätigung),
@@ -44,6 +47,7 @@ export default function LeadFunnel({ flow: initialFlow, formLocation, onDone }: 
   const [values, setValues] = useState<ContactValues>(EMPTY_CONTACT);
   const [errors, setErrors] = useState<Partial<Record<ContactField, string>>>({});
   const [status, setStatus] = useState<Status>('idle');
+  const [draft, setDraft] = useState('');
   const startedAt = useRef<string | null>(null);
   // Eine ID pro Formularinstanz: Wiederholte Absendeversuche tragen dieselbe ID (Idempotenz in n8n und Cockpit).
   const submissionId = useRef<string>(newSubmissionId());
@@ -76,6 +80,27 @@ export default function LeadFunnel({ flow: initialFlow, formLocation, onDone }: 
     setStep((s) => s + 1);
   };
 
+  /** Freitextfrage abschliessen: leerer Text = übersprungen (keine Antwort im Payload). */
+  const completeText = () => {
+    if (!question) return;
+    start();
+    const text = draft.trim().slice(0, 1000);
+    setAnswers((prev) => {
+      const next = { ...prev };
+      if (text) next[question.id] = [text];
+      else delete next[question.id];
+      return next;
+    });
+    completeQuestion(question.id);
+  };
+
+  const goBack = () => {
+    if (editorial) return setEditorial(false);
+    const prev = flow.questions[step - 1];
+    if (prev?.freeText) setDraft(answers[prev.id]?.[0] ?? '');
+    setStep((s) => Math.max(0, s - 1));
+  };
+
   const choose = (opt: string) => {
     if (!question) return;
     start();
@@ -91,7 +116,7 @@ export default function LeadFunnel({ flow: initialFlow, formLocation, onDone }: 
       const next = LEAD_FLOWS[target];
       if (next) {
         const head = flow.questions.slice(0, step + 1);
-        setFlow({ id: next.id, title: next.title, questions: [...head, ...next.questions] });
+        setFlow({ ...next, questions: [...head, ...next.questions] });
       }
       window.setTimeout(() => setStep((s) => s + 1), 180);
       return;
@@ -155,6 +180,40 @@ export default function LeadFunnel({ flow: initialFlow, formLocation, onDone }: 
     }
   };
 
+  if (status === 'success' && flow.mirror) {
+    const mirrored = flow.mirror.questionIds.flatMap((id) => answers[id] ?? []);
+    return (
+      <div role="status" className="py-4 space-y-5">
+        <span className="w-14 h-14 rounded-full bg-[#686CFA]/10 text-[#686CFA] flex items-center justify-center">
+          <CheckCircle2 className="w-7 h-7" aria-hidden="true" />
+        </span>
+        <h3 className="text-xl sm:text-2xl font-display font-semibold text-slate-950">Danke, {values.firstName.trim()}.</h3>
+        {mirrored.length > 0 && (
+          <div className="space-y-2">
+            <p className="text-sm text-slate-600">Sie haben uns geschrieben:</p>
+            <ul className="space-y-2">
+              {mirrored.map((a) => (
+                <li key={a} className="border-l-2 border-[#686CFA] pl-3 text-sm font-semibold text-slate-900 leading-relaxed">{a}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <p className="text-sm text-slate-600 leading-relaxed">
+          {flow.mirror.text} Yathur Nathan meldet sich innert eines Arbeitstags persönlich bei Ihnen, mit einem Terminvorschlag für das
+          kostenlose Erstgespräch.
+        </p>
+        {answers.timing?.[0] === 'Ich informiere mich erst einmal.' && (
+          <p className="text-sm text-slate-600 leading-relaxed">Kein Druck. Gerne sprechen wir auch dann, wenn Sie erst eine Einschätzung möchten.</p>
+        )}
+        {onDone && (
+          <button type="button" onClick={onDone} className="text-sm font-semibold text-accent-strong hover:text-[#686CFA]">
+            Schliessen
+          </button>
+        )}
+      </div>
+    );
+  }
+
   if (status === 'success') {
     return (
       <div role="status" className="py-6 text-center space-y-4">
@@ -187,7 +246,7 @@ export default function LeadFunnel({ flow: initialFlow, formLocation, onDone }: 
         <div className="flex items-center justify-between text-xs text-slate-500 mb-2">
           <span>{question?.routes ? `Schritt ${step + 1}` : `Schritt ${Math.min(step + 1, total)} von ${total}`}</span>
           {(step > 0 || editorial) && (
-            <button type="button" onClick={() => (editorial ? setEditorial(false) : setStep((s) => Math.max(0, s - 1)))} className="inline-flex items-center gap-1 font-semibold text-slate-600 hover:text-slate-900">
+            <button type="button" onClick={goBack} className="inline-flex items-center gap-1 font-semibold text-slate-600 hover:text-slate-900">
               <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" /> Zurück
             </button>
           )}
@@ -223,7 +282,40 @@ export default function LeadFunnel({ flow: initialFlow, formLocation, onDone }: 
             <Mail className="w-4 h-4" aria-hidden="true" /> E-Mail schreiben
           </a>
         </div>
+      ) : question?.freeText ? (
+        <div className="space-y-4">
+          <label htmlFor={`lf-q-${question.id}`} className="block text-xl sm:text-2xl font-display font-semibold text-slate-950 leading-snug">
+            {question.label}
+          </label>
+          {question.hint && <p className="text-sm text-slate-500 -mt-2">{question.hint}</p>}
+          <textarea
+            id={`lf-q-${question.id}`}
+            rows={4}
+            maxLength={1000}
+            value={draft}
+            onChange={(e) => { start(); setDraft(e.target.value); }}
+            placeholder={question.freeText.placeholder}
+            className={inputClass}
+          />
+          <div className="flex flex-col sm:flex-row gap-2.5">
+            <button
+              type="button"
+              onClick={completeText}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-12 px-7 rounded-full bg-[#686CFA] hover:bg-[#5a5fe0] text-white font-display font-semibold transition-colors"
+            >
+              {draft.trim() ? 'Weiter' : 'Überspringen'} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+          {question.why && <p className="text-xs text-slate-500 italic">Wozu wir fragen: {question.why}</p>}
+        </div>
       ) : question ? (
+        <div className="space-y-5">
+        {step === 0 && flow.intro && (
+          <div className="space-y-1 rounded-2xl bg-[#686CFA]/[0.05] border border-[#CBCBFC]/40 px-4 py-3">
+            <p className="text-sm font-display font-semibold text-slate-900">{flow.intro.title}</p>
+            <p className="text-sm text-slate-600 leading-relaxed">{flow.intro.text}</p>
+          </div>
+        )}
         <fieldset className="space-y-4">
           <legend className="text-xl sm:text-2xl font-display font-semibold text-slate-950 leading-snug">{question.label}</legend>
           {question.hint && <p className="text-sm text-slate-500 -mt-2">{question.hint}</p>}
@@ -267,12 +359,14 @@ export default function LeadFunnel({ flow: initialFlow, formLocation, onDone }: 
               Weiter <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
           )}
+          {question.why && <p className="text-xs text-slate-500 italic">Wozu wir fragen: {question.why}</p>}
         </fieldset>
+        </div>
       ) : (
         <form ref={formRef} onSubmit={submit} noValidate className="space-y-4">
           <div>
-            <h3 className="text-xl sm:text-2xl font-display font-semibold text-slate-950 leading-snug">Wohin dürfen wir Ihre Einschätzung senden?</h3>
-            <p className="mt-1 text-sm text-slate-500">Sie erhalten innert eines Arbeitstags eine persönliche Antwort.</p>
+            <h3 className="text-xl sm:text-2xl font-display font-semibold text-slate-950 leading-snug">{flow.contact?.title ?? 'Wohin dürfen wir Ihre Einschätzung senden?'}</h3>
+            <p className="mt-1 text-sm text-slate-500">{flow.contact?.text ?? 'Sie erhalten innert eines Arbeitstags eine persönliche Antwort.'}</p>
           </div>
 
           <fieldset>
@@ -351,10 +445,10 @@ export default function LeadFunnel({ flow: initialFlow, formLocation, onDone }: 
             disabled={status === 'submitting'}
             className="w-full inline-flex items-center justify-center gap-2 min-h-12 px-7 rounded-full bg-[#686CFA] hover:bg-[#5a5fe0] disabled:opacity-70 text-white font-display font-semibold transition-colors whitespace-nowrap"
           >
-            {status === 'submitting' ? 'Wird gesendet …' : 'Anfrage senden'} {status !== 'submitting' && <ArrowRight className="w-4 h-4" aria-hidden="true" />}
+            {status === 'submitting' ? 'Wird gesendet …' : flow.contact?.submitLabel ?? 'Anfrage senden'} {status !== 'submitting' && <ArrowRight className="w-4 h-4" aria-hidden="true" />}
           </button>
           <p className="flex items-center justify-center gap-1.5 text-xs text-slate-500">
-            <Lock className="w-3.5 h-3.5" aria-hidden="true" /> Kostenlos und unverbindlich. Keine Weitergabe an Dritte zu Werbezwecken.
+            <Lock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" /> {flow.contact?.note ?? 'Kostenlos und unverbindlich. Keine Weitergabe an Dritte zu Werbezwecken.'}
           </p>
         </form>
       )}

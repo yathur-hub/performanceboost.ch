@@ -576,6 +576,32 @@ export function buildMeta(route: ParsedRoute): Meta {
         },
       };
     }
+    case 'performance_analyse': {
+      const title = 'Performance-Analyse: Wachstum, das man planen kann | performanceboost';
+      const description =
+        'In drei Wochen zeigt die Performance-Analyse, wo Ihr Wachstum hängen bleibt, was es kostet und was zuerst zu tun ist: Kundendaten, Marketing und Vertrieb, Messung und Werbung im Zusammenspiel. Festpreis, Ergebnis gehört Ihnen.';
+      return {
+        ...base,
+        title,
+        description,
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            { ...webPage('WebPage', url, title, description), '@context': undefined },
+            {
+              '@type': 'Service',
+              name: 'Performance-Analyse',
+              serviceType: 'Analyse von Marketing, Vertrieb und Daten',
+              description,
+              provider: { '@type': 'Organization', name: SITE.name, url: SITE.baseUrl },
+              areaServed: { '@type': 'Country', name: 'Schweiz' },
+              url,
+            },
+            crumbList([HOME_CRUMB, { name: 'Performance-Analyse', url }]),
+          ],
+        },
+      };
+    }
     case 'labor': {
       const title = 'Labor: eigene Experimente mit KI-Agenten und Automation | performanceboost';
       const description = 'Was Yathur Nathan selbst baut und betreibt: eigenes ERP, Lead-Eingang ohne Abtippen, Veröffentlichung mit Freigabe, Agenten für Recherche, mit ehrlichem Reifegrad.';
