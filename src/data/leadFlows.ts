@@ -220,7 +220,7 @@ export const LEAD_FLOWS: Record<string, LeadFlow> = {
     id: 'analyse',
     title: 'Performance-Analyse starten',
     duration: 'ca. 2 Minuten',
-    promises: ['Persönliche Antwort innert eines Arbeitstags', 'Analyse durch den Inhaber, in drei Wochen', 'Festpreis, vereinbart vor dem Start'],
+    promises: ['Persönliche Antwort innert eines Arbeitstags', 'Analyse durch den Inhaber persönlich', 'Vertraulich, auf Wunsch mit Geheimhaltungsvereinbarung'],
     intro: {
       title: 'Erzählen Sie uns kurz, wo Sie stehen.',
       text: 'So bereiten wir uns gezielt auf das erste Gespräch vor, und Sie müssen nicht alles zweimal erklären. Dauer: etwa zwei Minuten.',
