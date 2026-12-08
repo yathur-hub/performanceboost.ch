@@ -83,17 +83,17 @@ describe('Kontaktangaben', () => {
 describe('Strecke Performance-Analyse', () => {
   const flow = LEAD_FLOWS.analyse;
 
-  it('fragt nicht nach Budget, begründet jede Frage und hat höchstens sechs Fragen', () => {
+  it('fragt nicht nach Budget, begründet jede Auswahlfrage und hat höchstens sechs Fragen', () => {
     expect(flow.questions.length).toBeLessThanOrEqual(6);
     for (const q of flow.questions) {
-      expect(q.why, q.id).toBeTruthy();
+      if (!q.freeText) expect(q.why, q.id).toBeTruthy();
       expect(q.id).not.toBe('budget');
     }
   });
 
   it('Freitext ist freiwillig: ohne Antwort fehlt die Frage im Payload, mit Antwort steht sie in message und qualification', () => {
     const values = { ...EMPTY_CONTACT, salutation: 'Frau' as const, company: 'Muster AG', firstName: 'Anna', lastName: 'Muster', email: 'anna@muster.ch', privacyConsent: true };
-    const base = { blocker: ['Unser Wachstum ist schwer planbar.'], situation: ['Unser Umsatz ist rückläufig.'] };
+    const base = { blocker: ['Unser Wachstum ist schwer planbar.'], situation: ['Unser Umsatz ist deutlich rückläufig.'] };
     const without = buildQualifierPayload(flow, base, values, ctx);
     expect(without.qualification.answers.map((a) => a.id)).toEqual(['blocker', 'situation']);
     const withText = buildQualifierPayload(flow, { ...base, tried: ['Neue Agentur'] }, values, ctx);
