@@ -46,8 +46,8 @@ export interface LeadFlow {
   contact?: { title: string; text: string; submitLabel: string; note: string };
   /** Bestätigung gibt die Antworten dieser Fragen wörtlich zurück (Spiegel statt Standardtext). */
   mirror?: { questionIds: string[]; text: string };
-  /** Drei Zusagen in der Seitenspalte des Overlays (Antwortzeit, Gespräch, Konditionen). */
-  promises?: [string, string, string];
+  /** Zusagen in der Seitenspalte des Overlays (höchstens drei; Standard: Antwortzeit, Erstgespräch, kostenlos). */
+  promises?: string[];
 }
 
 const SIZE: FlowQuestion = {
@@ -220,7 +220,7 @@ export const LEAD_FLOWS: Record<string, LeadFlow> = {
     id: 'analyse',
     title: 'Performance-Analyse starten',
     duration: 'ca. 2 Minuten',
-    promises: ['Persönliche Antwort innert eines Arbeitstags', 'Analyse durch den Inhaber persönlich', 'Vertraulich, auf Wunsch mit Geheimhaltungsvereinbarung'],
+    promises: ['Persönliche Antwort innert eines Arbeitstags', 'Analyse durch den Inhaber persönlich'],
     intro: {
       title: 'Erzählen Sie uns kurz, wo Sie stehen.',
       text: 'So bereiten wir uns gezielt auf das erste Gespräch vor, und Sie müssen nicht alles zweimal erklären. Dauer: etwa zwei Minuten.',
