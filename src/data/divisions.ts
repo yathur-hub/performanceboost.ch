@@ -215,7 +215,8 @@ export const DIVISIONS: Division[] = [
       {
         label: 'Film und Video',
         items: [
-          { title: 'Corporate & Brand Films', desc: 'Unternehmensfilme, Imagefilme, Markenfilme, Porträts und dokumentarische Formate über Unternehmen und die Menschen, die sie prägen.', href: '/studios/corporate-brand-films' },
+          { title: 'Corporate & Brand Films', desc: 'Unternehmensfilme, Imagefilme, Markenfilme und Porträts über Unternehmen und die Menschen, die sie prägen.', href: '/studios/corporate-brand-films' },
+          { title: 'Documentaries & Interviews', desc: 'Dokumentarische Unternehmensfilme, Interviews und Porträts über Unternehmen, ihre Entwicklung und die Menschen dahinter.', href: '/studios/dokumentarische-unternehmensfilme' },
           { title: 'Commercials & Produktvideos', desc: 'Werbefilme, Produktvideos und Kampagnenformate, vom gestalteten Spot bis zu Anzeigenvarianten in allen Plattformformaten.', href: '/studios/commercials-produktvideos' },
           { title: 'Employer Branding & Recruiting', desc: 'Arbeitgeberfilme, Recruiting-Videos und Mitarbeitendenporträts mit echten Menschen und echten Arbeitssituationen.', href: '/studios/employer-branding-recruiting' },
         ],
@@ -285,6 +286,7 @@ export const DIVISIONS: Division[] = [
     },
     menu: [
       { label: 'Corporate & Brand Films', href: '/studios/corporate-brand-films' },
+      { label: 'Documentaries & Interviews', href: '/studios/dokumentarische-unternehmensfilme' },
       { label: 'Commercials & Produktvideos', href: '/studios/commercials-produktvideos' },
       { label: 'Employer Branding & Recruiting', href: '/studios/employer-branding-recruiting' },
       { label: 'Fotografie & Social Content', href: '/studios/fotografie-social-content' },

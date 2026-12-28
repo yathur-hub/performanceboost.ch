@@ -43,9 +43,11 @@ const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1
 interface NavbarProps {
   currentPath: string;
   onNavigate: (path: string) => void;
+  /** Seite mit randlosem Bild im Hero: Header zuerst transparent, nach 80 px Scrollweg wie gewohnt. */
+  overlay?: boolean;
 }
 
-export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
+export default function Navbar({ currentPath, onNavigate, overlay = false }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   // Mobil (unter md): Bereiche als Akkordeon
@@ -63,11 +65,11 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
   }, []);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
+    const handleScroll = () => setScrolled(window.scrollY > (overlay ? 80 : 20));
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [overlay]);
 
   // Höhe des Headers messen: Das Panel beginnt direkt darunter und füllt den Rest des Viewports
   useEffect(() => {
@@ -188,7 +190,9 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
           ? 'bg-surface border-b border-line'
           : scrolled
             ? 'bg-surface/95 backdrop-blur-md border-b border-slate-200/50 shadow-[0_4px_30px_rgba(0,0,0,0.03)]'
-            : 'bg-canvas/95 backdrop-blur-sm border-b border-slate-200/25'
+            : overlay
+              ? 'bg-transparent border-b border-transparent'
+              : 'bg-canvas/95 backdrop-blur-sm border-b border-slate-200/25'
       }`}
       id="main-navigation"
     >

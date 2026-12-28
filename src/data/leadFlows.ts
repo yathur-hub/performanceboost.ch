@@ -122,7 +122,7 @@ export const LEAD_FLOWS: Record<string, LeadFlow> = {
       label: 'Was möchten Sie produzieren?',
       hint: 'Mehrfachauswahl möglich',
       multi: true,
-      options: ['Unternehmens- oder Markenfilm', 'Werbefilm oder Produktvideo', 'Recruiting oder Employer Branding', 'Interviews oder Testimonials', 'Fotografie', 'Social-Media-Inhalte', 'Noch offen'],
+      options: ['Unternehmens- oder Markenfilm', 'Dokumentation', 'Werbefilm oder Produktvideo', 'Recruiting oder Employer Branding', 'Interviews oder Testimonials', 'Fotografie', 'Social-Media-Inhalte', 'Noch offen'],
     },
     {
       id: 'purpose',

@@ -202,6 +202,31 @@ describe('Studios-Leistungsseiten', () => {
   });
 });
 
+import { DOCUMENTARIES } from '../../data/documentaries';
+
+describe('Documentaries & Interviews', () => {
+  const pictures = JSON.stringify(DOCUMENTARIES).match(/"name":"[a-z0-9-]+","widths":\[[\d,]+\],"fallback":\d+/g)!.map((m) => JSON.parse(`{${m}}`) as { name: string; widths: number[]; fallback: number });
+
+  it('routbar, indexierbar und aus Studios-Seite und Menü verlinkt, interne Links gültig', () => {
+    const studios = DIVISIONS.find((d) => d.id === 'studios')!;
+    expect(parseRoute(DOCUMENTARIES.path).view).toBe('studios_dokumentarfilme');
+    expect(paths.has(DOCUMENTARIES.path)).toBe(true);
+    expect(studios.menu.map((m) => m.href)).toContain(DOCUMENTARIES.path);
+    expect(studios.offerings.flatMap((g) => g.items).map((o) => o.href)).toContain(DOCUMENTARIES.path);
+    for (const [, href] of JSON.stringify(DOCUMENTARIES).matchAll(/"href":"([^"]+)"/g)) expect(paths.has(href), href).toBe(true);
+  });
+
+  it('Textlinks kommen im Text vor, alle Bilddateien sind vorhanden', () => {
+    for (const x of [...DOCUMENTARIES.approach.items.map((i) => [i.text, i.link] as const), ...DOCUMENTARIES.faq.map((f) => [f.a, f.link] as const), ...DOCUMENTARIES.formats.map((f) => [f.use, f.useLink] as const)]) {
+      if (x[1]) expect(x[0]).toContain(x[1].label);
+    }
+    expect(pictures).toHaveLength(20);
+    for (const p of pictures) {
+      for (const f of [...p.widths.map((w) => `${w}.avif`), `${p.fallback}.webp`]) expect(existsSync(`public/images/studios/documentaries/${p.name}-${f}`), `${p.name}-${f}`).toBe(true);
+    }
+  });
+});
+
 import { MEDIA_SERVICES, QUALITY_STANDARDS } from '../../data/mediaServices';
 import { PERSONAL_BRANDING as PERSONAL_BRANDING_DATA } from '../../data/personalBranding';
 

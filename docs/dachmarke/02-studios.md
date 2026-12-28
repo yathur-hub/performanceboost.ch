@@ -14,6 +14,7 @@ Stand: 06.12.2026 · Branch `feat/dachmarke-geschaeftsbereiche` · Status: umges
 |---|---|---|---|
 | /studios | Filme und Bilder, die zeigen, wofür ein Unternehmen steht | Filmproduktion / Videoproduktion Graubünden (allgemein) | Übersicht, verweist auf die vier Seiten |
 | /studios/corporate-brand-films | Unternehmensfilme und Markenfilme, die zeigen, wer Sie sind | Unternehmensfilm, Imagefilm, Markenfilm, Corporate Film | Identität und Menschen, keine Produktinszenierung |
+| /studios/dokumentarische-unternehmensfilme | Business stories, documented. Dokumentarische Unternehmensfilme und Interviews | Dokumentarischer Unternehmensfilm, Business Documentary, Interviewproduktion, Kundenreferenzvideo | Eigene Ansicht (`DocumentariesView`), folgt Personen und Entwicklungen; Bilder sind mit KI erstellte Illustrationen, keine Referenzen |
 | /studios/commercials-produktvideos | Werbefilme und Produktvideos, die zeigen, was ein Produkt kann | Werbefilm, Produktvideo, E-Commerce-Video, Social Ads | Produkt im Zentrum, Formate und Varianten |
 | /studios/employer-branding-recruiting | Arbeitgeberfilme, in denen Ihre Mitarbeitenden selbst erzählen | Recruiting-Video, Arbeitgeberfilm, Mitarbeiterporträt | Arbeitgebersicht, Bewerbende als Publikum |
 | /studios/fotografie-social-content | Fotos und kurze Videos mit einer Bildsprache, die man wiedererkennt | Unternehmensfotografie, Businessfotografie, Produktfotografie, Social Content | Foto und Kurzformate, einmalig oder wiederkehrend |
@@ -24,7 +25,7 @@ Kannibalisierung: «Filmproduktion Schweiz/Graubünden» bleibt bei /studios und
 
 Gemeinsame Gestaltung (Linien und Typografie statt Kartenraster, Akzent Studios), Reihenfolge der Abschnitte pro Seite verschieden (`order` in `src/data/studioServices.ts`):
 
-- **Corporate & Brand Films:** Einführung · Imagefilm, Markenfilm oder Porträt · Leistungen (Unternehmen und Marke, Menschen und Stimmen, Dokumentarisch) · Produktionshandwerk (Dramaturgie, Bildsprache, Licht, Ton, Interviewführung, Postproduktion) · Einsatzorte · Ablauf · Ergebnisse · Querverweise · FAQ (8)
+- **Corporate & Brand Films:** Einführung · Imagefilm, Markenfilm oder Porträt · Leistungen (Unternehmen und Marke, Menschen und Stimmen; Dokumentarisches seit 28.12.2026 auf Documentaries & Interviews) · Produktionshandwerk (Dramaturgie, Bildsprache, Licht, Ton, Interviewführung, Postproduktion) · Einsatzorte · Ablauf · Ergebnisse · Querverweise · FAQ (8)
 - **Commercials & Produktvideos:** Einführung · Marken- und Werbefilme gegenüber Performance-Werbemitteln · Leistungen · Inszenierung von Produkten · Ablauf · Ergebnisse mit Formaten · Einsatzorte · Referenz Marigin · Querverweise · FAQ (8)
 - **Employer Branding & Recruiting:** Einführung · Grundsätze «Echt statt inszeniert» · Leistungen · Einsatz entlang des Bewerbungswegs · Ablauf · Ergebnisse · Querverweise (Marketing, Technology) · FAQ (8)
 - **Fotografie & Social Content:** Einführung · Leistungen (Fotografie, Social Content, Planung) · Bildsprache · Beispiel Content Day (gekennzeichnet) · Einmalig oder regelmässig · Ablauf · Ergebnisse · Einsatzorte · Referenz Kathiago · Querverweise · FAQ (8)

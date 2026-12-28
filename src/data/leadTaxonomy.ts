@@ -13,6 +13,7 @@
 import { DIVISIONS, SERVICE_DIVISION, type DivisionId } from './divisions';
 import { SERVICES } from './services';
 import { STUDIO_SERVICES } from './studioServices';
+import { DOCUMENTARIES } from './documentaries';
 import { MEDIA_SERVICES } from './mediaServices';
 import { PERSONAL_BRANDING } from './personalBranding';
 import { SERVICE_AREAS } from './serviceAreas';
@@ -59,6 +60,7 @@ export const TAXONOMY_SERVICES: TaxonomyService[] = [
     inquiry_type: 'consultation' as const,
   })),
   ...STUDIO_SERVICES.map((s) => ({ service_id: s.slug, service_label: s.name, division_id: 'studios' as const, page_path: s.path, inquiry_type: 'project_inquiry' as const })),
+  { service_id: DOCUMENTARIES.slug, service_label: DOCUMENTARIES.name, division_id: 'studios', page_path: DOCUMENTARIES.path, inquiry_type: 'project_inquiry' },
   { service_id: PERSONAL_BRANDING.slug, service_label: PERSONAL_BRANDING.name, division_id: 'media', page_path: PERSONAL_BRANDING.path, inquiry_type: 'project_inquiry' },
   ...MEDIA_SERVICES.map((s) => ({ service_id: s.slug, service_label: s.name, division_id: 'media' as const, page_path: s.path, inquiry_type: 'project_inquiry' as const })),
 ];

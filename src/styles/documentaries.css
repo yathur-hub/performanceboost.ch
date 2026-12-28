@@ -1,0 +1,69 @@
+/*
+ * Seite Documentaries & Interviews (src/views/DocumentariesView.tsx).
+ * Farben und Schriften kommen aus dem bestehenden Designsystem; hier stehen nur Bildflächen, Grössen und Verläufe.
+ */
+/* main hat overflow: hidden, das setzt position: sticky ausser Kraft. clip schneidet gleich ab, ohne Scroll-Container. */
+main:has(.dx) { overflow: clip; }
+
+.dx-label { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500; line-height: 1.4; letter-spacing: 0.12em; text-transform: uppercase; }
+span.dx-label { color: var(--color-slate-500); }
+.dx-claim { display: block; font-family: var(--font-display); font-weight: 600; color: var(--color-slate-950); font-size: clamp(2.5rem, 0.6rem + 6vw, 6.5rem); line-height: 0.98; letter-spacing: -0.035em; }
+.dx-claim-accent { font-family: ui-serif, "Iowan Old Style", Georgia, serif; font-style: italic; font-weight: 500; letter-spacing: -0.02em; color: var(--color-brand-accent2); padding-right: 0.06em; }
+.dx-claim .pbx-line { padding-bottom: 0.14em; margin-bottom: -0.1em; }
+.dx-h1b { display: block; margin-top: 1.25rem; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.1rem, 0.95rem + 0.6vw, 1.5rem); line-height: 1.3; letter-spacing: -0.01em; color: var(--color-slate-950); }
+.dx-h2 { font-family: var(--font-display); font-weight: 600; color: var(--color-slate-950); font-size: clamp(1.6rem, 0.93rem + 2.75vw, 3.4rem); line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
+.dx-h2--format { font-size: clamp(1.7rem, 1.1rem + 2vw, 2.75rem); line-height: 1.1; }
+.dx-h2--sm { font-size: clamp(1.6rem, 1.1rem + 1.4vw, 2.4rem); }
+.dx-h3 { font-family: var(--font-display); font-weight: 600; color: var(--color-slate-950); font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.015em; }
+.dx-h3--lg { font-size: clamp(1.35rem, 1rem + 1.1vw, 1.9rem); }
+.dx-lead { font-family: var(--font-display); font-weight: 600; color: var(--color-slate-900); font-size: 1.15rem; line-height: 1.4; }
+.dx-note { font-size: 0.8125rem; line-height: 1.6; color: var(--color-slate-500); }
+.dx-link { color: var(--color-accent-strong); text-decoration: underline; text-underline-offset: 4px; }
+.dx-link:hover { color: #fff; }
+.dx-jump { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-weight: 600; color: var(--color-slate-900); border-top: 1px solid var(--color-line); }
+.dx-jump:hover { color: var(--color-accent-strong); }
+@media (max-width: 359px) { .dx h2, .dx h3 { hyphens: auto; } }
+
+.dx-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem 2rem; }
+@media (min-width: 768px) { .dx-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
+/* Standard volle Breite, in einem Layer, damit die Spaltenklassen (utilities) Vorrang haben */
+@layer components { .dx-grid > * { grid-column: 1 / -1; } }
+.dx-space { padding-bottom: 88px; scroll-margin-top: 88px; outline: none; }
+@media (min-width: 768px) { .dx-space { padding-bottom: 104px; } }
+@media (min-width: 1024px) { .dx-space { padding-bottom: 128px; } }
+@media (min-width: 1280px) { .dx-space { padding-bottom: 160px; } }
+
+/* Bildflächen: keine Rahmen, Schatten oder runden Ecken */
+.dx-media { position: relative; overflow: hidden; background: var(--color-surface-2); }
+.dx-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos-m); }
+.dx-scope { aspect-ratio: 4 / 5; }
+.dx-wide { aspect-ratio: 1; }
+@media (max-width: 767px) { .dx-bleed { margin-inline: calc(50% - 50vw); } }
+@media (min-width: 768px) {
+  .dx-img { object-position: var(--pos); }
+  .dx-scope { aspect-ratio: 2; }
+  .dx-wide { aspect-ratio: 16 / 9; }
+}
+@media (min-width: 1024px) { .dx-scope { aspect-ratio: 2.39; } .dx-wide { aspect-ratio: 21 / 9; } }
+
+/* Hero und Abschluss: Text über dem Bild, der Verlauf sichert den Kontrast */
+.dx-stage { position: relative; display: flex; align-items: flex-end; overflow: hidden; background: var(--color-canvas); }
+.dx-stage--hero { min-height: max(640px, 100svh); padding-top: 250px; } /* hält das Gesicht auf kleinen Telefonen frei */
+.dx-stage--end { min-height: 620px; padding-top: 180px; }
+.dx-stage::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #101116 0, #101116e6 48%, #10111600 82%); }
+.dx-stage-text { position: relative; z-index: 1; width: 100%; padding-bottom: 28px; }
+.dx-shade--top { position: absolute; z-index: 1; inset: 0 0 auto; height: 170px; background: linear-gradient(180deg, #101116cc 0, #10111600 100%); }
+@media (min-width: 768px) {
+  .dx-stage--hero { min-height: clamp(640px, 80svh, 1000px); padding-top: 120px; }
+  .dx-stage--end { min-height: 760px; }
+  .dx-stage-text { padding-bottom: 64px; }
+  .dx-stage::after { background: linear-gradient(90deg, #101116d9 0, #101116b8 42%, #10111600 78%), linear-gradient(0deg, #101116f2 0, #10111600 55%); }
+}
+@media (min-width: 1024px) { .dx-stage--hero { min-height: clamp(640px, 100svh, 1000px); } }
+.dx-perforation { height: 10px; background: repeating-linear-gradient(90deg, rgba(233, 178, 122, 0.27) 0 18px, transparent 18px 30px); }
+
+.dx-occasion { border-top: 1px solid var(--color-line); padding: 1.5rem 0; transition: border-color 500ms var(--ease-out); }
+.dx-swap { position: absolute; inset: 0; opacity: 0; transition: opacity 500ms var(--ease-in-out); }
+.dx-swap.is-active { opacity: 1; }
+@media (min-width: 768px) { .dx-occasion.is-active { border-top-color: var(--division); } }
+@media (prefers-reduced-motion: reduce) { .dx-swap, .dx-occasion { transition: none; } }
