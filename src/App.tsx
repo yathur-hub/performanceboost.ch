@@ -25,6 +25,7 @@ const ApproachView = lazyView(() => import('./views/ApproachView'));
 const PerformanceAnalysisView = lazyView(() => import('./views/PerformanceAnalysisView'));
 const DivisionView = lazyView(() => import('./views/DivisionView'));
 const ServicePageView = lazyView(() => import('./views/ServicePageView'));
+const DocumentariesView = lazyView(() => import('./views/DocumentariesView'));
 const QualityStandardsView = lazyView(() => import('./views/QualityStandardsView'));
 const PersonalBrandingView = lazyView(() => import('./views/PersonalBrandingView'));
 import Navbar from './components/Navbar';
@@ -47,6 +48,7 @@ import { ContactModalProvider, useContactModal } from './context/ContactModalCon
 const VIEW_PRELOAD: Partial<Record<string, () => Promise<void>>> = {
   geschaeftsbereich: DivisionView.preload,
   studios_leistung: ServicePageView.preload,
+  studios_dokumentarfilme: DocumentariesView.preload,
   media_leistung: ServicePageView.preload,
   media_qualitaet: QualityStandardsView.preload,
   media_personal_branding: PersonalBrandingView.preload,
@@ -235,7 +237,7 @@ function AppContent() {
       <SEOHead route={parsed} />
       
       {/* Main Responsive Header */}
-      <Navbar currentPath={currentPath} onNavigate={handleNavigate} />
+      <Navbar currentPath={currentPath} onNavigate={handleNavigate} overlay={parsed.view === 'studios_dokumentarfilme'} />
 
       {/* Main responsive viewport routing */}
       <main className="flex-grow overflow-hidden relative">
@@ -253,6 +255,7 @@ function AppContent() {
             {parsed.view === 'studios_leistung' && parsed.slug && (
               <ServicePageView division="studios" slug={parsed.slug} />
             )}
+            {parsed.view === 'studios_dokumentarfilme' && <DocumentariesView />}
             {parsed.view === 'media_leistung' && parsed.slug && (
               <ServicePageView division="media" slug={parsed.slug} />
             )}

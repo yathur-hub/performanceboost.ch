@@ -57,7 +57,7 @@ In n8n sind die Module als Gruppen angelegt (Gruppen 2, 3 und 5). Die Gruppen 1 
 
 - **Quelle:** `src/data/leadTaxonomy.ts`, abgeleitet aus den Daten der Leistungsseiten (`services.ts`, `serviceAreas.ts`, `studioServices.ts`, `mediaServices.ts`, `personalBranding.ts`). Nichts wird doppelt gepflegt.
 - **Maschinenlesbar:** `public/lead-taxonomy.json` wird bei jedem Build neu erzeugt. Ein Test prüft, ob die Datei aktuell ist.
-- **n8n:** Der Node «Parse & Validate» enthält einen Snapshot der Taxonomie (`const TAXONOMY = …`). `npm run taxonomy -- --n8n` gibt die Zeile aus. Wenn eine Leistungsseite neu dazukommt oder umbenannt wird, muss die Zeile dort ersetzt werden. Bis dahin werden unbekannte IDs nicht verworfen: Sie fallen auf den Geschäftsbereich zurück und werden mit «[PRÜFEN]» markiert. Am 06.12. war der Snapshot identisch mit der Website.
+- **n8n:** Der Node «Parse & Validate» enthält einen Snapshot der Taxonomie (`const TAXONOMY = …`). `npm run taxonomy -- --n8n` gibt die Zeile aus. Wenn eine Leistungsseite neu dazukommt oder umbenannt wird, muss die Zeile dort ersetzt werden. Bis dahin werden unbekannte IDs nicht verworfen: Sie fallen auf den Geschäftsbereich zurück und werden mit «[PRÜFEN]» markiert. Am 28.12.2026 war der Snapshot identisch mit der Website (24 Leistungen, inkl. `dokumentarische-unternehmensfilme`).
 
 **Geschäftsbereiche (`division_id`):** `marketing` Marketing · `studios` Studios · `media` Media · `technology` Technology · `general` Allgemein
 
@@ -83,6 +83,7 @@ In n8n sind die Module als Gruppen angelegt (Gruppen 2, 3 und 5). Die Gruppen 1 
 | `paid-social-ecommerce` | Meta & TikTok Ads für Online-Shops | marketing | /leistungen/paid-social-ecommerce | project_inquiry |
 | `ki-im-unternehmen` | AI Governance | technology | /leistungen/ki-im-unternehmen | consultation |
 | `corporate-brand-films` | Corporate & Brand Films | studios | /studios/corporate-brand-films | project_inquiry |
+| `dokumentarische-unternehmensfilme` | Documentaries & Interviews | studios | /studios/dokumentarische-unternehmensfilme | project_inquiry |
 | `commercials-produktvideos` | Commercials & Produktvideos | studios | /studios/commercials-produktvideos | project_inquiry |
 | `employer-branding-recruiting` | Employer Branding & Recruiting | studios | /studios/employer-branding-recruiting | project_inquiry |
 | `fotografie-social-content` | Fotografie & Social Content | studios | /studios/fotografie-social-content | project_inquiry |

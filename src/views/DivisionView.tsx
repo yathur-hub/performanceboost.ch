@@ -125,7 +125,7 @@ export default function DivisionView({ id }: { id: DivisionId }) {
           {d.offerings.map((g) => (
             <div key={g.label} className="space-y-4">
               <h3 className="division-group text-sm font-bold uppercase tracking-wider text-slate-500 font-display">{g.label}</h3>
-              <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <ul className={`grid grid-cols-1 md:grid-cols-2 gap-4 ${d.id === 'studios' && g.items.length === 4 ? '' : 'lg:grid-cols-3'}`}>
                 {g.items.map((o) => (
                   <li key={o.title}>
                     {o.href ? (

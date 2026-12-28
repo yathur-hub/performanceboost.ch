@@ -157,6 +157,13 @@
       "inquiry_type": "project_inquiry"
     },
     {
+      "service_id": "dokumentarische-unternehmensfilme",
+      "service_label": "Documentaries & Interviews",
+      "division_id": "studios",
+      "page_path": "/studios/dokumentarische-unternehmensfilme",
+      "inquiry_type": "project_inquiry"
+    },
+    {
       "service_id": "personal-branding",
       "service_label": "Personal Branding & Thought Leadership",
       "division_id": "media",

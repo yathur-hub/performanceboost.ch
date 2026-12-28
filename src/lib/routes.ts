@@ -8,12 +8,14 @@ import { REAL_ESTATE_SLUGS, isRealEstateSlug } from '../data/realEstateLanding';
 import { TOPIC_SLUGS, isTopicSlug } from '../data/martechWissen';
 import { DIVISION_IDS, isDivisionId } from '../data/divisions';
 import { STUDIO_SERVICE_SLUGS, isStudioServiceSlug } from '../data/studioServices';
+import { DOCUMENTARIES } from '../data/documentaries';
 import { MEDIA_SERVICE_SLUGS, isMediaServiceSlug } from '../data/mediaServices';
 
 export type RouteView =
   | 'home'
   | 'geschaeftsbereich'
   | 'studios_leistung'
+  | 'studios_dokumentarfilme'
   | 'media_leistung'
   | 'media_qualitaet'
   | 'media_personal_branding'
@@ -63,6 +65,7 @@ export function parseRoute(pathname: string): ParsedRoute {
   // Geschäftsbereiche der Dachmarke: /marketing, /studios, /media, /technology
   const top = path.slice(1);
   if (isDivisionId(top)) return { view: 'geschaeftsbereich', slug: top, path, pageType: `bereich_${top}` };
+  if (path === DOCUMENTARIES.path) return { view: 'studios_dokumentarfilme', path, pageType: 'studios_leistung' };
   if (path.startsWith('/studios/')) {
     const slug = path.slice('/studios/'.length);
     return isStudioServiceSlug(slug) ? { view: 'studios_leistung', slug, path, pageType: 'studios_leistung' } : notFound;
@@ -135,6 +138,7 @@ export function indexablePaths(): string[] {
     '/',
     ...DIVISION_IDS.map((id) => `/${id}`),
     ...STUDIO_SERVICE_SLUGS.map((slug) => `/studios/${slug}`),
+    DOCUMENTARIES.path,
     '/media/personal-branding',
     ...MEDIA_SERVICE_SLUGS.map((slug) => `/media/${slug}`),
     '/media/qualitaetsstandards',

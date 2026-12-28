@@ -9,6 +9,7 @@ import type { ParsedRoute } from '../lib/routes';
 import { isAreaId, getArea, servicesOf } from '../data/serviceAreas';
 import { BRAND, DIVISIONS, divisionOfService, getDivision, isDivisionId } from '../data/divisions';
 import { getStudioService, isStudioServiceSlug } from '../data/studioServices';
+import { DOCUMENTARIES } from '../data/documentaries';
 import { getMediaService, isMediaServiceSlug } from '../data/mediaServices';
 import { PERSONAL_BRANDING } from '../data/personalBranding';
 import { CHALLENGE_PAGES, isChallengeSlug } from '../data/challenges';
@@ -220,6 +221,40 @@ export function buildMeta(route: ParsedRoute): Meta {
             },
             crumbList([HOME_CRUMB, { name: 'Studios', url: studiosUrl }, { name: st.name, url }]),
             faqPage(url, st.faq),
+          ],
+        },
+      };
+    }
+    case 'studios_dokumentarfilme': {
+      const d = DOCUMENTARIES;
+      const studiosUrl = `${SITE.baseUrl}/studios`;
+      return {
+        ...base,
+        title: d.seo.title,
+        description: d.seo.description,
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            { ...webPage('WebPage', url, d.seo.title, d.seo.description), '@context': undefined, about: { '@id': `${url}#service` } },
+            {
+              '@type': 'Service',
+              '@id': `${url}#service`,
+              name: `${d.name} – performanceboost Studios`,
+              serviceType: d.seo.serviceTypes,
+              description: d.hero.intro,
+              url,
+              provider: { '@id': ORG_ID },
+              brand: { '@id': `${studiosUrl}#bereich` },
+              areaServed: { '@type': 'Country', name: 'Schweiz' },
+              isRelatedTo: { '@id': `${studiosUrl}#service` },
+              hasOfferCatalog: {
+                '@type': 'OfferCatalog',
+                name: d.formatsTitle,
+                itemListElement: d.formats.map((f) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: f.title, description: f.lead } })),
+              },
+            },
+            crumbList([HOME_CRUMB, { name: 'Studios', url: studiosUrl }, { name: d.name, url }]),
+            faqPage(url, d.faq),
           ],
         },
       };

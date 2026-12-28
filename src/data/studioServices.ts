@@ -19,13 +19,13 @@ export const STUDIO_SERVICES: StudioService[] = [
     slug: 'corporate-brand-films',
     path: '/studios/corporate-brand-films',
     name: 'Corporate & Brand Films',
-    teaser: 'Unternehmensfilme, Markenfilme, Porträts und dokumentarische Formate, die zeigen, wer Sie sind und wie Sie arbeiten.',
+    teaser: 'Unternehmensfilme, Imagefilme, Markenfilme und Porträts, die zeigen, wer Sie sind und wie Sie arbeiten.',
     frame: 'cinema',
     order: ['intro', 'distinction', 'offerings', 'approach', 'applications', 'process', 'deliverables', 'media', 'cross', 'faq'],
     hero: {
       title: 'Unternehmensfilme und Markenfilme, die zeigen, wer Sie sind.',
       intro:
-        'Wir konzipieren und produzieren Filme über Unternehmen, Marken und die Menschen, die sie prägen. Vom kurzen Porträt bis zur dokumentarischen Produktion über mehrere Drehtage, mit sorgfältiger Dramaturgie, durchdachter Bildsprache und sauberem Ton.',
+        'Wir konzipieren und produzieren Filme über Unternehmen, Marken und die Menschen, die sie prägen. Vom kurzen Porträt bis zur Produktion über mehrere Drehtage, mit sorgfältiger Dramaturgie, durchdachter Bildsprache und sauberem Ton.',
       ctaLabel: 'Filmprojekt besprechen',
     },
     intro: {
@@ -82,15 +82,6 @@ export const STUDIO_SERVICES: StudioService[] = [
           items: [
             { title: 'Founder Stories', desc: 'Gründerinnen und Gründer erzählen, warum es das Unternehmen gibt und wohin es gehen soll. Ein Format, das auf Interview und Beobachtung aufbaut.' },
             { title: 'Executive Portraits', desc: 'Kurze Porträts von Geschäftsleitungen und Fachpersonen für Website, Medienarbeit und interne Kommunikation.' },
-            { title: 'Customer Success Stories und Testimonial-Filme', desc: 'Kundinnen und Kunden schildern in eigenen Worten, wie die Zusammenarbeit verlaufen ist. Wir führen das Interview, die Aussagen bleiben ihre.' },
-            { title: 'Interviewbasierte Produktionen', desc: 'Filme, die vollständig auf Gesprächen aufbauen. Wir bereiten die Interviews vor, führen sie und bauen aus den Antworten eine Dramaturgie.' },
-          ],
-        },
-        {
-          label: 'Dokumentarisch',
-          items: [
-            { title: 'Unternehmensdokumentationen', desc: 'Ein Bauprojekt, eine Produktionslinie, eine Saison oder ein Wandel im Unternehmen, über längere Zeit begleitet und als Film erzählt.' },
-            { title: 'Dokumentarisches Storytelling', desc: 'Beobachtende Aufnahmen statt gestellter Szenen. Wir drehen, was tatsächlich passiert, und finden die Geschichte im Schnitt.' },
           ],
         },
       ],
@@ -148,6 +139,7 @@ export const STUDIO_SERVICES: StudioService[] = [
       intro: 'Ein Unternehmensfilm steht für sich. Wenn Sie möchten, unterstützen andere Bereiche bei der Verbreitung oder der Einbindung.',
       items: [
         { to: 'marketing', href: '/marketing', title: 'Verbreitung mit Marketing', desc: 'Wenn der Film über Ihre eigenen Kanäle hinaus gesehen werden soll, plant Marketing die Verbreitung über Social Media und Werbung.' },
+        { to: 'studios', href: '/studios/dokumentarische-unternehmensfilme', title: 'Documentaries & Interviews', desc: 'Dokumentarische Unternehmensfilme, Interviews und Kundengeschichten, die einer Person oder einer Entwicklung folgen.' },
         { to: 'studios', href: '/studios/fotografie-social-content', title: 'Fotos vom selben Dreh', desc: 'Porträts und Bilder aus dem Betrieb, am selben Tag aufgenommen, für Website und Medienarbeit.' },
         { to: 'media', href: '/media/personal-branding', title: 'Founder Stories als Teil einer Personenmarke', desc: 'Wenn Gründer oder Geschäftsleitung als Person sichtbar werden sollen, verbindet Personal Branding Film, Foto und Redaktion.' },
       ],
@@ -170,7 +162,7 @@ export const STUDIO_SERVICES: StudioService[] = [
     seo: {
       title: 'Unternehmensfilm, Imagefilm & Markenfilm | performanceboost Studios',
       description:
-        'Unternehmensfilme, Imagefilme und Markenfilme aus Graubünden für die Schweiz: Konzeption, Interviews, Dreh und Postproduktion, vom Porträt bis zur Dokumentation.',
+        'Unternehmensfilme, Imagefilme und Markenfilme aus Graubünden für die Schweiz: Konzeption, Dreh und Postproduktion, vom Porträt bis zum Markenfilm.',
       serviceType: 'Unternehmensfilm',
       keywords: ['Unternehmensfilm', 'Imagefilm', 'Markenfilm', 'Corporate Film', 'Filmproduktion Schweiz', 'Filmproduktion Graubünden'],
     },

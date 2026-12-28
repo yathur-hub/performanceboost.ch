@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./styles/system.css";
+@import "./styles/documentaries.css";
 
 @theme {
   /* Motion: Standard für alle transition-* Klassen (siehe Motion-System unten) */
