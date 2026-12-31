@@ -4,6 +4,7 @@
  * Alle CTAs öffnen das Overlay; resolveFlow liefert auf diesem Pfad die Strecke `analyse` (src/data/leadFlows.ts).
  */
 import React from 'react';
+import Link from '../components/Link';
 import { Check, X } from 'lucide-react';
 import { Breadcrumb, Container, CtaButton, FaqList, SectionHeading } from '../components/bp/Blocks';
 import { LeadCtaSection } from '../components/bp/Conversion';
@@ -216,6 +217,11 @@ export default function PerformanceAnalysisView() {
             ))}
           </ol>
           <p className="text-body text-slate-700 leading-relaxed max-w-3xl">{NEXT_OPTIONS.outro}</p>
+          <p className="text-body-sm text-slate-600 leading-relaxed max-w-3xl">
+            Die Performance-Analyse ist die erste Stufe unserer Zusammenarbeitsmodelle, das Growth Assessment. Wie es danach weitergehen kann,
+            zeigt die Seite{' '}
+            <Link href="/wachstumsabteilung" className="font-semibold text-accent-strong hover:text-white underline underline-offset-4">Externe Wachstumsabteilung</Link>.
+          </p>
         </Container>
       </section>
 

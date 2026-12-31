@@ -66,7 +66,7 @@ export default function AboutView({ onNavigate }: AboutViewProps) {
             transition={{ duration: DURATIONS.slow, ease: PREMIUM_EASE, delay: 0.1 }}
             className="text-4xl sm:text-6xl font-display font-semibold text-slate-950 tracking-tight leading-[1.1]"
           >
-            Wir entwickeln Strategien und setzen sie selbst um.
+            Wir führen Wachstum, vom Plan bis zur Umsetzung.
           </motion.h1>
           
           <motion.p 
@@ -75,7 +75,7 @@ export default function AboutView({ onNavigate }: AboutViewProps) {
             transition={{ duration: DURATIONS.slow, ease: PREMIUM_EASE, delay: 0.2 }}
             className="text-slate-500 text-sm sm:text-base max-w-xl mx-auto leading-relaxed font-semibold"
           >
-            {BRAND.descriptions.standard} Gegründet und geführt wird es von Yathur Nathan, Marketingfachmann mit eidgenössischem Fachausweis.
+            {BRAND.descriptions.short} Gegründet und geführt wird performanceboost von Yathur Nathan, Marketingfachmann mit eidgenössischem Fachausweis.
           </motion.p>
         </div>
       </section>
@@ -85,7 +85,7 @@ export default function AboutView({ onNavigate }: AboutViewProps) {
         <div 
           className="space-y-6"
         >
-          <h2 className="text-2.5xl sm:text-3xl font-display font-semibold text-slate-950 tracking-tight leading-snug">Warum Beratung und Umsetzung zusammengehören.</h2>
+          <h2 className="text-2.5xl sm:text-3xl font-display font-semibold text-slate-950 tracking-tight leading-snug">Warum es eine externe Wachstumsabteilung braucht.</h2>
           <p className="text-xs text-slate-550 leading-relaxed font-semibold">
             {BRAND.descriptions.long[0]}
           </p>
@@ -112,12 +112,12 @@ export default function AboutView({ onNavigate }: AboutViewProps) {
 
             <div className="pb-4 border-b border-slate-100 flex justify-between items-center">
               <span className="text-xs text-slate-500 font-semibold">Schwerpunkt</span>
-              <span className="text-xs font-mono font-bold text-[#686CFA] text-right">Marketing · Studios · Media · Technology</span>
+              <span className="text-xs font-mono font-bold text-[#686CFA] text-right">Externe Wachstumsabteilung</span>
             </div>
 
             <div className="flex justify-between items-center">
               <span className="text-xs text-slate-500 font-semibold">Arbeitsweise</span>
-              <span className="text-xs font-mono font-bold text-emerald-600 text-right">Einzeln oder bereichsübergreifend</span>
+              <span className="text-xs font-mono font-bold text-emerald-600 text-right">Laufend oder als Projekt</span>
             </div>
           </div>
         </div>
@@ -173,9 +173,9 @@ export default function AboutView({ onNavigate }: AboutViewProps) {
       {/* GESCHÄFTSBEREICHE */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="space-y-3 max-w-3xl">
-          <h2 className="text-2xl sm:text-3.5xl font-display font-semibold text-slate-900 tracking-tight">Die vier Geschäftsbereiche</h2>
+          <h2 className="text-2xl sm:text-3.5xl font-display font-semibold text-slate-900 tracking-tight">Die Kompetenzen dahinter</h2>
           <p className="text-body text-slate-600 leading-relaxed">
-            Die Bereiche sind Teile desselben Unternehmens, keine eigenen Gesellschaften. Sie arbeiten eigenständig und bei Bedarf im selben Projekt.
+            Marketing, Studios, Media und Technology sind Teile desselben Unternehmens, keine eigenen Gesellschaften. Sie arbeiten eigenständig und bei Bedarf im selben Projekt.
           </p>
         </div>
         <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">

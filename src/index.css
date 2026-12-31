@@ -407,10 +407,6 @@ a:hover > .link-underline, a:focus-visible > .link-underline, a[aria-current='pa
 .menu-accordion > * { min-height: 0; overflow: hidden; }
 .menu-accordion:not(.is-open) > * { visibility: hidden; transition: visibility 0s linear var(--dur-accordion); }
 .menu-accordion.is-open > * { visibility: visible; }
-@media (min-width: 768px) {
-  .menu-accordion { grid-template-rows: 1fr; opacity: 1; }
-  .menu-accordion > * { overflow: visible; visibility: visible !important; }
-}
 
 /* ---------- FAQ (<details>) ---------- */
 details > summary { transition: color var(--dur-link) var(--ease-out); }

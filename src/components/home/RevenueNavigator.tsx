@@ -370,7 +370,7 @@ export const RevenueNavigator: React.FC<RevenueNavigatorProps> = ({ onNavigate, 
 
         <div className="flex items-center gap-4">
           {/* 3-Step Progress Indicators */}
-          <div className="flex items-center gap-2" role="progressbar" aria-valuenow={currentStep} aria-valuemin={1} aria-valuemax={3}>
+          <div className="flex items-center gap-2" role="progressbar" aria-label="Fortschritt der Fragen" aria-valuenow={currentStep} aria-valuemin={1} aria-valuemax={3}>
             <span className="sr-only">Schritt {currentStep} von 3</span>
             <div className="flex items-center gap-1.5">
               {[1, 2, 3].map((stepNumber) => {

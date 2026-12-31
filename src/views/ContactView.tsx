@@ -71,7 +71,7 @@ export default function ContactView() {
             transition={{ duration: DURATIONS.slow, ease: PREMIUM_EASE, delay: 0.2 }}
             className="text-slate-600 sm:text-slate-500 text-[15px] sm:text-base max-w-xl mx-auto leading-relaxed font-normal sm:font-semibold animate-fadeIn"
           >
-            Wählen Sie zuerst, worum es geht: Marketing, eine Film- oder Fotoproduktion, Technologie oder ein Projekt über mehrere Bereiche. Sie erhalten innert eines Arbeitstags eine persönliche Antwort. Redaktionelle Anliegen und Medienanfragen nehmen wir per E-Mail entgegen.
+            Wählen Sie zuerst, worum es geht, ob um Ihr Wachstum insgesamt oder um ein einzelnes Projekt in Marketing, Film und Foto oder Technologie. Sie erhalten innert eines Arbeitstags eine persönliche Antwort. Redaktionelle Anliegen und Medienanfragen nehmen wir per E-Mail entgegen.
           </motion.p>
         </div>
       </section>

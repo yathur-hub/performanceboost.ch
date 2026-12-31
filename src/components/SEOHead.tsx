@@ -8,6 +8,7 @@ import { SITE } from '../config/site';
 import type { ParsedRoute } from '../lib/routes';
 import { isAreaId, getArea, servicesOf } from '../data/serviceAreas';
 import { BRAND, DIVISIONS, divisionOfService, getDivision, isDivisionId } from '../data/divisions';
+import { DEPARTMENT_PAGE, FIELDS_PAGE, GROWTH_FIELDS } from '../data/growth';
 import { getStudioService, isStudioServiceSlug } from '../data/studioServices';
 import { DOCUMENTARIES } from '../data/documentaries';
 import { getMediaService, isMediaServiceSlug } from '../data/mediaServices';
@@ -34,6 +35,9 @@ const ORGANIZATION = {
   slogan: BRAND.claim,
   description: BRAND.descriptions.standard,
   knowsAbout: [
+    'Externe Wachstumsabteilung',
+    'Wachstumsstrategie',
+    'Vertriebsentwicklung',
     'Marketingstrategie',
     'Performance Marketing',
     'Google Ads',
@@ -184,7 +188,7 @@ export function buildMeta(route: ParsedRoute): Meta {
                     areaServed: { '@type': 'Country', name: 'Schweiz' },
                   },
                 ]),
-            crumbList([HOME_CRUMB, { name: 'Geschäftsbereiche', url: `${SITE.baseUrl}/leistungen` }, { name: d.label, url }]),
+            crumbList([HOME_CRUMB, { name: 'Leistungen', url: `${SITE.baseUrl}/leistungen` }, { name: d.label, url }]),
             faqPage(url, d.faq),
           ],
         },
@@ -493,7 +497,7 @@ export function buildMeta(route: ParsedRoute): Meta {
     case 'about': {
       const title = 'Über uns: Yathur Nathan und das Unternehmen | performanceboost';
       const description =
-        'Inhabergeführt in Fläsch (GR): performanceboost verbindet Marketing, Vertrieb und Technologie mit eigener Umsetzung. Gründer Yathur Nathan, vier Geschäftsbereiche.';
+        'Inhabergeführt in Fläsch (GR): performanceboost führt Marketing, Vertrieb und Technologie als externe Wachstumsabteilung. Gründer Yathur Nathan.';
       return {
         ...base,
         title,
@@ -504,7 +508,7 @@ export function buildMeta(route: ParsedRoute): Meta {
     case 'kontakt': {
       const title = 'Kontakt & Erstgespräch | performanceboost';
       const description =
-        'Projektanfragen für Marketing, Film und Foto, Technologie oder mehrere Bereiche. Persönliche Antwort innert eines Arbeitstags. Redaktionelle Anliegen per E-Mail.';
+        'Laufende Zusammenarbeit oder einzelnes Projekt in Marketing, Film und Technologie: Persönliche Antwort innert eines Arbeitstags. Redaktionelle Anliegen per E-Mail.';
       return { ...base, title, description, schema: webPage('ContactPage', url, title, description) };
     }
     case 'impressum':
@@ -593,6 +597,55 @@ export function buildMeta(route: ParsedRoute): Meta {
       const title = 'Werkzeuge: MarTech, Daten und KI im Einsatz | performanceboost';
       const description = 'Die Werkzeuge, mit denen Yathur Nathan arbeitet, von HubSpot, Google Ads und GA4 über Server-Side Tagging bis zu n8n, Windmill und KI-Agenten.';
       return { ...base, title, description, schema: webPage('WebPage', url, title, description) };
+    }
+    case 'wachstumsabteilung': {
+      const { title, description } = DEPARTMENT_PAGE.seo;
+      return {
+        ...base,
+        title,
+        description: truncate(description),
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            { ...webPage('WebPage', url, title, description), '@context': undefined, about: { '@id': `${url}#service` } },
+            {
+              '@type': 'Service',
+              '@id': `${url}#service`,
+              name: 'Externe Wachstumsabteilung',
+              serviceType: 'Externe Wachstumsabteilung',
+              description: DEPARTMENT_PAGE.hero.intro,
+              url,
+              provider: { '@id': ORG_ID },
+              areaServed: { '@type': 'Country', name: 'Schweiz' },
+              audience: { '@type': 'BusinessAudience', name: 'Etablierte Schweizer KMU' },
+            },
+            crumbList([HOME_CRUMB, { name: 'Externe Wachstumsabteilung', url }]),
+            faqPage(url, DEPARTMENT_PAGE.faq),
+          ],
+        },
+      };
+    }
+    case 'wachstumsfelder': {
+      const { title, description } = FIELDS_PAGE.seo;
+      return {
+        ...base,
+        title,
+        description: truncate(description),
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              ...webPage('CollectionPage', url, title, description),
+              '@context': undefined,
+              mainEntity: {
+                '@type': 'ItemList',
+                itemListElement: GROWTH_FIELDS.map((f, i) => ({ '@type': 'ListItem', position: i + 1, name: f.title, url: `${url}#${f.id}` })),
+              },
+            },
+            crumbList([HOME_CRUMB, { name: 'Wachstumsfelder', url }]),
+          ],
+        },
+      };
     }
     case 'ansatz': {
       const title = 'Arbeitsweise: so laufen Projekte ab | performanceboost';

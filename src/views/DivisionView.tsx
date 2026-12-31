@@ -25,6 +25,7 @@ import { BrandVisual } from '../components/BrandVisual';
 import { VISUAL_BY_DIVISION } from '../components/Visual3D';
 import { RevenueSystemGraphic } from '../components/home/RevenueSystemGraphic';
 import Link from '../components/Link';
+import { FieldContext } from '../components/growth/FieldContext';
 import { SITE } from '../config/site';
 import { trackEvent } from '../lib/analytics';
 
@@ -49,7 +50,7 @@ export default function DivisionView({ id }: { id: DivisionId }) {
       {/* HERO */}
       <section className="pt-36 md:pt-40 pb-4 bg-surface/60 division-hero">
         <Container className="space-y-7">
-          <Breadcrumb items={[{ label: 'Startseite', href: '/' }, { label: 'Geschäftsbereiche', href: '/leistungen' }, { label: d.label }]} />
+          <Breadcrumb items={[{ label: 'Startseite', href: '/' }, { label: 'Leistungen', href: '/leistungen' }, { label: d.label }]} />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="hero-enter lg:col-span-8 max-w-4xl space-y-6">
               <p className="inline-flex items-center gap-3">
@@ -463,6 +464,9 @@ export default function DivisionView({ id }: { id: DivisionId }) {
           </ul>
         </Container>
       </section>
+
+      {/* EINORDNUNG IN DIE WACHSTUMSABTEILUNG: bewusst nicht bei Media (redaktionelle Unabhängigkeit) */}
+      {!isMedia && <FieldContext />}
 
       {/* ABSCHLUSS */}
       {isMedia ? <MediaContact d={d} /> : <LeadCtaSection formLocation={`bereich_${id}`} title={d.cta.title} intro={d.cta.text} ctaLabel={d.cta.label} visual={VISUAL_BY_DIVISION[id]} />}

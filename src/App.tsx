@@ -23,6 +23,8 @@ const ToolsView = lazyView(() => import('./views/ToolsView'));
 const LabView = lazyView(() => import('./views/LabView'));
 const ApproachView = lazyView(() => import('./views/ApproachView'));
 const PerformanceAnalysisView = lazyView(() => import('./views/PerformanceAnalysisView'));
+const GrowthDepartmentView = lazyView(() => import('./views/GrowthDepartmentView'));
+const GrowthFieldsView = lazyView(() => import('./views/GrowthFieldsView'));
 const DivisionView = lazyView(() => import('./views/DivisionView'));
 const ServicePageView = lazyView(() => import('./views/ServicePageView'));
 const DocumentariesView = lazyView(() => import('./views/DocumentariesView'));
@@ -65,6 +67,8 @@ const VIEW_PRELOAD: Partial<Record<string, () => Promise<void>>> = {
   labor: LabView.preload,
   ansatz: ApproachView.preload,
   performance_analyse: PerformanceAnalysisView.preload,
+  wachstumsabteilung: GrowthDepartmentView.preload,
+  wachstumsfelder: GrowthFieldsView.preload,
   leistungen: ServicesView.preload,
   ressourcen: ResourcesView.preload,
   about: AboutView.preload,
@@ -134,6 +138,17 @@ function restoreScroll(y: number) {
   attempt();
 }
 
+/** Zu einem Abschnitt der Seite scrollen (Links mit Anker aus Menü und Karten), auch wenn die Seite erst nachlädt. */
+function scrollToAnchor(id: string, smooth = false) {
+  const start = performance.now();
+  const attempt = () => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: smooth && !reducedMotion() ? 'smooth' : 'instant', block: 'start' });
+    else if (performance.now() - start < 3000) requestAnimationFrame(attempt);
+  };
+  requestAnimationFrame(attempt);
+}
+
 function AppContent() {
   const { openContactModal } = useContactModal();
   const [currentPath, setCurrentPath] = useState<string>(() => {
@@ -158,6 +173,7 @@ function AppContent() {
     window.addEventListener('pagehide', onHide);
     const saved = readScroll()[historyKey.current!];
     if (saved) restoreScroll(saved);
+    else if (window.location.hash.length > 1) scrollToAnchor(decodeURIComponent(window.location.hash.slice(1)));
     return () => window.removeEventListener('pagehide', onHide);
   }, []);
 
@@ -206,26 +222,32 @@ function AppContent() {
     };
   }, [openContactModal]);
 
-  const handleNavigate = (path: string) => {
+  const handleNavigate = (target: string) => {
+    // Interne Links dürfen einen Anker enthalten (/wachstumsfelder#vertrieb); die Route selbst kennt nur den Pfad
+    const [path, anchor] = target.startsWith('#') ? [target, ''] : target.split('#');
     if (path === '/kontakt' || path === '#kontakt') {
       // Alle Kontakt-CTAs öffnen das Overlay mit der Formularstrecke der aktuellen Seite
       openContactModal();
       return;
     }
     if (path === window.location.pathname) {
-      window.scrollTo({ top: 0, behavior: reducedMotion() ? 'instant' : 'smooth' });
+      if (anchor) {
+        window.history.replaceState(window.history.state, '', target);
+        scrollToAnchor(anchor, true);
+      } else window.scrollTo({ top: 0, behavior: reducedMotion() ? 'instant' : 'smooth' });
       return;
     }
     saveScroll(historyKey.current);
     const key = newKey();
     historyKey.current = key;
-    window.history.pushState({ k: key }, '', path);
+    window.history.pushState({ k: key }, '', target);
     preloadRoute(path).then(() => {
       if (window.location.pathname !== path) return; // inzwischen weiternavigiert
       usedViewTransition.current = runPageTransition(() => {
         setCurrentPath(path);
         window.scrollTo({ top: 0, behavior: 'instant' });
       });
+      if (anchor) scrollToAnchor(anchor);
     });
   };
 
@@ -241,7 +263,7 @@ function AppContent() {
 
       {/* Main responsive viewport routing */}
       <main className="flex-grow overflow-hidden relative">
-        <Suspense fallback={<div className="min-h-[80vh]" aria-busy="true" />}>
+        <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
           <div
             key={parsed.view + (parsed.slug || '') + (parsed.subSection || '')}
             className={`w-full flex flex-col ${!firstRender.current && !usedViewTransition.current ? 'page-enter' : ''}`}
@@ -288,6 +310,8 @@ function AppContent() {
             {parsed.view === 'labor' && <LabView />}
             {parsed.view === 'ansatz' && <ApproachView />}
             {parsed.view === 'performance_analyse' && <PerformanceAnalysisView />}
+            {parsed.view === 'wachstumsabteilung' && <GrowthDepartmentView />}
+            {parsed.view === 'wachstumsfelder' && <GrowthFieldsView />}
             {parsed.view === 'leistungen' && (
               <ServicesView currentSlug={parsed.slug} onNavigate={handleNavigate} />
             )}

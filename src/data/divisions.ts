@@ -1,8 +1,8 @@
 /**
  * Geschäftsbereiche der Dachmarke performanceboost (Neupositionierung 12/2026, docs/dachmarke/01-konzept.md).
  *
- * Markenarchitektur: performanceboost ist die Unternehmensmarke. Darunter stehen vier gleichwertige Geschäftsbereiche,
- * die einzeln beauftragt werden können und bei Bedarf in einem Projekt zusammenarbeiten:
+ * Markenarchitektur: performanceboost ist die Unternehmensmarke und positioniert sich als externe Wachstumsabteilung
+ * (src/data/growth.ts). Die vier Bereiche sind deren operative Kompetenzen, bleiben aber eigenständig und einzeln buchbar:
  *   Marketing · Studios · Media · Technology
  * KI, Automatisierung und Agenten sind Methoden innerhalb der Bereiche (vor allem Technology und Marketing),
  * nicht mehr die Identität der Marke.
@@ -51,6 +51,8 @@ export interface Division {
   cardDesc: string;
   /** Ausgewählte Kernleistungen für Karten und Menü (Kurztitel). */
   highlights: string[];
+  /** Rolle als operative Kompetenz der externen Wachstumsabteilung (Startseite, Mega-Menü). Media: ohne Verkaufsbezug. */
+  competence: string;
   /** `lines`: Headline in Zeilen (z. B. englischer Claim eines Bereichs), sonst wird `title` als H1 verwendet. */
   hero: { title: string; intro: string; lines?: string[]; lang?: 'en' };
   positioning: { title: string; paragraphs: string[] };
@@ -88,6 +90,7 @@ export const DIVISIONS: Division[] = [
     cardDesc:
       'Strategie, Kampagnen, Suchmaschinen und Landingpages für Unternehmen, die planbar neue Kunden gewinnen möchten. Gemessen wird bis zur Anfrage und zum Auftrag, nicht bis zum Klick.',
     highlights: ['Marketing- und Go-to-Market-Strategie', 'Google, Meta und LinkedIn Ads', 'SEO und GEO', 'Landingpages und Conversion', 'Tracking und Attribution'],
+    competence: 'Nachfrage, Marktbearbeitung und Kundengewinnung',
     hero: {
       title: 'Marketing, das sich an Anfragen und Aufträgen messen lässt.',
       intro:
@@ -199,6 +202,7 @@ export const DIVISIONS: Division[] = [
     cardDesc:
       'Filme, Videos und Fotos für Unternehmen, Marken und Menschen. Für Kampagnen ebenso wie für eigenständige Projekte, bei denen Wirkung und Haltung wichtiger sind als Klicks.',
     highlights: ['Corporate & Brand Films', 'Commercials & Produktvideos', 'Employer Branding & Recruiting', 'Fotografie & Social Content', 'Konzeption und Postproduktion'],
+    competence: 'Markenwirkung und kreative Umsetzung',
     hero: {
       title: 'Filme und Bilder, die zeigen, wofür ein Unternehmen steht.',
       intro:
@@ -303,6 +307,7 @@ export const DIVISIONS: Division[] = [
     cardDesc:
       'Recherchierte Inhalte, redaktionelle Medienformate und Personal Branding für Unternehmer und Experten. Von der Recherche und Konzeption bis zur professionellen Produktion und Veröffentlichung.',
     highlights: ['Personal Branding & Thought Leadership', 'Recherche & Redaktion', 'Reportagen & Dokumentationen', 'Publishing & Medienformate', 'Redaktionelle Qualitätsstandards'],
+    competence: 'Redaktionelle Kompetenz, Relevanz und Autorität',
     hero: {
       title: 'Content with substance.',
       lines: ['Content with', 'substance.'],
@@ -421,6 +426,7 @@ export const DIVISIONS: Division[] = [
     cardDesc:
       'CRM, Vertriebsprozesse, Automatisierung, Integration, Webentwicklung und KI, verbunden zu Systemen, die im Alltag halten. Wir wählen die einfachste Technik, die zuverlässig funktioniert.',
     highlights: ['CRM und HubSpot', 'Sales und Revenue Operations', 'Prozessautomatisierung', 'Integration und Webentwicklung', 'KI-Integration und Agenten'],
+    competence: 'Vertriebsinfrastruktur, Daten, Systeme und Automatisierung',
     hero: {
       title: 'Systeme, die zusammenarbeiten und im Alltag halten.',
       intro:
@@ -578,10 +584,9 @@ export const COLLABORATION_EXAMPLES: { title: string; desc: string; divisions: D
 ];
 
 /**
- * Zentrale Markentexte der Dachmarke (Single Source of Truth). Claim, Hero und Beschreibungen sind vom Inhaber
- * freigegeben (06.12.2026) und werden nicht abgewandelt. Seitenspezifische Texte und SEO-Daten bleiben in ihren Dateien.
- * Die kommerzielle Kernbotschaft betrifft Marketing, Vertrieb und Technologie. Media (Redaktion & Medienformate) wird darin bewusst
- * nicht als Mittel zur Kundengewinnung genannt.
+ * Zentrale Markentexte (Single Source of Truth). Der Claim ist vom Inhaber freigegeben und wird nicht abgewandelt.
+ * Kategorie seit der Neupositionierung: externe Wachstumsabteilung (docs/wachstumsabteilung/01-strategie.md).
+ * Media (Redaktion & Medienformate) wird darin bewusst nicht als Mittel zur Kundengewinnung genannt.
  */
 export const BRAND = {
   name: 'performanceboost',
@@ -589,35 +594,37 @@ export const BRAND = {
   claim: 'Engineering business growth.',
   /** Zeilen der Hero-Headline (responsiv umbrechbar). */
   claimLines: ['Engineering', 'business growth.'],
-  /** Hero-Subheadline der Startseite, exakt wie freigegeben. */
+  /** Einordnung direkt unter dem Claim: sagt in einer Zeile, was performanceboost ist. */
+  category: 'Die externe Wachstumsabteilung für ambitionierte Unternehmen.',
+  /** Hero-Subheadline der Startseite. */
   heroSubheadline:
-    'performanceboost verbindet Marketing, Vertrieb und Technologie mit eigener kreativer und technischer Umsetzungskompetenz. Von der strategischen Positionierung über die Content-Produktion und Kundengewinnung bis zur Entwicklung vernetzter Systeme und effizienter Geschäftsprozesse.',
+    'Wir übernehmen den strategischen Aufbau und die operative Weiterentwicklung Ihrer Wachstumsaktivitäten, von der Marktbearbeitung und Kundengewinnung über den Vertrieb bis zu den Technologien und Prozessen dahinter. Integriert in Ihr Unternehmen und ausgerichtet auf Ihre Geschäftsziele.',
   descriptions: {
     /** Ca. 25 Wörter. */
     short:
-      'performanceboost verbindet Marketing, Vertrieb und Technologie mit eigener kreativer und technischer Umsetzung. Ein inhabergeführtes Unternehmen aus Graubünden, das Strategien entwickelt und selbst realisiert.',
+      'performanceboost ist die externe Wachstumsabteilung für etablierte Schweizer Unternehmen. Strategie, Marketing, Vertrieb und Technologie werden an einer Stelle geplant, umgesetzt und weiterentwickelt.',
     /** Ca. 65 Wörter. Auch für strukturierte Daten (Organization.description). */
     standard:
-      'performanceboost verbindet Marketing, Vertrieb und Technologie mit eigener kreativer und technischer Umsetzungskompetenz. Wir entwickeln Positionierung und Marketingstrategie, produzieren Filme und Fotos, gewinnen Kunden über Kampagnen und Suchmaschinen und bauen CRM, Websites, Software und automatisierte Abläufe. Das inhabergeführte Unternehmen aus Graubünden begleitet Vorhaben von der Planung bis in den laufenden Betrieb und setzt selbst um, was es empfiehlt.',
+      'performanceboost arbeitet als externe Wachstumsabteilung für etablierte Schweizer Unternehmen. Wir planen, wie ein Unternehmen wachsen soll, und setzen die Massnahmen in Marketing, Vertrieb, Marke und Technologie selbst um. Grundlage sind gemeinsam vereinbarte Geschäftsziele, die wir laufend überprüfen. Einzelne Leistungen wie Kampagnen, Filme oder ein CRM lassen sich auch unabhängig davon beauftragen. Das Unternehmen ist inhabergeführt und hat seinen Sitz in Graubünden.',
     /** Ca. 150 Wörter, in zwei Absätzen. */
     long: [
-      'performanceboost ist ein inhabergeführtes Schweizer Unternehmen mit Sitz in Fläsch, Graubünden. Es verbindet Marketing, Vertrieb und Technologie mit eigener kreativer und technischer Umsetzungskompetenz. Wir beraten zu Positionierung, Kundengewinnung und Digitalisierung und setzen die Massnahmen selbst um, von Kampagnen und Landingpages über Filme und Fotos bis zu CRM, Websites, Software, Datenauswertungen und automatisierten Abläufen.',
-      'Dafür gibt es vier Geschäftsbereiche. Marketing verantwortet Marktbearbeitung und Kundengewinnung, Studios Film, Fotografie und Content-Produktion, Technology CRM, Software, Integration, Daten und KI. Media entwickelt recherchierte Inhalte, redaktionelle Medienformate und Personenmarken. Jeder Bereich lässt sich einzeln beauftragen. Wenn ein Vorhaben mehr braucht, arbeiten die Bereiche im selben Projekt zusammen, mit einer Ansprechperson von der Planung bis zur laufenden Weiterentwicklung.',
+      'Viele Unternehmen könnten schneller wachsen, wenn jemand Marketing, Vertrieb und Systeme gemeinsam führen würde. Eine eigene Abteilung dafür ist für ein KMU oft zu gross, und mehrere einzelne Dienstleister lösen das Problem nicht, weil sie wiederum jemand koordinieren muss. performanceboost übernimmt diese Aufgabe als externe Wachstumsabteilung. Wir planen mit der Geschäftsleitung, setzen Prioritäten und führen die Umsetzung.',
+      'Die Arbeit machen wir selbst, mit vier Kompetenzen unter einem Dach. Marketing verantwortet Marktbearbeitung und Kundengewinnung, Studios Film, Fotografie und kreative Umsetzung, Technology CRM, Software, Daten und Automatisierung. Media entwickelt recherchierte Inhalte und Personenmarken und bleibt in eigenen Formaten redaktionell unabhängig. Jede Kompetenz lässt sich auch einzeln beauftragen, etwa für einen Film oder ein CRM-Projekt.',
     ],
     /** Footer, kompakt. */
-    footer: 'Marketing, Vertrieb und Technologie mit eigener kreativer und technischer Umsetzung. Inhabergeführt in Graubünden.',
+    footer: 'Externe Wachstumsabteilung für etablierte Unternehmen. Inhabergeführt in Graubünden.',
   },
   /** Social-Vorschau der Startseite (Open Graph, X/Twitter). */
   social: {
     title: 'Engineering business growth. | performanceboost',
     description:
-      'Wir verbinden Marketing, Vertrieb und Technologie mit eigener kreativer und technischer Umsetzungskompetenz. Von der Strategie bis zur operativen Realisierung.',
+      'Die externe Wachstumsabteilung für ambitionierte Unternehmen. Strategie, Marketing, Vertrieb und Technologie, an einer Stelle geplant und umgesetzt.',
   },
   /** SEO der Startseite. */
   homeSeo: {
-    title: 'performanceboost | Marketing, Vertrieb & Technologie',
+    title: 'performanceboost | Externe Wachstumsabteilung für KMU',
     description:
-      'performanceboost verbindet Marketing, Vertrieb und Technologie. Von der Strategie über Content-Produktion und Kundengewinnung bis zur technischen Umsetzung.',
+      'performanceboost plant und führt Marketing, Vertrieb und Technologie als externe Wachstumsabteilung für Schweizer KMU. Einzelne Projekte sind weiterhin direkt buchbar.',
   },
   /** Kurzdefinition (Organisation, Antworten von Suchmaschinen und KI-Assistenten). */
   get definition() {
