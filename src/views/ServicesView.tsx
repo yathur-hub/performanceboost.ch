@@ -13,6 +13,9 @@ import { readRememberedResult } from '../data/problemFinder';
 import { relatedServices } from '../data/serviceAreas';
 import { DIVISIONS, SERVICE_DIVISION, divisionOfService } from '../data/divisions';
 import { DivisionMark } from '../components/divisions/DivisionMark';
+import { DivisionCollaboration } from '../components/divisions/DivisionCollaboration';
+import { FieldContext } from '../components/growth/FieldContext';
+import { SERVICE_FIELD } from '../data/growth';
 import { PHASES } from '../data/approach';
 import Link from '../components/Link';
 import { Breadcrumb, TeaserCard } from '../components/bp/Blocks';
@@ -482,6 +485,8 @@ export default function ServicesView({ currentSlug, onNavigate }: ServicesViewPr
           </section>
 
 
+          {SERVICE_FIELD[service.slug] && <FieldContext field={SERVICE_FIELD[service.slug]} />}
+
           {/* ANFRAGE (eingebettetes Formular) */}
           <LeadCtaSection
             title={extendedContent.cta.headline}
@@ -509,7 +514,7 @@ export default function ServicesView({ currentSlug, onNavigate }: ServicesViewPr
             Leistungen der vier Geschäftsbereiche
           </h1>
           <p className="text-slate-500 text-body-lg max-w-2xl mx-auto leading-relaxed font-medium">
-            Marketing, Studios, Media und Technology lassen sich einzeln beauftragen und bei Bedarf in einem Projekt verbinden. Hier finden Sie alle Leistungen auf einen Blick, sortiert nach Geschäftsbereich.
+            Jede Leistung lässt sich einzeln beauftragen. Zusammen bilden Marketing, Studios, Media und Technology die Kompetenzen, mit denen wir als externe Wachstumsabteilung arbeiten.
           </p>
         </div>
       </section>
@@ -615,6 +620,10 @@ export default function ServicesView({ currentSlug, onNavigate }: ServicesViewPr
           );
         })}
       </section>
+
+      <FieldContext />
+
+      <DivisionCollaboration />
 
       {/* ERGEBNIS-PAKETE (statt Kombinationen von Tätigkeiten) */}
       <section className="bg-canvas/50 border-y border-line/30 py-16 md:py-32 animate-fadeIn">

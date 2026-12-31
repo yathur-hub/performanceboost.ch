@@ -1,5 +1,5 @@
 /**
- * Footer: Marke + Claim · Geschäftsbereiche (Marketing, Studios, Media, Technology) · Wissen · Unternehmen · Kontakt.
+ * Footer: Marke + Claim · Wachstum (Abteilung, Felder, Analyse) · Kompetenzen (vier Bereiche) · Insights · Unternehmen und Kontakt.
  * Einzelleistungen sind bewusst nicht im Footer; sie sind über die Bereichsseiten und /leistungen verlinkt.
  */
 import React from 'react';
@@ -11,10 +11,17 @@ interface FooterProps {
   onNavigate: (path: string) => void;
 }
 
+const GROWTH_LINKS = [
+  { href: '/wachstumsabteilung', label: 'Externe Wachstumsabteilung' },
+  { href: '/wachstumsfelder', label: 'Wachstumsfelder' },
+  { href: '/performance-analyse', label: 'Performance-Analyse' },
+  { href: '/referenzen', label: 'Referenzen' },
+  { href: '/loesungen', label: 'Lösungen nach Branche' },
+];
+
 const SERVICE_LINKS = [
   ...DIVISIONS.map((d) => ({ href: d.path, label: d.label })),
   { href: '/leistungen', label: 'Alle Leistungen' },
-  { href: '/loesungen', label: 'Lösungen nach Branche' },
 ];
 
 const KNOWLEDGE_LINKS = [
@@ -27,9 +34,7 @@ const KNOWLEDGE_LINKS = [
 
 const COMPANY_LINKS = [
   { href: '/ueber-uns', label: 'Über uns' },
-  { href: '/performance-analyse', label: 'Performance-Analyse' },
   { href: '/ansatz', label: 'Arbeitsweise' },
-  { href: '/referenzen', label: 'Referenzen' },
   { href: '/kontakt', label: 'Kontakt' },
 ];
 
@@ -48,7 +53,7 @@ export default function Footer({ onNavigate }: FooterProps) {
     <footer className="bg-surface border-t border-slate-200 pt-14 pb-10" id="site-footer">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-8 gap-y-10 pb-10 border-b border-slate-200">
-          <div className="col-span-2 lg:col-span-3 space-y-4">
+          <div className="col-span-2 lg:col-span-4 space-y-4">
             <a href="/" onClick={(e) => go('/', e)} className="inline-block" aria-label="performanceboost Startseite">
               <img
                 loading="lazy"
@@ -68,8 +73,9 @@ export default function Footer({ onNavigate }: FooterProps) {
           </div>
 
           {([
-            ['Geschäftsbereiche', SERVICE_LINKS],
-            ['Wissen', KNOWLEDGE_LINKS],
+            ['Wachstum', GROWTH_LINKS],
+            ['Kompetenzen', SERVICE_LINKS],
+            ['Insights', KNOWLEDGE_LINKS],
             ['Unternehmen', COMPANY_LINKS],
           ] as const).map(([heading, links]) => (
             <nav key={heading} aria-label={heading} className="lg:col-span-2 space-y-3">
@@ -86,9 +92,9 @@ export default function Footer({ onNavigate }: FooterProps) {
             </nav>
           ))}
 
-          <div className="col-span-2 lg:col-span-3 space-y-3">
-            <p className={headingClass}>Kontakt</p>
-            <ul className="space-y-2.5 text-sm text-slate-600">
+          <div className="col-span-2 lg:col-span-12 lg:border-t lg:border-slate-200 lg:pt-6">
+            <p className="sr-only">Kontakt</p>
+            <ul className="flex flex-col sm:flex-row gap-x-8 gap-y-2.5 text-sm text-slate-600">
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#686CFA] shrink-0 mt-0.5" aria-hidden="true" />
                 <span>

@@ -70,6 +70,7 @@ const flow = (id: string, title: string, questions: FlowQuestion[]): LeadFlow =>
 
 /** Anliegen nach Geschäftsbereich (erste Frage der allgemeinen Strecke und der Media-Strecke). */
 const CONCERN_OPTIONS = {
+  growth: 'Wachstum insgesamt oder laufende Zusammenarbeit',
   marketing: 'Marketing und Kundengewinnung',
   studios: 'Film, Video oder Fotografie',
   technology: 'CRM, Automatisierung, Web oder KI',
@@ -83,6 +84,7 @@ const CONCERN: FlowQuestion = {
   label: 'Worum geht es bei Ihrem Anliegen?',
   options: Object.values(CONCERN_OPTIONS),
   routes: {
+    [CONCERN_OPTIONS.growth]: 'growth',
     [CONCERN_OPTIONS.marketing]: 'marketing',
     [CONCERN_OPTIONS.studios]: 'studios',
     [CONCERN_OPTIONS.technology]: 'technology',
@@ -95,6 +97,28 @@ const CONCERN: FlowQuestion = {
 export const LEAD_FLOWS: Record<string, LeadFlow> = {
   // Allgemeine Strecke (Startseite, Kontakt, Übersichten): zuerst das Anliegen, dann die Strecke des Bereichs.
   general: { id: 'general', title: 'Gespräch anfragen', questions: [CONCERN] },
+  // Externe Wachstumsabteilung (/wachstumsabteilung, /wachstumsfelder und erste Option der allgemeinen Strecke).
+  growth: flow('growth', 'Zusammenarbeit besprechen', [
+    {
+      id: 'focus',
+      label: 'Wo sehen Sie heute den grössten Engpass?',
+      hint: 'Mehrfachauswahl möglich',
+      multi: true,
+      options: ['Strategie und Positionierung', 'Kundengewinnung', 'Vertrieb und Nachfassen', 'Marke und Auftritt', 'Systeme, Daten und Abläufe', 'Noch unklar'],
+      why: 'So wissen wir, wo wir im Gespräch ansetzen.',
+    },
+    {
+      id: 'setup',
+      label: 'Wer kümmert sich heute um Ihr Wachstum?',
+      options: ['Die Geschäftsleitung, nebenbei', 'Eigene Mitarbeitende', 'Eine oder mehrere Agenturen', 'Eine Mischung davon', 'Niemand fest'],
+      why: 'So sehen wir, mit wem wir zusammenarbeiten würden.',
+    },
+    {
+      id: 'model',
+      label: 'Welche Form der Zusammenarbeit können Sie sich vorstellen?',
+      options: ['Zuerst eine Analyse', 'Ein Aufbauprojekt', 'Eine laufende Zusammenarbeit', 'Noch offen'],
+    },
+  ]),
   combined: flow('combined', 'Projekt besprechen', [
     {
       id: 'divisions',
@@ -542,6 +566,7 @@ export function resolveFlow(pathname: string): LeadFlow {
   const [, section, slug] = path.split('/');
   let id = 'general';
   if (section === 'performance-analyse' && !slug) id = 'analyse';
+  else if ((section === 'wachstumsabteilung' || section === 'wachstumsfelder') && !slug) id = 'growth';
   else if (!slug && DIVISION_FLOW[section]) id = DIVISION_FLOW[section];
   else if (section === 'studios' && slug) id = 'studios';
   else if (section === 'media' && slug === 'personal-branding') id = 'personalbranding';

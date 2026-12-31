@@ -34,6 +34,8 @@ export type RouteView =
   | 'leistungen'
   | 'ansatz'
   | 'performance_analyse'
+  | 'wachstumsabteilung'
+  | 'wachstumsfelder'
   | 'ressourcen'
   | 'martech'
   | 'werkzeuge'
@@ -82,6 +84,8 @@ export function parseRoute(pathname: string): ParsedRoute {
   if (path === '/referenzen') return { view: 'referenzen', path, pageType: 'referenzen' };
   if (path === '/ansatz') return { view: 'ansatz', path, pageType: 'ansatz' };
   if (path === '/performance-analyse') return { view: 'performance_analyse', path, pageType: 'performance_analyse' };
+  if (path === '/wachstumsabteilung') return { view: 'wachstumsabteilung', path, pageType: 'wachstumsabteilung' };
+  if (path === '/wachstumsfelder') return { view: 'wachstumsfelder', path, pageType: 'wachstumsfelder' };
   if (path === '/kontakt') return { view: 'kontakt', path, pageType: 'kontakt' };
   if (path === '/impressum') return { view: 'impressum', path, pageType: 'rechtliches' };
   if (path === '/datenschutz') return { view: 'datenschutz', path, pageType: 'rechtliches' };
@@ -136,6 +140,8 @@ export function parseRoute(pathname: string): ParsedRoute {
 export function indexablePaths(): string[] {
   return [
     '/',
+    '/wachstumsabteilung',
+    '/wachstumsfelder',
     ...DIVISION_IDS.map((id) => `/${id}`),
     ...STUDIO_SERVICE_SLUGS.map((slug) => `/studios/${slug}`),
     DOCUMENTARIES.path,

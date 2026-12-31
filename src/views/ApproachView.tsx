@@ -170,6 +170,11 @@ export default function ApproachView() {
           <Link href="/performance-analyse" className="inline-flex items-center gap-1.5 text-xs font-bold text-[#686CFA] hover:text-accent-strong">
             Mehr zur Performance-Analyse <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </Link>
+          <p className="text-body-sm text-slate-600 leading-relaxed max-w-3xl border-t border-line pt-5">
+            Diese drei Arbeitsformen entsprechen unseren Zusammenarbeitsmodellen Growth Assessment, Growth Enablement und External Growth
+            Department. Wie wir die laufende Zusammenarbeit als externe Wachstumsabteilung führen, lesen Sie auf einer{' '}
+            <Link href="/wachstumsabteilung" className="font-semibold text-accent-strong hover:text-white underline underline-offset-4">eigenen Seite</Link>.
+          </p>
         </Container>
       </section>
 

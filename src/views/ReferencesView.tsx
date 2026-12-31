@@ -7,20 +7,11 @@ import { DIVISIONS, type DivisionId } from '../data/divisions';
 import { DivisionTeaser } from '../components/divisions/DivisionTeaser';
 import { LeadCtaSection } from '../components/bp/Conversion';
 import Link from '../components/Link';
+import { ReferenceFacts } from '../components/growth/ReferenceFacts';
+import { FIELDS_PATH, REFERENCE_FACTS, getField } from '../data/growth';
 
 /** Geschäftsbereiche, die der Wortlaut der jeweiligen Kundenstimme belegt (aus src/data/divisions.ts `testimonials`). */
 const divisionsOf = (id: string): DivisionId[] => DIVISIONS.filter((d) => d.testimonials.includes(id)).map((d) => d.id);
-
-/** Schwerpunkte der Zusammenarbeit, abgeleitet aus dem Wortlaut der jeweiligen Kundenstimme. */
-const FOCUS: Record<string, string[]> = {
-  'simon-karrica': ['Kundengewinnung', 'Prozesse', 'Webentwicklung'],
-  'janis-bloechliger': ['E-Commerce', 'Performance Marketing', 'Ad-Visuals'],
-  'tiago-garcia': ['Strategie', 'Leadgenerierung', 'Technik'],
-  'kathirsan-kathirgamanathan': ['MarTech', 'Webentwicklung', 'Content'],
-  'sirac-akyol': ['Onlineshop', 'Customer Journey', 'Performance Marketing'],
-  'ibrahim-akyol': ['Onlineshop', 'Datenanalyse', 'Performance Marketing'],
-  'carla-carcaiso': ['Website', 'ERP-System', 'Prozesse'],
-};
 
 export default function ReferencesView() {
   return (
@@ -34,8 +25,8 @@ export default function ReferencesView() {
               Was unsere Kundinnen und Kunden sagen.
             </h1>
             <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
-              Hier lesen Sie, was Unternehmen über die Zusammenarbeit mit performanceboost sagen, ob wir mit ihnen Kampagnen, Videos und
-              Fotos, einen Onlineshop oder ein eigenes ERP-System umgesetzt haben. Alle Aussagen sind unverändert und namentlich gezeichnet.
+              Unternehmerinnen und Unternehmer beschreiben, welche Aufgabe sie hatten, was wir beigetragen haben und was daraus entstanden
+              ist. Alle Aussagen sind unverändert und namentlich gezeichnet, auch die kurzen Auszüge über den Zitaten.
             </p>
           </div>
           <div className="hidden lg:flex lg:col-span-4 justify-center rocket-in">
@@ -74,10 +65,11 @@ export default function ReferencesView() {
                     </p>
                   </div>
                 </div>
+                <ReferenceFacts id={t.id} />
                 <blockquote className="text-body-sm text-slate-700 leading-relaxed">«{t.quote}»</blockquote>
                 {divisionsOf(t.id).length > 0 && (
                   <p className="text-xs text-slate-500">
-                    Geschäftsbereiche:{' '}
+                    Beteiligte Kompetenzen:{' '}
                     {divisionsOf(t.id).map((id, i) => {
                       const d = DIVISIONS.find((x) => x.id === id)!;
                       return (
@@ -89,13 +81,13 @@ export default function ReferencesView() {
                     })}
                   </p>
                 )}
-                <ul className="mt-auto flex flex-wrap gap-2" aria-label="Schwerpunkte der Zusammenarbeit">
-                  {(FOCUS[t.id] ?? []).map((f) => (
-                    <li key={f} className="text-[11px] font-semibold text-slate-600 bg-slate-50 border border-slate-200 rounded-full px-3 py-1">
-                      {f}
-                    </li>
+                <div className="mt-auto flex flex-wrap gap-2" aria-label="Wachstumsfelder" role="group">
+                  {(REFERENCE_FACTS[t.id]?.fields ?? []).map((id) => (
+                    <Link key={id} href={`${FIELDS_PATH}#${id}`} className="inline-flex items-center min-h-11 text-xs font-semibold text-slate-700 border border-line rounded-full px-3.5 hover:border-[#686CFA]/60 hover:text-white transition-colors">
+                      {getField(id).short}
+                    </Link>
                   ))}
-                </ul>
+                </div>
               </li>
             ))}
           </ul>
@@ -104,7 +96,7 @@ export default function ReferencesView() {
 
       <section>
         <Container className="space-y-8">
-          <SectionHeading title="Die vier Geschäftsbereiche" intro="Für Media liegen noch keine Referenzen vor, die ersten Formate sind in Vorbereitung." />
+          <SectionHeading title="Die Kompetenzen dahinter" intro="Vier Bereiche, einzeln buchbar oder zusammen als externe Wachstumsabteilung. Für Media liegen noch keine Referenzen vor, die ersten Formate sind in Vorbereitung." />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {DIVISIONS.map((d) => (
               <React.Fragment key={d.id}>
@@ -115,7 +107,7 @@ export default function ReferencesView() {
         </Container>
       </section>
 
-      <LeadCtaSection formLocation="referenzen" title="Was möchten Sie als Nächstes angehen?" ctaLabel="Projekt besprechen" />
+      <LeadCtaSection formLocation="referenzen" title="Was möchten Sie als Nächstes angehen?" ctaLabel="Ausgangslage besprechen" />
     </div>
   );
 }

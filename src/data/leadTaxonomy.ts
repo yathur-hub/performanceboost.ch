@@ -114,6 +114,8 @@ const FLOW_CLASSIFICATION: Record<string, { division_id: LeadDivisionId; service
   documentary: { division_id: 'media', service_id: 'reportagen-dokumentationen' },
   // Performance-Analyse: bereichsübergreifend (Marketing, Vertrieb, Daten), Beratungsanfrage ohne eigene Leistungsseite.
   analyse: { division_id: 'general', inquiry_type: 'consultation' },
+  // Externe Wachstumsabteilung: bereichsübergreifend, keine neue Division oder service_id (n8n-Snapshot bleibt gültig).
+  growth: { division_id: 'general', inquiry_type: 'consultation' },
   combined: { division_id: 'general' },
   other: { division_id: 'general', inquiry_type: 'general_inquiry' },
   general: { division_id: 'general', inquiry_type: 'general_inquiry' },

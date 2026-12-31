@@ -251,7 +251,7 @@ export default function LeadFunnel({ flow: initialFlow, formLocation, onDone }: 
             </button>
           )}
         </div>
-        <div className="h-1.5 rounded-full bg-slate-100 overflow-hidden" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}>
+        <div className="h-1.5 rounded-full bg-slate-100 overflow-hidden" role="progressbar" aria-label="Fortschritt der Anfrage" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}>
           <div className="h-full bg-[#686CFA] transition-all duration-500" style={{ width: `${Math.max(6, progress)}%` }} />
         </div>
       </div>

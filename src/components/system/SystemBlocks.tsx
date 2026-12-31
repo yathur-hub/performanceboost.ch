@@ -81,7 +81,8 @@ export function ScrollStatement({ text, className = '' }: { text: string; classN
   );
 }
 
-export function ComparisonRows({ rows }: { rows: { topic: string; classic: string; aiFirst: string }[] }) {
+/** Vergleich in zwei Spalten, z. B. klassisches Agenturmandat und externe Wachstumsabteilung. */
+export function ComparisonRows({ rows, classicLabel, nextLabel }: { rows: { topic: string; classic: string; next: string }[]; classicLabel: string; nextLabel: string }) {
   const ref = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {
     const els = ref.current?.querySelectorAll<HTMLElement>('.pbx-row') ?? [];
@@ -97,8 +98,8 @@ export function ComparisonRows({ rows }: { rows: { topic: string; classic: strin
     <div ref={ref} data-rv-skip>
       <div className="hidden md:grid grid-cols-12 gap-8 pb-4">
         <span className="pbx-label col-span-3">Thema</span>
-        <span className="pbx-label col-span-4">Klassisch</span>
-        <span className="pbx-label col-span-5" lang="en" style={{ color: '#A0A3F9' }}>AI First</span>
+        <span className="pbx-label col-span-4">{classicLabel}</span>
+        <span className="pbx-label col-span-5" style={{ color: '#A0A3F9' }}>{nextLabel}</span>
       </div>
       {rows.map((row, i) => (
         <div key={row.topic} className="pbx-row grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8 py-6 md:py-8">
@@ -107,12 +108,12 @@ export function ComparisonRows({ rows }: { rows: { topic: string; classic: strin
             <span className="font-display font-semibold text-lg" style={{ color: 'var(--pbx-ink)' }}>{row.topic}</span>
           </div>
           <p className="pbx-classic md:col-span-4 text-[15px] leading-relaxed" style={{ color: 'var(--pbx-muted)' }}>
-            <span className="md:hidden pbx-label block mb-1">Klassisch</span>
+            <span className="md:hidden pbx-label block mb-1">{classicLabel}</span>
             {row.classic}
           </p>
           <div className="pbx-new md:col-span-5">
-            <span className="md:hidden pbx-label block mb-1 mt-3" lang="en" style={{ color: '#A0A3F9' }}>AI First</span>
-            <p className="text-[15px] leading-relaxed" style={{ color: 'var(--pbx-ink)' }}>{row.aiFirst}</p>
+            <span className="md:hidden pbx-label block mb-1 mt-3" style={{ color: '#A0A3F9' }}>{nextLabel}</span>
+            <p className="text-[15px] leading-relaxed" style={{ color: 'var(--pbx-ink)' }}>{row.next}</p>
             <span className="pbx-tick block h-px mt-4" style={{ background: 'var(--pbx-accent)' }} aria-hidden="true" />
           </div>
         </div>

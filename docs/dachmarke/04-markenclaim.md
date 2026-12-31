@@ -2,6 +2,8 @@
 
 Stand: 06.12.2026 · vom Inhaber freigegeben · Branch `feat/dachmarke-geschaeftsbereiche` · nicht deployt
 
+> **Nachtrag 31.12.2026** (Branch `feat/wachstumsabteilung`, nicht veröffentlicht): Der Claim bleibt. Neu steht darunter die Kategorie «Die externe Wachstumsabteilung für ambitionierte Unternehmen.» Hero-Subheadline, Unternehmensbeschreibungen und Metadaten der Startseite in diesem Dokument sind damit überholt. Es gilt `BRAND` in `src/data/divisions.ts`, Begründung in `docs/wachstumsabteilung/01-strategie.md`.
+
 ## Verbindliche Texte
 
 Alle Markentexte stehen zentral in `src/data/divisions.ts` → `BRAND`.

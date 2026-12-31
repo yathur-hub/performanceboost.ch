@@ -5,37 +5,52 @@
  * Mega-Menü: Panel direkt unter dem Header, öffnet und schliesst per Klick auf den Menü-Button,
  * schliesst mit Escape, Klick auf den abgedunkelten Hintergrund und bei Seitenwechsel.
  * Fokus springt beim Öffnen ins Menü, bleibt darin (Tab-Schleife inkl. Menü-Button) und kehrt beim Schliessen zurück.
- * Informationsarchitektur (Dachmarke, 12/2026): Geschäftsbereiche Marketing · Studios · Media · Technology (mit Leistungen)
- * · Arbeitsweise · Referenzen · Wissen · Unternehmen · Kontakt. AI Governance liegt unter Technology.
+ * Informationsarchitektur (externe Wachstumsabteilung, docs/wachstumsabteilung/01-strategie.md): Wachstumsabteilung ·
+ * Wachstumsfelder · Kompetenzen (vier Bereiche, Einzelleistungen aufklappbar) · Ergebnisse · Insights · Unternehmen,
+ * dazu die Performance-Analyse als hervorgehobener Einstieg.
  */
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { ArrowRight, Mail, Plus, Layers, Quote, Gauge } from 'lucide-react';
+import { ArrowRight, Mail, Plus, Gauge } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion, type Variants } from 'motion/react';
 import { EASE_OUT, EASE_EXIT, DURATIONS } from '../lib/motion';
 import { SITE } from '../config/site';
 import { DIVISIONS } from '../data/divisions';
+import { FIELDS_PATH, GROWTH_PATH } from '../data/growth';
 import { useContactModal } from '../context/ContactModalContext';
 import { trackEvent } from '../lib/analytics';
 
-const APPROACH_LINKS = [
-  { href: '/performance-analyse', label: 'Performance-Analyse', desc: 'Wo Ihr Wachstum hängen bleibt, in drei Wochen', icon: Gauge },
-  { href: '/ansatz', label: 'Arbeitsweise', desc: 'Wie Projekte in den vier Bereichen ablaufen', icon: Layers },
-  { href: '/referenzen', label: 'Referenzen', desc: 'Was Kundinnen und Kunden über die Zusammenarbeit sagen', icon: Quote },
+/** Je ein Menüpunkt pro Seite. Die Abschnitte dieser Seiten stehen bewusst nicht im Menü (Entscheid Inhaber, 31.12.2026). */
+const MAIN_LINKS = [
+  { href: GROWTH_PATH, label: 'Wachstumsabteilung', desc: 'Wie wir Ihr Wachstum planen, umsetzen und laufend führen' },
+  { href: FIELDS_PATH, label: 'Wachstumsfelder', desc: 'Wo Wachstum entsteht oder verloren geht' },
 ];
 
-const KNOWLEDGE_LINKS = [
-  { href: '/martech', label: 'MarTech-Wissen' },
-  { href: '/labor', label: 'Labor' },
-  { href: '/werkzeuge', label: 'Werkzeuge' },
-  { href: '/ressourcen', label: 'Ratgeber' },
-  { href: '/skills', label: 'Skill-Factory' },
-];
-
-const COMPANY_LINKS = [
-  { href: '/ueber-uns', label: 'Über uns' },
-  { href: '/leistungen', label: 'Alle Leistungen' },
-  { href: '/loesungen', label: 'Lösungen nach Branche' },
-  { href: '/kontakt', label: 'Kontakt' },
+const SIDE_GROUPS = [
+  {
+    label: 'Ergebnisse',
+    links: [
+      { href: '/referenzen', label: 'Kundenreferenzen' },
+      { href: '/loesungen', label: 'Lösungen nach Branche' },
+    ],
+  },
+  {
+    label: 'Unternehmen',
+    links: [
+      { href: '/ueber-uns', label: 'Über performanceboost' },
+      { href: '/ansatz', label: 'Arbeitsweise' },
+      { href: '/kontakt', label: 'Kontakt' },
+    ],
+  },
+  {
+    label: 'Insights',
+    links: [
+      { href: '/ressourcen', label: 'Ratgeber' },
+      { href: '/martech', label: 'MarTech-Wissen' },
+      { href: '/labor', label: 'Labor' },
+      { href: '/werkzeuge', label: 'Werkzeuge' },
+      { href: '/skills', label: 'Skill-Factory' },
+    ],
+  },
 ];
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -50,7 +65,7 @@ interface NavbarProps {
 export default function Navbar({ currentPath, onNavigate, overlay = false }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  // Mobil (unter md): Bereiche als Akkordeon
+  // Aufgeklappte Gruppe: Einzelleistungen eines Bereichs (alle Breiten)
   const [openArea, setOpenArea] = useState<string | null>(null);
   const [headerHeight, setHeaderHeight] = useState(0);
   const headerRef = useRef<HTMLElement>(null);
@@ -159,6 +174,8 @@ export default function Navbar({ currentPath, onNavigate, overlay = false }: Nav
   const isCurrent = (href: string) => currentPath === href;
   const linkState = (href: string) =>
     isCurrent(href) ? 'text-accent-strong font-semibold' : 'text-slate-700 hover:text-accent-strong';
+
+  const groupLabel = 'text-sm font-semibold text-slate-500';
 
   // Mega-Menü: Container gleitet ein, danach erscheinen die Gruppen gestaffelt. Schliessen kürzer und ohne Staffel.
   const panelVariants: Variants = reduceMotion
@@ -270,40 +287,78 @@ export default function Navbar({ currentPath, onNavigate, overlay = false }: Nav
             >
               <div className="max-w-7xl mx-auto px-4 min-[380px]:px-6 sm:px-8 lg:px-10 pt-5 md:pt-10 pb-[max(2rem,calc(env(safe-area-inset-bottom)+1.5rem))] md:pb-12">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-                  {/* LINKS: Was wir verbessern (Bereiche mit Leistungen) und wie wir vorgehen */}
-                  <div className="lg:col-span-8 space-y-8">
+                  {/* LINKS: Wachstumsabteilung, Wachstumsfelder, Performance-Analyse und Kompetenzen */}
+                  <div className="lg:col-span-8 space-y-7 md:space-y-8">
+                    <nav aria-label="Wachstum" className="grid grid-cols-1 md:grid-cols-2 gap-x-10">
+                      {MAIN_LINKS.map((l) => (
+                        <motion.a
+                          key={l.href}
+                          variants={groupVariants}
+                          href={l.href}
+                          onClick={(e: React.MouseEvent) => go(l.href, e)}
+                          aria-current={isCurrent(l.href) ? 'page' : undefined}
+                          className="group flex items-center gap-4 py-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#686CFA]"
+                        >
+                          <span className="flex-1 min-w-0">
+                            <span className={`block font-display font-semibold text-xl md:text-2xl leading-snug transition-colors group-hover:text-accent-strong ${isCurrent(l.href) ? 'text-accent-strong' : 'text-slate-900'}`}>{l.label}</span>
+                            <span className="mt-1 block text-xs text-slate-500">{l.desc}</span>
+                          </span>
+                          <ArrowRight className="w-4 h-4 shrink-0 text-[#A0A3F9] transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                        </motion.a>
+                      ))}
+                    </nav>
+
+                    <motion.a
+                      variants={groupVariants}
+                      href="/performance-analyse"
+                      onClick={(e: React.MouseEvent) => go('/performance-analyse', e)}
+                      aria-current={isCurrent('/performance-analyse') ? 'page' : undefined}
+                      className="group flex items-center gap-4 rounded-2xl border border-[#686CFA]/50 bg-[#686CFA]/10 p-4 transition-colors hover:border-[#686CFA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#686CFA]"
+                    >
+                      <span className="w-9 h-9 rounded-xl bg-[#686CFA] text-white flex items-center justify-center shrink-0">
+                        <Gauge className="w-4.5 h-4.5" aria-hidden="true" />
+                      </span>
+                      <span className="flex-1 min-w-0">
+                        <span className="block font-display font-semibold text-slate-900">Performance-Analyse</span>
+                        <span className="block text-xs text-slate-600">Wo Ihr Wachstum hängen bleibt und was zuerst zu tun ist, in drei Wochen</span>
+                      </span>
+                      <ArrowRight className="w-4 h-4 text-[#A0A3F9] transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                    </motion.a>
+
                     <div>
-                      <p className="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-slate-400">Geschäftsbereiche</p>
-                      <nav aria-label="Geschäftsbereiche und Leistungen" className="mt-4 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3 md:gap-x-8 md:gap-y-8">
+                      <div className="flex items-baseline justify-between gap-4">
+                        <p className={groupLabel}>Kompetenzen</p>
+                        <a href="/leistungen" onClick={(e) => go('/leistungen', e)} aria-current={isCurrent('/leistungen') ? 'page' : undefined} className={`inline-flex items-center min-h-11 md:min-h-0 text-[13px] font-semibold rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#686CFA] ${linkState('/leistungen')}`}>
+                          <span className="link-underline">Alle Leistungen</span>
+                        </a>
+                      </div>
+                      <nav aria-label="Kompetenzen und Einzelleistungen" className="mt-2 md:mt-3 grid grid-cols-1 md:grid-cols-2 gap-x-10">
                         {DIVISIONS.map((division) => {
                           const hub = division.path;
                           const expanded = openArea === division.id;
                           return (
-                            <motion.div key={division.id} variants={groupVariants} className="rounded-2xl border border-line md:border-0 md:rounded-none p-4 md:p-0">
-                              {/* Mobil: Akkordeon-Kopf */}
-                              <button
-                                type="button"
-                                onClick={() => setOpenArea(expanded ? null : division.id)}
-                                aria-expanded={expanded}
-                                aria-controls={`menu-area-${division.id}`}
-                                className="md:hidden w-full flex items-center gap-3 text-left rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#686CFA]"
-                              >
-                                <span className="flex-1 min-w-0">
-                                  <span lang="en" className="block font-display font-semibold text-slate-900">{division.label}</span>
-                                  <span className="block text-xs text-slate-500">{division.tagline}</span>
-                                </span>
-                                <span className={`w-8 h-8 rounded-full border flex items-center justify-center shrink-0 transition-all duration-300 ${expanded ? 'bg-[#686CFA] border-[#686CFA] text-white rotate-45' : 'border-slate-200 text-slate-600'}`}>
-                                  <Plus className="w-4 h-4" aria-hidden="true" />
-                                </span>
-                              </button>
-                              {/* Ab md: Kopf als Link auf die Bereichsseite */}
-                              <a href={hub} onClick={(e) => go(hub, e)} aria-current={isCurrent(hub) ? 'page' : undefined} className="hidden md:block group rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#686CFA]">
-                                <span lang="en" className={`block text-2xl font-display font-semibold group-hover:text-accent-strong transition-colors ${isCurrent(hub) ? 'text-accent-strong' : 'text-slate-900'}`}>{division.label}</span>
-                                <span className="block mt-0.5 text-sm text-slate-500">{division.tagline}</span>
-                              </a>
+                            <motion.div key={division.id} variants={groupVariants} className="border-t border-line py-3">
+                              <div className="flex items-center gap-3">
+                                <a href={hub} onClick={(e) => go(hub, e)} aria-current={isCurrent(hub) ? 'page' : undefined} className="group flex-1 min-w-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#686CFA]">
+                                  <span lang="en" className={`block font-display font-semibold group-hover:text-accent-strong transition-colors ${isCurrent(hub) ? 'text-accent-strong' : 'text-slate-900'}`}>{division.label}</span>
+                                  <span className="block text-xs text-slate-500">{division.competence}</span>
+                                </a>
+                                <button
+                                  type="button"
+                                  onClick={() => setOpenArea(expanded ? null : division.id)}
+                                  aria-expanded={expanded}
+                                  aria-controls={`menu-area-${division.id}`}
+                                  aria-label={`Leistungen von ${division.label}`}
+                                  className="w-11 h-11 flex items-center justify-center shrink-0 rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#686CFA]"
+                                >
+                                  <span className={`w-8 h-8 rounded-full border flex items-center justify-center transition-all duration-300 ${expanded ? 'bg-[#686CFA] border-[#686CFA] text-white rotate-45' : 'border-slate-200 text-slate-600'}`}>
+                                    <Plus className="w-4 h-4" aria-hidden="true" />
+                                  </span>
+                                </button>
+                              </div>
                               <div id={`menu-area-${division.id}`} className={`menu-accordion ${expanded ? 'is-open' : ''}`}>
                                 <div>
-                                  <ul className="mt-4 pt-3 md:mt-5 md:pt-5 border-t border-slate-100 space-y-1">
+                                  <ul className="pt-2 pb-1">
                                     {division.menu.map((m) => (
                                       <li key={m.label}>
                                         {m.href ? (
@@ -311,19 +366,16 @@ export default function Navbar({ currentPath, onNavigate, overlay = false }: Nav
                                             href={m.href}
                                             onClick={(e) => go(m.href!, e)}
                                             aria-current={isCurrent(m.href) ? 'page' : undefined}
-                                            className={`flex items-center min-h-11 md:min-h-0 md:block rounded-lg py-1.5 text-[15px] leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#686CFA] ${linkState(m.href)}`}
+                                            className={`flex items-center min-h-11 md:min-h-0 md:py-1.5 rounded-lg text-[15px] leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#686CFA] ${linkState(m.href)}`}
                                           >
                                             <span className="link-underline">{m.label}</span>
                                           </a>
                                         ) : (
-                                          <span className="flex items-center min-h-11 md:min-h-0 md:block py-1.5 text-[15px] leading-snug text-slate-500">{m.label}</span>
+                                          <span className="flex items-center min-h-11 md:min-h-0 md:py-1.5 text-[15px] leading-snug text-slate-500">{m.label}</span>
                                         )}
                                       </li>
                                     ))}
                                   </ul>
-                                  <a href={hub} onClick={(e) => go(hub, e)} className="mt-1 md:mt-3 inline-flex items-center gap-1.5 min-h-11 md:min-h-0 text-[13px] font-semibold text-[#686CFA] hover:text-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#686CFA] rounded">
-                                    Alles zu {division.label} <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                                  </a>
                                 </div>
                               </div>
                             </motion.div>
@@ -331,56 +383,33 @@ export default function Navbar({ currentPath, onNavigate, overlay = false }: Nav
                         })}
                       </nav>
                     </div>
-
-                    <motion.nav variants={groupVariants} aria-label="Arbeitsweise und Referenzen" className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4 pt-2 md:pt-6 md:border-t md:border-slate-100">
-                      {APPROACH_LINKS.map((l) => {
-                        const Icon = l.icon;
-                        return (
-                          <a
-                            key={l.href}
-                            href={l.href}
-                            onClick={(e) => go(l.href, e)}
-                            aria-current={isCurrent(l.href) ? 'page' : undefined}
-                            className={`group flex items-center gap-4 rounded-2xl border p-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#686CFA] ${isCurrent(l.href) ? 'bg-[#686CFA]/10 border-[#CBCBFC]' : 'bg-canvas border-transparent hover:border-[#CBCBFC] hover:bg-surface'}`}
-                          >
-                            <span className="w-9 h-9 rounded-xl bg-[#CBCBFC]/60 text-accent-strong flex items-center justify-center shrink-0">
-                              <Icon className="w-4.5 h-4.5" aria-hidden="true" />
-                            </span>
-                            <span className="flex-1 min-w-0">
-                              <span className="block font-display font-semibold text-slate-900 group-hover:text-accent-strong transition-colors">{l.label}</span>
-                              <span className="block text-xs text-slate-500">{l.desc}</span>
-                            </span>
-                            <ArrowRight className="w-4 h-4 text-slate-300 transition-all group-hover:text-[#686CFA] group-hover:translate-x-0.5" aria-hidden="true" />
-                          </a>
-                        );
-                      })}
-                    </motion.nav>
                   </div>
 
-                  {/* RECHTS: Wissen, Unternehmen, Kontakt */}
-                  <div className="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6 lg:gap-8 lg:border-l lg:border-slate-100 lg:pl-10">
-                    <motion.div variants={groupVariants} className="grid grid-cols-2 gap-6 sm:col-span-1">
-                      {[
-                        { label: 'Wissen', links: KNOWLEDGE_LINKS },
-                        { label: 'Unternehmen', links: COMPANY_LINKS },
-                      ].map((g) => (
-                        <nav key={g.label} aria-label={g.label}>
-                          <p className="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-slate-400">{g.label}</p>
-                          <ul className="mt-2 md:mt-3 md:space-y-1">
-                            {g.links.map((l) => (
-                              <li key={l.href}>
-                                <a
-                                  href={l.href}
-                                  onClick={(e) => go(l.href, e)}
-                                  aria-current={isCurrent(l.href) ? 'page' : undefined}
-                                  className={`flex items-center min-h-11 md:min-h-0 md:block rounded-lg py-1.5 text-[15px] leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#686CFA] ${linkState(l.href)}`}
-                                >
-                                  <span className="link-underline">{l.label}</span>
-                                </a>
-                              </li>
-                            ))}
-                          </ul>
-                        </nav>
+                  {/* RECHTS: Ergebnisse, Unternehmen, Insights, Kontakt */}
+                  <div className="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6 lg:gap-8 lg:content-start lg:border-l lg:border-slate-100 lg:pl-10">
+                    <motion.div variants={groupVariants} className="grid grid-cols-2 gap-x-6 sm:col-span-1">
+                      {[SIDE_GROUPS.slice(0, 2), SIDE_GROUPS.slice(2)].map((col) => (
+                        <div key={col[0].label} className="space-y-6">
+                          {col.map((g) => (
+                            <nav key={g.label} aria-label={g.label}>
+                              <p className={groupLabel}>{g.label}</p>
+                              <ul className="mt-2 md:mt-3">
+                                {g.links.map((l) => (
+                                  <li key={l.href}>
+                                    <a
+                                      href={l.href}
+                                      onClick={(e) => go(l.href, e)}
+                                      aria-current={isCurrent(l.href) ? 'page' : undefined}
+                                      className={`flex items-center min-h-11 md:min-h-0 md:py-1.5 rounded-lg text-[15px] leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#686CFA] ${linkState(l.href)}`}
+                                    >
+                                      <span className="link-underline">{l.label}</span>
+                                    </a>
+                                  </li>
+                                ))}
+                              </ul>
+                            </nav>
+                          ))}
+                        </div>
                       ))}
                     </motion.div>
 
@@ -394,7 +423,7 @@ export default function Navbar({ currentPath, onNavigate, overlay = false }: Nav
                         </div>
                       </div>
                       <p className="relative mt-4 text-sm text-slate-300 leading-relaxed">
-                        Erzählen Sie uns von Ihrem Vorhaben, ob Kampagne, Film, System oder alles zusammen. Das erste Gespräch ist kostenlos.
+                        Erzählen Sie uns, wo Ihr Unternehmen steht und wohin es soll. Auch einzelne Projekte wie ein Film oder ein CRM sind willkommen. Das erste Gespräch ist kostenlos.
                       </p>
                       <a
                         href="/kontakt"
